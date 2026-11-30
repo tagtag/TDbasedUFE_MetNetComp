@@ -42,7 +42,8 @@ PHASE <- list(
       "swap_by_gene", "core_isozymes", "collapse_isozymes", "collapse_controls",
       "collapse_by_group", "isozyme_alignment", "check_cos_within",
       "pathway_collapsed", "truncation_interaction"),
-  "図" = c("fig1_overview", "fig2_stage1", "biplot_core"),
+  "図" = c("fig1_overview", "fig2_stage1", "fig3_coherence", "fig4_rank",
+      "biplot_core"),
   "作業用" = c("run_all", "run_rest", "run_analysis_stage",
       "setup_logging", "make_job", "patch_selection",
       "fix_geneside", "verify_errata", "make_readme", "convert_xls"))

@@ -152,6 +152,10 @@ A <- crossprod(H$U1, P)
 ###############################################################################
 ## 5. 比較
 ###############################################################################
+## 図 3 が成分 2-3 の戦略と経路の分位を必要とするので、集合ごとの値も残す。
+## 中央値だけでは分布も信頼区間も描けない。
+SETS <- list()
+
 one_rank <- function(lab, Y) {
   G <- crossprod(Y); dg <- diag(G)
   coh <- function(ix) { n <- length(ix); sum(G[ix,ix]) / (n * sum(dg[ix])) }
@@ -193,6 +197,10 @@ one_rank <- function(lab, Y) {
   cat(sprintf("  Wilcoxon（戦略 > 経路）  元 p = %s -> 畳んだ後 p の中央値 %s\n",
               format.pval(pw0, digits=2), format.pval(median(pw), digits=2)))
   cat(sprintf("  （繰り返し 200 回のうち p < 0.05 は %.0f%%）\n", 100*mean(pw < 0.05)))
+  SETS[[length(SETS)+1L]] <<- rbind(
+    data.table(rank = lab, kind = "strategy", n = lengths(strat), pctile = s0),
+    data.table(rank = lab, kind = "pathway",  n = lengths(pways), pctile = p0))
+
   data.table(rank = lab,
     strat_base = median(s0), strat_collapsed = mean(ms),
     strat_lo = quantile(ms,.025), strat_hi = quantile(ms,.975),
@@ -208,6 +216,9 @@ cat("\n========== 戦略 vs 経路（畳んだうえで）==========\n")
 RES <- rbindlist(list(one_rank("c23",  A[2:3, , drop = FALSE]),
                       one_rank("full", P)))
 fwrite(RES, "pathway_collapsed.csv")
+fwrite(rbindlist(SETS), "pathway_collapsed_sets.csv")
+
+cat("\npathway_collapsed_sets.csv（集合ごとの分位）も書きました。\n")
 
 cat("\n========== まとめ ==========\n")
 for (i in seq_len(nrow(RES))) { r <- RES[i]

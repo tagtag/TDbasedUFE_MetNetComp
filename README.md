@@ -235,7 +235,7 @@ Rscript run_all.R             取得から全部（数時間）
   - ログ: `logs/check_cos_within_20261130_165049.log`
 - **`pathway_collapsed.R`** — 戦略 vs 経路 — アイソザイムを畳んだうえで比べ直す
   - 出力: `pathway_collapsed.csv`
-  - ログ: `logs/pathway_collapsed_20261130_163618.log`
+  - ログ: `logs/pathway_collapsed_20261130_171735_5968902.log`
 - **`truncation_interaction.R`** — 打ち切りは戦略と経路に逆向きに効くか（差の差の検定）
   - 出力: `truncation_interaction.csv`
   - ログ: `logs/truncation_interaction_20261130_163801.log`
@@ -248,9 +248,15 @@ Rscript run_all.R             取得から全部（数時間）
 - **`fig2_stage1.R`** — 図 2：第一段階の結果（IEEE TCBB の単段幅）
   - 出力: `fig2_stage1.pdf`, `fig2_stage1.png`
   - ログ: `logs/fig2_stage1_20261130_152824.log`
+- **`fig3_coherence.R`** — 図 3: まとまりの分位の分布と 5 つの対照
+  - 出力: `fig3_coherence.pdf`, `fig3_coherence.csv`
+  - ログ: `logs/fig3_coherence_20261130_172053.log`
+- **`fig4_rank.R`** — 図 4: イオンモードの打ち切りと、打ち切りの差の差
+  - 出力: `fig4_rank.pdf`
+  - ログ: `logs/fig4_rank_20261130_170504.log`
 - **`biplot_core.R`** — 中核 13 遺伝子の「位置」— 成分 2-3 平面のバイプロット
   - 出力: `biplot_core.pdf`, `biplot_core.png`, `biplot_core.csv`
-  - ログ: `logs/biplot_core_20261130_163913.log`
+  - ログ: `logs/biplot_core_20261130_172504_5968908.log`
 
 ### 作業用
 
@@ -266,6 +272,11 @@ Rscript run_all.R             取得から全部（数時間）
 - **`verify_errata.R`** — 報告書に書いた数値の出典確認 (report_errata.md 節 B)
   - 出力: `verify_errata.txt`
   - ログ: `logs/verify_errata_20261102_185922.log`
+
+### その他
+
+- **`check_universe.R`** — 母集団の数え方の確認
+  - ログ: `logs/check_universe_20261130_173205.log`
 
 ---
 

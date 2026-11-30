@@ -1,0 +1,15 @@
+連結性対照 945 行 / ノルム対照 945 行 / プール対照 pathway 28 / pool_random 945 / strategy 945
+
+対照ごとの分位の中央値（95% ブートストラップ区間）:
+  deletion strategies    n=  945  0.967 [0.963, 0.971]
+  size-matched random    n=  945  0.500 [0.500, 0.500]
+  pool-matched random    n=  945  0.527 [0.490, 0.555]
+  connectivity-matched   n=  945  0.530 [0.511, 0.565]
+  norm-matched           n=  945  0.940 [0.935, 0.950]
+  annotated pathways     n=   28  0.839 [0.623, 0.918]
+null device 
+          1 
+null device 
+          1 
+
+fig3_coherence.pdf / .png / .csv を書きました。

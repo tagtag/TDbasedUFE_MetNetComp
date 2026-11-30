@@ -6,8 +6,8 @@ q() { [ -n "$QUEUE" ] && echo "-q $QUEUE" || true; }
 
 [ -s hosvd.rds ] || { echo "hosvd.rds がありません。先に pbs/submit_hosvd.sh を。" >&2; exit 1; }
 
-J=$(qsub $(q) -l "$SELECT_ANALYSIS" -l "walltime=$WALL_ANALYSIS" pbs/36_biplot_core.sh)
-echo "36_biplot_core  $J"
+J=$(qsub $(q) -l "$SELECT_ANALYSIS" -l "walltime=$WALL_ANALYSIS" pbs/42_biplot_core.sh)
+echo "42_biplot_core  $J"
 echo
 echo "watch: qstat -u \"$USER\""
-echo "log  : cat pbs/36_biplot_core.log"
+echo "log  : cat pbs/42_biplot_core.log"

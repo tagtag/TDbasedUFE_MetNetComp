@@ -1,0 +1,7 @@
+label,source,n,med,lo,hi
+deletion strategies,pathway_collapsed_sets,945,0.9645,0.959,0.968
+size-matched random,構成上 0.5,945,0.5,0.5,0.5
+pool-matched random,connectivity_control,945,0.5265,0.5025,0.562
+connectivity-matched,connectivity_control,945,0.5305,0.511475,0.565
+norm-matched,norm_matched,945,0.94,0.935,0.95
+annotated pathways,pathway_collapsed_sets,28,0.79175,0.61925,0.88325

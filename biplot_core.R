@@ -320,7 +320,12 @@ draw <- function() {
          lwd = c(2.4,2,2,2.4,1.5))
 }
 
-pdf("biplot_core.pdf", width = 11, height = 5.6); draw(); dev.off()
-png("biplot_core.png", width = 2200, height = 1120, res = 200); draw(); dev.off()
+## IEEE の 2 段組では figure* でも横幅は \textwidth = 7.16 インチまで。
+## 縦横比は 11:5.6 のまま 7.16 インチに縮め、pointsize を 12 から 8 に下げて
+## 文字と図の大きさの比を保つ（12/11 = 1.09 に対し 8/7.16 = 1.12）。
+W <- 7.16; H <- W * 5.6 / 11        # = 3.645
+pdf("biplot_core.pdf", width = W, height = H, pointsize = 8); draw(); dev.off()
+png("biplot_core.png", width = round(W*300), height = round(H*300), res = 300,
+    pointsize = 8); draw(); dev.off()
 cat("\nbiplot_core.pdf / biplot_core.png / biplot_core.csv を書きました。\n")
 cat("図中の文字は ASCII のみ（クラスタの日本語フォントに依存しないため）。\n")

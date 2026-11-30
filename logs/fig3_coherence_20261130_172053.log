@@ -1,0 +1,17 @@
+成分 2-3 の値のみ使用
+  connectivity_control 945 行 / norm_matched 945 行 / pathway_collapsed_sets 戦略 945・経路 28
+戦略の中央値 照合: pathway_collapsed 0.9645 / connectivity_control 0.9665（差 -0.0020）
+
+水準ごとの分位の中央値（95% ブートストラップ区間）:
+  deletion strategies    n=  945  0.965 [0.959, 0.968]   pathway_collapsed_sets
+  size-matched random    n=  945  0.500 [0.500, 0.500]   構成上 0.5
+  pool-matched random    n=  945  0.526 [0.502, 0.562]   connectivity_control
+  connectivity-matched   n=  945  0.530 [0.511, 0.565]   connectivity_control
+  norm-matched           n=  945  0.940 [0.935, 0.950]   norm_matched
+  annotated pathways     n=   28  0.792 [0.619, 0.883]   pathway_collapsed_sets
+null device 
+          1 
+null device 
+          1 
+
+fig3_coherence.pdf / .png / .csv を書きました。

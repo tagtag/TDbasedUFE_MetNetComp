@@ -6,8 +6,8 @@ q() { [ -n "$QUEUE" ] && echo "-q $QUEUE" || true; }
 
 [ -s hosvd.rds ] || { echo "hosvd.rds がありません。先に pbs/submit_hosvd.sh を。" >&2; exit 1; }
 
-J=$(qsub $(q) -l "$SELECT_ANALYSIS" -l "walltime=$WALL_ANALYSIS" pbs/30_pathway_collapsed.sh)
-echo "30_pathway_collapsed  $J"
+J=$(qsub $(q) -l "$SELECT_ANALYSIS" -l "walltime=$WALL_ANALYSIS" pbs/41_pathway_collapsed.sh)
+echo "41_pathway_collapsed  $J"
 echo
 echo "watch: qstat -u \"$USER\""
-echo "log  : cat pbs/30_pathway_collapsed.log"
+echo "log  : cat pbs/41_pathway_collapsed.log"

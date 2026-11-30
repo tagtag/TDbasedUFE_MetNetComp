@@ -71,6 +71,9 @@ STAGES <- list(
   ),
   figures = c(
     "fig1_overview.R",              # 図 1：解析の流れ（データ不要）
+    "fig2_stage1.R",                # 図 2：第一段階の結果
+    "fig3_coherence.R",             # 図 3：分位の分布と対照
+    "fig4_rank.R",                  # 図 4：階数の掃引と差の差
     "biplot_core.R"                 # 図 5：成分 2-3 平面
   )
 )

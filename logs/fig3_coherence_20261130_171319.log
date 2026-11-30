@@ -1,0 +1,3 @@
+Error in grab("pathway_collapsed_sets.csv", c("rank", "kind", "n", "pctile")) : 
+  pathway_collapsed_sets.csv がありません。
+Execution halted
