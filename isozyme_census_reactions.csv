@@ -1,0 +1,2267 @@
+id,shape,n_gene,n_group,max_group,subsystem,rule
+CYTDK2,single,1,1,1,Nucleotide Salvage Pathway,b2066
+XPPT,single,1,1,1,Nucleotide Salvage Pathway,b0238
+HXPRT,or_only,2,1,2,Nucleotide Salvage Pathway,b0238 or b0125
+NDPK5,or_only,2,1,2,Nucleotide Salvage Pathway,b0474 or b2518
+SHK3Dr,or_only,2,1,2,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b3281 or b1692
+NDPK6,or_only,2,1,2,Nucleotide Salvage Pathway,b0474 or b2518
+NDPK8,or_only,2,1,2,Nucleotide Salvage Pathway,b0474 or b2518
+DHORTS,single,1,1,1,Purine and Pyrimidine Biosynthesis,b1062
+OMPDC,single,1,1,1,Purine and Pyrimidine Biosynthesis,b1281
+PYNP2r,single,1,1,1,Nucleotide Salvage Pathway,b3831
+G5SD,single,1,1,1,Arginine and Proline Metabolism,b0243
+CS,single,1,1,1,Citric Acid Cycle,b0720
+ICDHyr,single,1,1,1,Citric Acid Cycle,b1136
+ALATA_L2,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b0870 or b2551
+DURIPP,or_only,2,1,2,Nucleotide Salvage Pathway,b4382 or b4384
+ACALD,or_only,2,1,2,Pyruvate Metabolism,b0351 or b1241
+PTRCTA,single,1,1,1,Arginine and Proline Metabolism,b3073
+ACS,single,1,1,1,Pyruvate Metabolism,b4069
+CYSDS,or_only,2,1,2,Cysteine Metabolism,b3008 or b3708
+MAN6PI,single,1,1,1,Alternate Carbon Metabolism,b1613
+PPA,or_only,3,1,3,Anaplerotic Reactions,b2744 or b2502 or b4226
+APRAUR,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0414
+TRPAS2,single,1,1,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b3708
+PPCK,single,1,1,1,Anaplerotic Reactions,b3403
+ME1,single,1,1,1,Anaplerotic Reactions,b1479
+DB4PS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3041
+ALAR,or_only,2,1,2,Alanine and Aspartate Metabolism,b1190 or b4053
+RBFK,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0025
+ALATA_L,or_only,2,1,2,Alanine and Aspartate Metabolism,b2290 or b2379
+XYLK,or_only,2,1,2,Alternate Carbon Metabolism,b0063 or b3564
+RBK,single,1,1,1,Alternate Carbon Metabolism,b3752
+GLYK,single,1,1,1,Alternate Carbon Metabolism,b3926
+PPM,single,1,1,1,Alternate Carbon Metabolism,b4383
+ASPTA,or_only,2,1,2,Alanine and Aspartate Metabolism,b0928 or b4054
+ACP1_FMN,or_only,3,1,3,Cofactor and Prosthetic Group Biosynthesis,b3812 or b0446 or b0844
+RBFSb,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1662
+NDP3,or_only,2,1,2,Nucleotide Salvage Pathway,b1134 or b3614
+CDPPH,single,1,1,1,Nucleotide Salvage Pathway,b3614
+NDP7,single,1,1,1,Nucleotide Salvage Pathway,b3614
+FBP,or_only,4,1,4,Glycolysis/Gluconeogenesis,b4232 or b3925 or b2930 or b3697
+GLGC,single,1,1,1,Glycolysis/Gluconeogenesis,b3430
+ALATA_D2,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b2551 or b0870
+PYK,or_only,2,1,2,Glycolysis/Gluconeogenesis,b1854 or b1676
+SHCHD2,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3368
+A5PISO,or_only,2,1,2,Alternate Carbon Metabolism,b3197 or b2708
+PMDPHT,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b0844 or b3812
+CPPPGO,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2436
+GTHOr,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3500
+ILETA,single,1,1,1,"Valine, Leucine, and Isoleucine Metabolism",b3770
+DHORD5,single,1,1,1,Purine and Pyrimidine Biosynthesis,b0945
+GLYCTO2,and_only,3,3,1,Alternate Carbon Metabolism,b2979 and b4468 and b4467
+VALTA,single,1,1,1,"Valine, Leucine, and Isoleucine Metabolism",b3770
+GLYCTO3,and_only,3,3,1,Alternate Carbon Metabolism,b2979 and b4468 and b4467
+IPPMIb,and_only,2,2,1,"Valine, Leucine, and Isoleucine Metabolism",b0071 and b0072
+GLYCTO4,and_only,3,3,1,Alternate Carbon Metabolism,b2979 and b4468 and b4467
+ORPT,single,1,1,1,Purine and Pyrimidine Biosynthesis,b3642
+RBFSa,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0415
+ACHBS,other,0,0,0,"Valine, Leucine, and Isoleucine Metabolism",(b3670 and b3671) or (b0077 and b0078)
+PFK_3,single,1,1,1,Pentose Phosphate Pathway,b3916
+DHAD2,single,1,1,1,"Valine, Leucine, and Isoleucine Metabolism",b3771
+ACLS,other,0,0,0,"Valine, Leucine, and Isoleucine Metabolism",(b0077 and b0078) or (b3670 and b3671)
+TRPS2,and_only,2,2,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b1260 and b1261
+PSCVT,single,1,1,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b0908
+G3PD5,other,0,0,0,Oxidative Phosphorylation,(b2243 and b2242 and b2241) or b3426
+G1PP,or_only,3,1,3,Glycolysis/Gluconeogenesis,b2293 or b3885 or b3697
+PFL,other,0,0,0,Pyruvate Metabolism,(b0902 and b0903) or (b0902 and b3114) or (b3951 and b3952) or ((b0902 and b0903) and b2579)
+ANS,and_only,2,2,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b1263 and b1264
+FRD2,and_only,4,4,1,Citric Acid Cycle,b4152 and b4151 and b4153 and b4154
+FRD3,and_only,4,4,1,Citric Acid Cycle,b4152 and b4151 and b4153 and b4154
+ANPRT,single,1,1,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b1263
+POX,single,1,1,1,Oxidative Phosphorylation,b0871
+CHORM,or_only,2,1,2,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b2599 or b2600
+PTAr,or_only,2,1,2,Pyruvate Metabolism,b2297 or b2458
+CHORS,single,1,1,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b2329
+IGPS,single,1,1,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b1262
+ACKr,or_only,3,1,3,Pyruvate Metabolism,b2296 or b1849 or b3115
+LEUTAi,or_only,2,1,2,"Valine, Leucine, and Isoleucine Metabolism",b3770 or b4054
+DMATT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0421
+GRTT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0421
+UPP3S,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3804
+UPPDC1,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3997
+TMDPP,single,1,1,1,Nucleotide Salvage Pathway,b4382
+MOAT,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3633
+UDCPDPS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0174
+ECOAH6,or_only,2,1,2,Membrane Lipid Metabolism,b2341 or b3846
+USHD,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b0524
+ENO,single,1,1,1,Glycolysis/Gluconeogenesis,b2779
+FBA,or_only,2,1,2,Glycolysis/Gluconeogenesis,b2925 or b2097
+HCO3E,or_only,2,1,2,Unassigned,b0126 or b0339
+MGSA,single,1,1,1,Methylglyoxal Metabolism,b0963
+IMPC,single,1,1,1,Purine and Pyrimidine Biosynthesis,b4006
+IMPD,single,1,1,1,Purine and Pyrimidine Biosynthesis,b2508
+PPS,single,1,1,1,Glycolysis/Gluconeogenesis,b1702
+ECOAH4,or_only,2,1,2,Membrane Lipid Metabolism,b2341 or b3846
+LPADSS,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b0182
+GLUTRS,single,1,1,1,tRNA Charging,b2400
+TDSK,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b0915
+PGI,single,1,1,1,Glycolysis/Gluconeogenesis,b4025
+TMPPP,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3993
+PGK,single,1,1,1,Glycolysis/Gluconeogenesis,b2926
+EDA,single,1,1,1,Pentose Phosphate Pathway,b1850
+NTPP1,or_only,2,1,2,Nucleotide Salvage Pathway,b0099 or b2781
+URIK1,single,1,1,1,Nucleotide Salvage Pathway,b2066
+URIK2,single,1,1,1,Nucleotide Salvage Pathway,b2066
+NTPP2,or_only,2,1,2,Nucleotide Salvage Pathway,b0099 or b2781
+PGL,single,1,1,1,Pentose Phosphate Pathway,b0767
+NTPTP1,single,1,1,1,Nucleotide Salvage Pathway,b0160
+NTPTP2,single,1,1,1,Nucleotide Salvage Pathway,b0160
+CYTDK1,single,1,1,1,Nucleotide Salvage Pathway,b2066
+RPE,single,1,1,1,Pentose Phosphate Pathway,b3386
+DHQTi,single,1,1,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b1693
+IPMD,or_only,2,1,2,"Valine, Leucine, and Isoleucine Metabolism",b0073 or b1800
+AIRC3,single,1,1,1,Purine and Pyrimidine Biosynthesis,b0523
+TALA,or_only,2,1,2,Pentose Phosphate Pathway,b0008 or b2464
+PUNP1,single,1,1,1,Nucleotide Salvage Pathway,b4384
+PUNP2,single,1,1,1,Nucleotide Salvage Pathway,b4384
+PUNP3,or_only,2,1,2,Nucleotide Salvage Pathway,b2407 or b4384
+ADSL2r,single,1,1,1,Purine and Pyrimidine Biosynthesis,b1131
+TKT1,or_only,2,1,2,Pentose Phosphate Pathway,b2935 or b2465
+PUNP5,or_only,2,1,2,Nucleotide Salvage Pathway,b2407 or b4384
+PUNP6,or_only,2,1,2,Nucleotide Salvage Pathway,b4384 or b2407
+PUNP7,single,1,1,1,Nucleotide Salvage Pathway,b2407
+G6PDA,single,1,1,1,Alternate Carbon Metabolism,b0678
+RNDR1,other,0,0,0,Nucleotide Salvage Pathway,(b2582 and (b2234 and b2235)) or (b3781 and (b2234 and b2235))
+ALCD2x,or_only,2,1,2,Pyruvate Metabolism,b1241 or b1478
+RNDR3,other,0,0,0,Nucleotide Salvage Pathway,(b3781 and (b2234 and b2235)) or (b2582 and (b2234 and b2235))
+RNDR4,other,0,0,0,Nucleotide Salvage Pathway,(b3781 and (b2234 and b2235)) or ((b2234 and b2235) and b2582)
+ALDD2y,or_only,5,1,5,Alternate Carbon Metabolism,b3588 or b3011 or b3003 or b0493 or b4269
+TMDS,single,1,1,1,Nucleotide Salvage Pathway,b2827
+RMI,single,1,1,1,Alternate Carbon Metabolism,b3903
+TMDK1,single,1,1,1,Nucleotide Salvage Pathway,b1238
+LYSAM,single,1,1,1,Threonine and Lysine Metabolism,b4146
+PPCDC,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3639
+FTHFD,single,1,1,1,Folate Metabolism,b1232
+DHAD1,single,1,1,1,"Valine, Leucine, and Isoleucine Metabolism",b3771
+IPPMIa,and_only,2,2,1,"Valine, Leucine, and Isoleucine Metabolism",b0071 and b0072
+G3PD7,and_only,3,3,1,Oxidative Phosphorylation,b2243 and b2242 and b2241
+EDD,single,1,1,1,Pentose Phosphate Pathway,b1851
+NADH9,or_only,4,1,4,Oxidative Phosphorylation,b1109 or b1004 or b0046 or b3713
+NADH10,or_only,4,1,4,Oxidative Phosphorylation,b1109 or b3713 or b0046 or b1004
+ADK4,single,1,1,1,Nucleotide Salvage Pathway,b0474
+INSK,single,1,1,1,Nucleotide Salvage Pathway,b0477
+MDH,single,1,1,1,Citric Acid Cycle,b3236
+ABTA,or_only,2,1,2,Arginine and Proline Metabolism,b2662 or b1302
+FUM,or_only,3,1,3,Citric Acid Cycle,b1612 or b4122 or b1611
+FMNAT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0025
+PYDXNK,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2418
+PYAM5PO,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1638
+SSALx,single,1,1,1,Arginine and Proline Metabolism,b1525
+ASPT,single,1,1,1,Alanine and Aspartate Metabolism,b4139
+OHPBAT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0907
+SERD_L,or_only,5,1,5,Glycine and Serine Metabolism,b4471 or b1814 or b2797 or b3708 or b3117
+NADDP,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b3996 or b2411
+THRD,or_only,2,1,2,Glycine and Serine Metabolism,b3616 or b3589
+NMNAT,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b4390 or b0639
+KARA1,single,1,1,1,"Valine, Leucine, and Isoleucine Metabolism",b3774
+HMPK1,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b2103 or b2418
+KARA2,single,1,1,1,"Valine, Leucine, and Isoleucine Metabolism",b3774
+ACCOAC,and_only,4,4,1,Membrane Lipid Metabolism,b2316 and b3255 and b3256 and b0185
+NADK,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2615
+GLXCL,single,1,1,1,Glyoxylate Metabolism,b0507
+ICHORS_copy2,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2265
+SUCBZS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2261
+DHBD,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0596
+ICHORT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0595
+GLUTRR,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1210
+GLCS1,single,1,1,1,Glycolysis/Gluconeogenesis,b3429
+GLCP,or_only,2,1,2,Glycolysis/Gluconeogenesis,b3428 or b3417
+RBK_L1,single,1,1,1,Alternate Carbon Metabolism,b0063
+RBP4E,or_only,3,1,3,Alternate Carbon Metabolism,b0061 or b4198 or b3583
+TARTD,and_only,2,2,1,Alternate Carbon Metabolism,b3062 and b3061
+NTD2,or_only,3,1,3,Nucleotide Salvage Pathway,b2744 or b4374 or b0675
+GLCRAL,single,1,1,1,Alternate Carbon Metabolism,b3126
+NTD4,or_only,2,1,2,Nucleotide Salvage Pathway,b2744 or b0675
+NTD5,or_only,4,1,4,Nucleotide Salvage Pathway,b2744 or b4374 or b2291 or b2361
+KAS14,or_only,2,1,2,Membrane Lipid Metabolism,b2323 or b1095
+HEMEOS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0428
+ADMDC,single,1,1,1,Arginine and Proline Metabolism,b0120
+AGMT,single,1,1,1,Arginine and Proline Metabolism,b2937
+NTD6,or_only,3,1,3,Nucleotide Salvage Pathway,b2744 or b2291 or b2361
+LGTHL,single,1,1,1,Methylglyoxal Metabolism,b1651
+PYDXPP,or_only,4,1,4,Cofactor and Prosthetic Group Biosynthesis,b0446 or b3826 or b0766 or b0675
+PDXPP,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0766
+ARGDC,single,1,1,1,Arginine and Proline Metabolism,b4117
+HACD6,or_only,2,1,2,Membrane Lipid Metabolism,b3846 or b2341
+ECOAH1,or_only,2,1,2,Membrane Lipid Metabolism,b2341 or b3846
+ECOAH2,or_only,2,1,2,Membrane Lipid Metabolism,b2341 or b3846
+ARGSS,single,1,1,1,Arginine and Proline Metabolism,b3172
+AGPR,single,1,1,1,Arginine and Proline Metabolism,b3958
+SPMS,single,1,1,1,Arginine and Proline Metabolism,b0121
+G1SAT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0154
+KDOCT2,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b0918
+ECOAH3,or_only,2,1,2,Membrane Lipid Metabolism,b2341 or b3846
+UGLT,single,1,1,1,Alternate Carbon Metabolism,b0758
+EDTXS1,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b1054
+DXPS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0420
+OAADC,single,1,1,1,Pyruvate Metabolism,b1850
+MNNH,single,1,1,1,Alternate Carbon Metabolism,b4322
+CDPMEK,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1208
+EDTXS2,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b1855
+ALTRH,single,1,1,1,Alternate Carbon Metabolism,b3091
+MECDPS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2746
+GUI1,single,1,1,1,Alternate Carbon Metabolism,b3092
+EDTXS3,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b2378
+PGAMT,single,1,1,1,Cell Envelope Biosynthesis,b3176
+DDGLK,single,1,1,1,Alternate Carbon Metabolism,b3526
+EDTXS4,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b1855
+XYLI2,single,1,1,1,Alternate Carbon Metabolism,b3565
+PMANM,single,1,1,1,Alternate Carbon Metabolism,b2048
+ICL,single,1,1,1,Anaplerotic Reactions,b4015
+UAGDP,single,1,1,1,Cell Envelope Biosynthesis,b3730
+UAGCVT,single,1,1,1,Cell Envelope Biosynthesis,b3189
+GLUR,single,1,1,1,Cell Envelope Biosynthesis,b3967
+UAG2E,single,1,1,1,Cell Envelope Biosynthesis,b3786
+GLYCL,and_only,4,4,1,Folate Metabolism,b2904 and b2903 and b0116 and b2905
+NNDPR,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0109
+HCYSMT,single,1,1,1,Methionine Metabolism,b0261
+MACPD,single,1,1,1,Membrane Lipid Metabolism,b2323
+DMQMT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2232
+UDPG4E,single,1,1,1,Alternate Carbon Metabolism,b0759
+LACZ,single,1,1,1,Alternate Carbon Metabolism,b0344
+TRE6PH,single,1,1,1,Alternate Carbon Metabolism,b4239
+XYLI1,single,1,1,1,Alternate Carbon Metabolism,b3565
+PPC,single,1,1,1,Anaplerotic Reactions,b3956
+ICHORS_copy1,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0593
+HACD4,or_only,2,1,2,Membrane Lipid Metabolism,b3846 or b2341
+G3PT,or_only,2,1,2,Alternate Carbon Metabolism,b0822 or b0675
+CINNDO,and_only,4,4,1,Alternate Carbon Metabolism,b2542 and b2538 and b2540 and b2539
+DHPPD,single,1,1,1,Alternate Carbon Metabolism,b2541
+HACD5,or_only,2,1,2,Membrane Lipid Metabolism,b3846 or b2341
+DHCIND,single,1,1,1,Alternate Carbon Metabolism,b2541
+HACD7,or_only,2,1,2,Membrane Lipid Metabolism,b2341 or b3846
+CITL,other,0,0,0,Citric Acid Cycle,b0614 and (b0617 and b0616 and b0615)
+GOFUCR,single,1,1,1,Cell Envelope Biosynthesis,b2052
+PYDXK,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b2418 or b1636
+HPPK2,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0142
+PTPATi,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3634
+HEX7,single,1,1,1,Alternate Carbon Metabolism,b0394
+DXPRIi,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0173
+GTPCII2,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1277
+SADT2,and_only,2,2,1,Cysteine Metabolism,b2752 and b2751
+OPHBDC,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3843
+AACPS1,and_only,2,2,1,Cell Envelope Biosynthesis,b1094 and b2836
+OHPHM,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2232
+GHMT2r,single,1,1,1,Glycine and Serine Metabolism,b2551
+DHORD2,single,1,1,1,Purine and Pyrimidine Biosynthesis,b0945
+LCARS,single,1,1,1,Alternate Carbon Metabolism,b2799
+ALCD19,or_only,2,1,2,Alternate Carbon Metabolism,b1478 or b1241
+RMPA,single,1,1,1,Alternate Carbon Metabolism,b3902
+SBTPD,single,1,1,1,Alternate Carbon Metabolism,b2705
+PFK_2,single,1,1,1,Alternate Carbon Metabolism,b3916
+GLTPD,single,1,1,1,Alternate Carbon Metabolism,b2091
+ACACCT,other,0,0,0,Alternate Carbon Metabolism,(b2222 and b2221) or b1694
+SDPDS,single,1,1,1,Threonine and Lysine Metabolism,b2472
+BUTCT,and_only,2,2,1,Alternate Carbon Metabolism,b2222 and b2221
+TGBPA,other,0,0,0,Alternate Carbon Metabolism,(b3132 and b3137) or (b2095 and b2096)
+MANAO,single,1,1,1,Alternate Carbon Metabolism,b4323
+TAGURr,single,1,1,1,Alternate Carbon Metabolism,b1521
+DMSOR1,other,0,0,0,Oxidative Phosphorylation,(b1589 and b1590 and b1588 and b1587) or (b0895 and b0896 and b0894)
+PGLYCP,single,1,1,1,Alternate Carbon Metabolism,b3385
+2DGULRx,single,1,1,1,Alternate Carbon Metabolism,b3553
+DKGLCNR2y,single,1,1,1,Alternate Carbon Metabolism,b3553
+G1PTT,or_only,2,1,2,Cell Envelope Biosynthesis,b2039 or b3789
+TDPGDH,or_only,2,1,2,Cell Envelope Biosynthesis,b3788 or b2041
+ADCS,and_only,2,2,1,Cofactor and Prosthetic Group Biosynthesis,b1812 and b3360
+ADCL,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b1096 or b4039
+2DGULRy,single,1,1,1,Alternate Carbon Metabolism,b3553
+DHAPT,and_only,5,5,1,Alternate Carbon Metabolism,b1200 and b1198 and b2416 and b2415 and b1199
+UDPGALM,single,1,1,1,Cell Envelope Biosynthesis,b2036
+TDPDRE,single,1,1,1,Cell Envelope Biosynthesis,b2038
+TDPDRR,single,1,1,1,Cell Envelope Biosynthesis,b2040
+UMPK,or_only,2,1,2,Nucleotide Salvage Pathway,b0910 or b0171
+RZ5PP,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0638
+DDPGALA,single,1,1,1,Alternate Carbon Metabolism,b4477
+DURIK1,single,1,1,1,Nucleotide Salvage Pathway,b1238
+G3PD6,and_only,3,3,1,Oxidative Phosphorylation,b2243 and b2242 and b2241
+ALLTN,single,1,1,1,Nitrogen Metabolism,b0512
+UAPGR,single,1,1,1,Cell Envelope Biosynthesis,b3972
+UPPRT,single,1,1,1,Nucleotide Salvage Pathway,b2498
+NTD9,or_only,4,1,4,Nucleotide Salvage Pathway,b2744 or b3399 or b2361 or b0675
+CTPS2,single,1,1,1,Purine and Pyrimidine Biosynthesis,b2780
+NTD1,or_only,4,1,4,Nucleotide Salvage Pathway,b2744 or b4374 or b2291 or b2361
+NTD7,or_only,4,1,4,Nucleotide Salvage Pathway,b2744 or b2361 or b3399 or b0675
+PAPPT3,single,1,1,1,Cell Envelope Biosynthesis,b0087
+UAGPT3,single,1,1,1,Cell Envelope Biosynthesis,b0090
+NDPK7,or_only,2,1,2,Nucleotide Salvage Pathway,b0474 or b2518
+AOBUTDs,single,1,1,1,Threonine and Lysine Metabolism,s0001
+GLYAT,single,1,1,1,Glycine and Serine Metabolism,b3617
+ADNUC,single,1,1,1,Alternate Carbon Metabolism,b0030
+GMHEPPA,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b0200
+S7PI,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b0222
+TRPS3,and_only,2,2,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b1260 and b1261
+F6PA,or_only,2,1,2,Glycolysis/Gluconeogenesis,b0825 or b3946
+AGMHE,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3619
+CRNBTCT,single,1,1,1,Oxidative Phosphorylation,b0038
+CRNCBCT,single,1,1,1,Oxidative Phosphorylation,b0038
+NTD10,single,1,1,1,Nucleotide Salvage Pathway,b2744
+CRNCDH,single,1,1,1,Oxidative Phosphorylation,b0036
+GMHEPAT,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3052
+ADPT,single,1,1,1,Nucleotide Salvage Pathway,b0469
+IDOND,single,1,1,1,Alternate Carbon Metabolism,b4267
+IDOND2,single,1,1,1,Alternate Carbon Metabolism,b4267
+FADRx,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3844
+GTPDPK,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2784
+GLYCLTDx,or_only,2,1,2,Glyoxylate Metabolism,b3553 or b1033
+ADK1,single,1,1,1,Nucleotide Salvage Pathway,b0474
+NDPK2,or_only,2,1,2,Nucleotide Salvage Pathway,b0474 or b2518
+NDPK3,or_only,2,1,2,Nucleotide Salvage Pathway,b2518 or b0474
+HPYRRy,or_only,2,1,2,Alternate Carbon Metabolism,b1033 or b3553
+NDPK4,or_only,2,1,2,Nucleotide Salvage Pathway,b0474 or b2518
+ACODA,single,1,1,1,Arginine and Proline Metabolism,b3957
+ADA,single,1,1,1,Nucleotide Salvage Pathway,b1623
+DADA,single,1,1,1,Nucleotide Salvage Pathway,b1623
+ADD,single,1,1,1,Nucleotide Salvage Pathway,b3665
+FCLT,or_only,3,1,3,Cofactor and Prosthetic Group Biosynthesis,b0475 or b2431 or b1019
+HBZOPT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b4040
+PNTK,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3974
+ADSS,single,1,1,1,Purine and Pyrimidine Biosynthesis,b4177
+AGDC,single,1,1,1,Alternate Carbon Metabolism,b0677
+OCTDPS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3187
+ASNN,or_only,2,1,2,Alanine and Aspartate Metabolism,b1767 or b0828
+DPCOAK,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0103
+HETZK,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2104
+ASNS2,or_only,2,1,2,Alanine and Aspartate Metabolism,b3744 or b0674
+ASPCT,other,0,0,0,Purine and Pyrimidine Biosynthesis,(b4244 and b4245) or b4245
+KDOPS,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b1215
+KDOPP,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3198
+DMPPS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0029
+MCOATA,and_only,2,2,1,Membrane Lipid Metabolism,b1094 and b1092
+IPDPS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0029
+AST,single,1,1,1,Arginine and Proline Metabolism,b1747
+SGDS,single,1,1,1,Arginine and Proline Metabolism,b1744
+CYNTAH,single,1,1,1,Nitrogen Metabolism,b0340
+DAPE,single,1,1,1,Threonine and Lysine Metabolism,b3809
+DHDPRy,single,1,1,1,Threonine and Lysine Metabolism,b0031
+HSK,single,1,1,1,Threonine and Lysine Metabolism,b0003
+SDPTA,or_only,5,1,5,Threonine and Lysine Metabolism,b3359 or b1302 or b1748 or b2662 or b0907
+GSPMDA,single,1,1,1,Arginine and Proline Metabolism,b2988
+GSPMDS,single,1,1,1,Arginine and Proline Metabolism,b2988
+GUAD,single,1,1,1,Nucleotide Salvage Pathway,b2883
+THRS,single,1,1,1,Threonine and Lysine Metabolism,b0004
+HSST,single,1,1,1,Methionine Metabolism,b4013
+PPNDH,single,1,1,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b2599
+TMAOR1,other,0,0,0,Oxidative Phosphorylation,(b0895 and b0896 and b0894) or (b1589 and b1590 and b1588 and b1587)
+TMAOR2,and_only,3,3,1,Oxidative Phosphorylation,b0895 and b0896 and b0894
+DGK1,single,1,1,1,Nucleotide Salvage Pathway,b3648
+DTMPK,single,1,1,1,Nucleotide Salvage Pathway,b1098
+NDPK1,or_only,2,1,2,Nucleotide Salvage Pathway,b0474 or b2518
+TRDR,other,0,0,0,Oxidative Phosphorylation,(b0888 and b3781) or (b2582 and b0888)
+DDPA,or_only,3,1,3,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b2601 or b0754 or b1704
+NMNDA,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2700
+NNAM,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1768
+P5CD,single,1,1,1,Arginine and Proline Metabolism,b1014
+PGMT,or_only,3,1,3,Alternate Carbon Metabolism,b2690 or b0688 or b1317
+FRUK,single,1,1,1,Alternate Carbon Metabolism,b2168
+SPMDAT1,single,1,1,1,Arginine and Proline Metabolism,b1584
+RHCCE,single,1,1,1,Methionine Metabolism,b2687
+KG6PDC,or_only,2,1,2,Alternate Carbon Metabolism,b4196 or b3581
+SPMDAT2,single,1,1,1,Arginine and Proline Metabolism,b1584
+TDPADGAT,single,1,1,1,Cell Envelope Biosynthesis,b3790
+MALS,or_only,2,1,2,Anaplerotic Reactions,b4014 or b2976
+X5PL3E,or_only,2,1,2,Alternate Carbon Metabolism,b4197 or b3582
+DOGULNR,single,1,1,1,Alternate Carbon Metabolism,b3575
+TRE6PP,single,1,1,1,Alternate Carbon Metabolism,b1897
+BETALDHx,single,1,1,1,Unassigned,b0312
+BETALDHy,single,1,1,1,Unassigned,b0312
+MLTG3,single,1,1,1,Alternate Carbon Metabolism,b0403
+ADPRDP,or_only,2,1,2,Nucleotide Salvage Pathway,b3397 or b3034
+DKGLCNR1,or_only,2,1,2,Alternate Carbon Metabolism,b3012 or b0207
+NADTRHD,single,1,1,1,Oxidative Phosphorylation,b3962
+AACPS2,and_only,2,2,1,Cell Envelope Biosynthesis,b1094 and b2836
+FMNRx2,other,0,0,0,Cofactor and Prosthetic Group Biosynthesis,b3844 or b0937 or (b2764 and b2763)
+ACPS1,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b2563 or b3475
+ARAI,single,1,1,1,Alternate Carbon Metabolism,b0062
+M1PD,single,1,1,1,Alternate Carbon Metabolism,b3600
+G3PD2,single,1,1,1,Alternate Carbon Metabolism,b3608
+GALS3,single,1,1,1,Alternate Carbon Metabolism,b4119
+FCI,single,1,1,1,Alternate Carbon Metabolism,b2802
+FCLK,single,1,1,1,Alternate Carbon Metabolism,b2803
+FCLPA,or_only,2,1,2,Alternate Carbon Metabolism,b2738 or b2800
+GMPS2,single,1,1,1,Purine and Pyrimidine Biosynthesis,b2507
+AMPN,single,1,1,1,Nucleotide Salvage Pathway,b1982
+GSNK,single,1,1,1,Nucleotide Salvage Pathway,b0477
+ACCOAL,or_only,2,1,2,Alternate Carbon Metabolism,b4069 or b0335
+GALUi,single,1,1,1,Cell Envelope Biosynthesis,b1236
+AACPS3,and_only,2,2,1,Cell Envelope Biosynthesis,b1094 and b2836
+U23GAAT,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b0179
+UAAGDS,single,1,1,1,Cell Envelope Biosynthesis,b0085
+AACPS4,and_only,2,2,1,Cell Envelope Biosynthesis,b2836 and b1094
+UAMAS,single,1,1,1,Cell Envelope Biosynthesis,b0091
+UAMAGS,single,1,1,1,Cell Envelope Biosynthesis,b0088
+UGLYCH,single,1,1,1,Nitrogen Metabolism,b0505
+NTPP3,or_only,3,1,3,Nucleotide Salvage Pathway,b2251 or b2781 or b1759
+NTPP6,or_only,2,1,2,Nucleotide Salvage Pathway,b2781 or b0905
+NTPP7,or_only,3,1,3,Nucleotide Salvage Pathway,b2781 or b2251 or b3248
+OP4ENH,single,1,1,1,Alternate Carbon Metabolism,b0350
+HOPNTAL,single,1,1,1,Alternate Carbon Metabolism,b0352
+NTPP8,or_only,2,1,2,Nucleotide Salvage Pathway,b2781 or b3248
+P5CR,single,1,1,1,Arginine and Proline Metabolism,b0386
+CYANST,or_only,3,1,3,Unassigned,b3425 or b2668 or b2521
+DHPPDA2,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0414
+3HPPPNH,single,1,1,1,Alternate Carbon Metabolism,b0347
+G5SADs,single,1,1,1,Arginine and Proline Metabolism,s0001
+GMAND,single,1,1,1,Cell Envelope Biosynthesis,b2053
+PPCSCT,single,1,1,1,Alternate Carbon Metabolism,b2920
+CYTD,single,1,1,1,Nucleotide Salvage Pathway,b2143
+AKGDH,and_only,3,3,1,Citric Acid Cycle,b0727 and b0116 and b0726
+HPYRRx,or_only,2,1,2,Alternate Carbon Metabolism,b1033 or b3553
+GLYCDx,single,1,1,1,Alternate Carbon Metabolism,b3945
+ASP1DC,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0131
+UGMDDS,single,1,1,1,Cell Envelope Biosynthesis,b0086
+DCYTD,single,1,1,1,Nucleotide Salvage Pathway,b2143
+DBTS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0778
+DCTPD,single,1,1,1,Nucleotide Salvage Pathway,b2065
+UHGADA,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b0096
+AMANK,single,1,1,1,Alternate Carbon Metabolism,b3222
+UAGAAT,and_only,2,2,1,Lipopolysaccharide Biosynthesis / Recycling,b1094 and b0181
+ATPPRT,single,1,1,1,Histidine Metabolism,b2019
+HISTD,single,1,1,1,Histidine Metabolism,b2020
+DHDPS,single,1,1,1,Threonine and Lysine Metabolism,b2478
+G1PACT,single,1,1,1,Cell Envelope Biosynthesis,b3730
+GART,single,1,1,1,Purine and Pyrimidine Biosynthesis,b1849
+CSND,single,1,1,1,Nucleotide Salvage Pathway,b0337
+GF6PTA,single,1,1,1,Cell Envelope Biosynthesis,b3729
+IGPDH,single,1,1,1,Histidine Metabolism,b2022
+PRPPS,single,1,1,1,Histidine Metabolism,b1207
+GLUCYS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2688
+PRATPP,single,1,1,1,Histidine Metabolism,b2026
+GLUN,or_only,2,1,2,Glutamate Metabolism,b0485 or b1524
+PRMICI,single,1,1,1,Histidine Metabolism,b2024
+GLUPRT,single,1,1,1,Purine and Pyrimidine Biosynthesis,b2312
+GMPR,single,1,1,1,Purine and Pyrimidine Biosynthesis,b0104
+SERAT,single,1,1,1,Cysteine Metabolism,b3607
+CYSS,or_only,2,1,2,Cysteine Metabolism,b2421 or b2414
+NADS1,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1740
+BPNT,single,1,1,1,Cysteine Metabolism,b4214
+PAPSR,other,0,0,0,Cysteine Metabolism,(b2582 and b2762) or (b3781 and b2762)
+ASPK,or_only,3,1,3,Threonine and Lysine Metabolism,b0002 or b3940 or b4024
+ASAD,single,1,1,1,Threonine and Lysine Metabolism,b3433
+DAPDC,single,1,1,1,Threonine and Lysine Metabolism,b2838
+NTRIR2x,and_only,2,2,1,Oxidative Phosphorylation,b3366 and b3365
+OCBT,or_only,2,1,2,Arginine and Proline Metabolism,b4254 or b0273
+GARFT,single,1,1,1,Purine and Pyrimidine Biosynthesis,b2500
+GPDDA1,single,1,1,1,Glycerophospholipid Metabolism,b3449
+GPDDA2,single,1,1,1,Glycerophospholipid Metabolism,b3449
+PHETA1,or_only,3,1,3,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b4054 or b0928 or b3770
+PPND,single,1,1,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b2600
+METAT,single,1,1,1,Methionine Metabolism,b2942
+ASCBPL,single,1,1,1,Alternate Carbon Metabolism,b4192
+ACBIPGT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1993
+TRPS1,and_only,2,2,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b1260 and b1261
+PRAMPC,single,1,1,1,Histidine Metabolism,b2026
+ADOCBLS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1992
+ADOCBIK,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1993
+TMPK,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0417
+HPPPNDO,single,1,1,1,Alternate Carbon Metabolism,b0348
+MCITL2,single,1,1,1,Alternate Carbon Metabolism,b0331
+DXYLK,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3564
+MDH3,single,1,1,1,Citric Acid Cycle,b2210
+SOTA,single,1,1,1,Arginine and Proline Metabolism,b1748
+DHCINDO,single,1,1,1,Alternate Carbon Metabolism,b0348
+SGSAD,single,1,1,1,Arginine and Proline Metabolism,b1746
+HKNDDH,single,1,1,1,Alternate Carbon Metabolism,b0349
+HKNTDH,single,1,1,1,Alternate Carbon Metabolism,b0349
+GLYCK2,single,1,1,1,Glycine and Serine Metabolism,b3124
+PTA2,single,1,1,1,Alternate Carbon Metabolism,b2297
+MDH2,single,1,1,1,Citric Acid Cycle,b2210
+ACOTA,or_only,4,1,4,Arginine and Proline Metabolism,b1748 or b3359 or b2662 or b1302
+GPDDA5,single,1,1,1,Glycerophospholipid Metabolism,b3449
+PDX5PS,and_only,2,2,1,Cofactor and Prosthetic Group Biosynthesis,b2564 and b0052
+PPBNGS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0369
+ENTCS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0583
+SULR,and_only,2,2,1,Cysteine Metabolism,b2764 and b2763
+MANPGH,single,1,1,1,Alternate Carbon Metabolism,b0732
+URDGLYCD,single,1,1,1,Alternate Carbon Metabolism,b0517
+CBMKr,single,1,1,1,Nitrogen Metabolism,b0521
+PPNCL2,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3639
+PRAGSr,single,1,1,1,Purine and Pyrimidine Biosynthesis,b4005
+PRFGS,single,1,1,1,Purine and Pyrimidine Biosynthesis,b2557
+AMANAPEr,single,1,1,1,Alternate Carbon Metabolism,b3223
+ACM6PH,single,1,1,1,Alternate Carbon Metabolism,b2428
+NNATr,single,1,1,1,Nucleotide Salvage Pathway,b0639
+CYTDH,or_only,3,1,3,Alternate Carbon Metabolism,b2162 or b0651 or b0030
+ETHAAL,and_only,2,2,1,Cell Envelope Biosynthesis,b2441 and b2440
+MAN1PT2,single,1,1,1,Cell Envelope Biosynthesis,b2049
+PSERT,single,1,1,1,Glycine and Serine Metabolism,b0907
+AP4AH,single,1,1,1,Nucleotide Salvage Pathway,b0049
+AP5AH,single,1,1,1,Nucleotide Salvage Pathway,b0049
+ADNCYC,single,1,1,1,Nucleotide Salvage Pathway,b3806
+AIRC2,single,1,1,1,Purine and Pyrimidine Biosynthesis,b0522
+GAPD,single,1,1,1,Glycolysis/Gluconeogenesis,b1779
+MI1PP,single,1,1,1,Cell Envelope Biosynthesis,b2533
+MCITS,single,1,1,1,Alternate Carbon Metabolism,b0333
+PPAKr,single,1,1,1,Alternate Carbon Metabolism,b3115
+HEX1,single,1,1,1,Glycolysis/Gluconeogenesis,b2388
+GND,single,1,1,1,Pentose Phosphate Pathway,b2029
+TAUDO,single,1,1,1,Alternate Carbon Metabolism,b0368
+NTP3,or_only,7,1,7,Nucleotide Salvage Pathway,b4161 or b4352 or b2727 or b2918 or b2173 or b3590 or b4173
+PPM2,single,1,1,1,Alternate Carbon Metabolism,b4383
+MOAT2,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3633
+G6PDH2r,single,1,1,1,Pentose Phosphate Pathway,b1852
+ME2,single,1,1,1,Anaplerotic Reactions,b2463
+ARGSL,single,1,1,1,Arginine and Proline Metabolism,b3960
+CBPS,and_only,2,2,1,Arginine and Proline Metabolism,b0032 and b0033
+GLU5K,single,1,1,1,Arginine and Proline Metabolism,b0242
+IPPS,single,1,1,1,"Valine, Leucine, and Isoleucine Metabolism",b0074
+ACOATA,and_only,2,2,1,Membrane Lipid Metabolism,b1094 and b1091
+NADH5,or_only,4,1,4,Oxidative Phosphorylation,b1109 or b0046 or b3713 or b1004
+MOHMT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0134
+MLTG2,single,1,1,1,Alternate Carbon Metabolism,b0403
+MLTG1,single,1,1,1,Alternate Carbon Metabolism,b0403
+AMALT3,single,1,1,1,Alternate Carbon Metabolism,b3416
+MLTP3,single,1,1,1,Alternate Carbon Metabolism,b3417
+SPODM,or_only,2,1,2,Unassigned,b3908 or b1656
+AHCYSNS,single,1,1,1,Methionine Metabolism,b0159
+ACNML,single,1,1,1,Alternate Carbon Metabolism,b3225
+TMK,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1106
+NTPP4,or_only,2,1,2,Nucleotide Salvage Pathway,b1759 or b2781
+GMPS,single,1,1,1,Purine and Pyrimidine Biosynthesis,b2507
+CAT,or_only,2,1,2,Unassigned,b1732 or b3942
+UDPGD,single,1,1,1,Cell Envelope Biosynthesis,b2028
+SERASr,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0586
+GLCRD,or_only,2,1,2,Alternate Carbon Metabolism,b2788 or b2787
+PPPNDO,and_only,4,4,1,Alternate Carbon Metabolism,b2542 and b2538 and b2540 and b2539
+26DAHtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+HCINNMtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+HPPPNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0929 or b1377 or b2215 or b0241
+ACtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ACALDtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+CHRPL,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b4039 or b1096
+TDPAGTA,single,1,1,1,Cell Envelope Biosynthesis,b3791
+UACMAMO,single,1,1,1,Cell Envelope Biosynthesis,b3787
+FBA3,single,1,1,1,Pentose Phosphate Pathway,b2925
+PMPK,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2103
+LCADi,single,1,1,1,Alternate Carbon Metabolism,b1415
+ACMANAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b0241 or b0929 or b1377
+ACMUMtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ACACT7r,or_only,2,1,2,Membrane Lipid Metabolism,b2342 or b3845
+PSP_L,single,1,1,1,Glycine and Serine Metabolism,b4388
+ADK3,single,1,1,1,Nucleotide Salvage Pathway,b0474
+GLUDC,or_only,2,1,2,Glutamate Metabolism,b3517 or b1493
+ACACT2r,or_only,2,1,2,Membrane Lipid Metabolism,b2342 or b3845
+BSORy,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3551
+DMSOR2,and_only,3,3,1,Oxidative Phosphorylation,b0895 and b0896 and b0894
+ADSK,single,1,1,1,Cysteine Metabolism,b2750
+ACACT3r,or_only,2,1,2,Membrane Lipid Metabolism,b2342 or b3845
+ACACT4r,or_only,2,1,2,Membrane Lipid Metabolism,b2342 or b3845
+SUCCt2_2pp,or_only,2,1,2,"Transport, Inner Membrane",b3528 or b0010
+SUCFUMtpp,or_only,3,1,3,"Transport, Inner Membrane",b4123 or b0621 or b4138
+HSDy,or_only,2,1,2,Threonine and Lysine Metabolism,b3940 or b0002
+CYSTL,or_only,2,1,2,Methionine Metabolism,b3008 or b1622
+ACMAMUT,single,1,1,1,Cell Envelope Biosynthesis,b3794
+SHSL1,single,1,1,1,Methionine Metabolism,b3939
+SSALy,or_only,2,1,2,Arginine and Proline Metabolism,b1525 or b2661
+SUCptspp,and_only,4,4,1,"Transport, Inner Membrane",b2417 and b2415 and b2416 and b2429
+SULabcpp,other,0,0,0,Inorganic Ion Transport and Metabolism,(b2423 and b2424 and b2422 and b2425) or (b0764 and b0765 and b0763) or (b2422 and b2423 and b2424 and b3917)
+TSULabcpp,other,0,0,0,Inorganic Ion Transport and Metabolism,(b2423 and b2422 and b2424 and b3917) or (b2422 and b2425 and b2424 and b2423)
+TARTRt7pp,single,1,1,1,"Transport, Inner Membrane",b3063
+DDGALK,single,1,1,1,Alternate Carbon Metabolism,b3693
+AB6PGH,or_only,3,1,3,Alternate Carbon Metabolism,b2901 or b3721 or b2716
+AMALT1,single,1,1,1,Alternate Carbon Metabolism,b3416
+AHGDx,single,1,1,1,Glycine and Serine Metabolism,b2913
+MLTP2,single,1,1,1,Alternate Carbon Metabolism,b3417
+TAURabcpp,and_only,3,3,1,"Transport, Inner Membrane",b0365 and b0367 and b0366
+THMDt2pp_copy1,or_only,2,1,2,"Transport, Inner Membrane",b2964 or b2393
+3HCINNMH,single,1,1,1,Alternate Carbon Metabolism,b0347
+BSORx,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3551
+PACCOAL,single,1,1,1,Alternate Carbon Metabolism,b1398
+GLUtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+Kt2pp,other,0,0,0,Inorganic Ion Transport and Metabolism,(b3849 and b1291 and b3290) or b1250 or (b1291 and b1363 and b3290) or b3747
+GLYtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GP4GH,single,1,1,1,Nucleotide Salvage Pathway,b0049
+GLYALDtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+AKGt2rpp,single,1,1,1,"Transport, Inner Membrane",b2587
+ACGAMT,single,1,1,1,Cell Envelope Biosynthesis,b3784
+XYLt2pp,single,1,1,1,"Transport, Inner Membrane",b4031
+GLYBtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GLYCtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GLYC3Ptex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GLYCLTtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GTPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b2215 or b0241 or b0929
+GUAtex,single,1,1,1,"Transport, Outer Membrane",b0411
+Htex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+H2tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+H2Otex,or_only,8,1,8,"Transport, Outer Membrane Porin",b3875 or s0001 or b1319 or b0957 or b2215 or b0241 or b1377 or b0929
+AADDGT,single,1,1,1,Cell Envelope Biosynthesis,b4481
+FACOAL160t2pp,or_only,2,1,2,Cell Envelope Biosynthesis,b1701 or b1805
+FACOAL180t2pp,or_only,2,1,2,Cell Envelope Biosynthesis,b1701 or b1805
+SPODMpp,single,1,1,1,Unassigned,b1646
+NO3R1bpp,other,0,0,0,Nitrogen Metabolism,b2205 and b2202 and b2204 and (b2206 and b2203)
+O2tpp,single,1,1,1,Inorganic Ion Transport and Metabolism,s0001
+PHYTSpp,single,1,1,1,Alternate Carbon Metabolism,b0980
+PPTHpp,single,1,1,1,Unassigned,b0383
+NO3R2pp,other,0,0,0,Oxidative Phosphorylation,(b1467 and b1468 and b1466 and b1465) or (b1224 and b1227 and b1226 and b1225)
+NTP3pp,single,1,1,1,Nucleotide Salvage Pathway,b0980
+NO3R2bpp,other,0,0,0,Nitrogen Metabolism,(b2206 and b2203) and b2202
+THMabcpp,and_only,3,3,1,"Transport, Inner Membrane",b0066 and b0068 and b0067
+THMDt2pp_copy2,single,1,1,1,"Transport, Inner Membrane",b2406
+THRabcpp,and_only,5,5,1,"Transport, Inner Membrane",b3456 and b3455 and b3460 and b3457 and b3454
+TREptspp,and_only,4,4,1,"Transport, Inner Membrane",b2417 and b4240 and b2416 and b2415
+THD2pp,and_only,2,2,1,Oxidative Phosphorylation,b1602 and b1603
+TMAOR1pp,other,0,0,0,Oxidative Phosphorylation,(b0997 and b0996) or (b1872 and b1873)
+TMAOR2pp,other,0,0,0,Oxidative Phosphorylation,(b0997 and b0996) or (b1872 and b1873)
+DAPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+TRPt2rpp,or_only,3,1,3,"Transport, Inner Membrane",b3161 or b3709 or b0112
+TYRt2rpp,or_only,2,1,2,"Transport, Inner Membrane",b1907 or b0112
+URIt2pp_copy1,or_only,2,1,2,"Transport, Inner Membrane",b2964 or b2393
+URIt2pp_copy2,single,1,1,1,"Transport, Inner Membrane",b2406
+VALabcpp,and_only,5,5,1,"Transport, Inner Membrane",b3457 and b3456 and b3460 and b3455 and b3454
+12PPDStex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+DDGLCNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+XTSNt2rpp,single,1,1,1,"Transport, Inner Membrane",b2406
+XYLabcpp,and_only,3,3,1,"Transport, Inner Membrane",b3568 and b3566 and b3567
+GMHEPK,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3052
+XYLUt2pp,and_only,3,3,1,"Transport, Inner Membrane",b3577 and b3578 and b3579
+THRt4pp,single,1,1,1,"Transport, Inner Membrane",b3089
+GALURtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GTPCI,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2153
+FDMO,single,1,1,1,Inorganic Ion Transport and Metabolism,b0935
+FEOXAMabcpp,and_only,3,3,1,Inorganic Ion Transport and Metabolism,b0152 and b0153 and b0151
+GALtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+CBL1abcpp,and_only,3,3,1,"Transport, Inner Membrane",b1709 and b0158 and b1711
+ACACt2pp,single,1,1,1,"Transport, Inner Membrane",b2223
+ACGAptspp,other,0,0,0,"Transport, Inner Membrane",(b2416 and b2417 and b2415 and b1101) or (b2415 and b2416 and b0679)
+ACMANAptspp,and_only,5,5,1,"Transport, Inner Membrane",b2415 and b1818 and b2416 and b1817 and b1819
+ACNAMt2pp,single,1,1,1,"Transport, Inner Membrane",b3224
+GALCTtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GALCTNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GALTtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+CHOLD,single,1,1,1,Unassigned,b0311
+TRE6PS,single,1,1,1,Alternate Carbon Metabolism,b1896
+DRPA,single,1,1,1,Alternate Carbon Metabolism,b4381
+TKT2,or_only,2,1,2,Pentose Phosphate Pathway,b2935 or b2465
+UDCPDP,or_only,3,1,3,Cell Envelope Biosynthesis,b0841 or b1278 or b3057
+FEENTERabcpp,and_only,4,4,1,Inorganic Ion Transport and Metabolism,b0589 and b0592 and b0590 and b0588
+FECRMabcpp,and_only,3,3,1,Inorganic Ion Transport and Metabolism,b0153 and b0152 and b0151
+TREH,single,1,1,1,Alternate Carbon Metabolism,b3519
+GAMtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GBBTNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ATPS4rpp,other,0,0,0,Oxidative Phosphorylation,(b3739 and (b3731 and b3733 and b3735 and b3734 and b3732) and (b3738 and b3736 and b3737)) or ((b3731 and b3733 and b3735 and b3734 and b3732) and (b3738 and b3736 and b3737))
+INDOLEtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ARBt2rpp,single,1,1,1,"Transport, Inner Membrane",b2841
+CYTK1,single,1,1,1,Nucleotide Salvage Pathway,b0910
+L_LACtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0929 or b1377 or b2215 or b0241
+ACt4pp,single,1,1,1,"Transport, Inner Membrane",b4067
+ADEt2rpp,or_only,3,1,3,"Transport, Inner Membrane",b3654 or b3714 or b3664
+CO2tpp,single,1,1,1,"Transport, Inner Membrane",s0001
+DMSOR1pp,and_only,2,2,1,Oxidative Phosphorylation,b1872 and b1873
+ARGabcpp,other,0,0,0,"Transport, Inner Membrane",(b2308 and b2306 and b2310 and b2307) or (b0864 and b0860 and b0863 and b0862 and b0861)
+ADNt2pp_copy1,or_only,2,1,2,"Transport, Inner Membrane",b2964 or b2393
+ADNt2pp_copy2,single,1,1,1,"Transport, Inner Membrane",b2406
+ALAabcpp,and_only,5,5,1,"Transport, Inner Membrane",b3454 and b3456 and b3455 and b3460 and b3457
+ALLabcpp,and_only,3,3,1,"Transport, Inner Membrane",b4087 and b4088 and b4086
+ALLTNt2rpp,single,1,1,1,"Transport, Inner Membrane",b0511
+ARBabcpp,and_only,3,3,1,"Transport, Inner Membrane",b4460 and b1901 and b1900
+ARGAGMt7pp,single,1,1,1,"Transport, Inner Membrane",b4115
+ASCBptspp,and_only,5,5,1,"Transport, Inner Membrane",b4195 and b4193 and b2415 and b2416 and b4194
+CYTK2,single,1,1,1,Nucleotide Salvage Pathway,b0910
+ASNt2rpp,single,1,1,1,"Transport, Inner Membrane",b1453
+ASPabcpp,and_only,4,4,1,"Transport, Inner Membrane",b0654 and b0652 and b0655 and b0653
+ASPt2pp,single,1,1,1,"Transport, Inner Membrane",b4077
+ECOAH8,or_only,2,1,2,Membrane Lipid Metabolism,b2341 or b3846
+GLCDpp,or_only,2,1,2,Oxidative Phosphorylation,b0124 or b0837
+GUAtpp,or_only,2,1,2,"Transport, Inner Membrane",b4464 or b4064
+ASPt2_2pp,single,1,1,1,"Transport, Inner Membrane",b3528
+HYD2pp,other,0,0,0,Oxidative Phosphorylation,(b0973 and b0974 and b0972) or (b2994 and b2997 and b2996 and b2995)
+GK1,single,1,1,1,Nucleotide Salvage Pathway,b3648
+HYXNtpp,or_only,2,1,2,"Transport, Inner Membrane",b4064 or b4464
+ASPt2_3pp,or_only,2,1,2,"Transport, Inner Membrane",b4138 or b4123
+HIStex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+FE3DCITabcpp,and_only,4,4,1,Inorganic Ion Transport and Metabolism,b4287 and b4288 and b4289 and b4290
+HXAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+HACD1,or_only,2,1,2,Membrane Lipid Metabolism,b3846 or b2341
+HYXNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b0241 or b0929 or b1377
+IDONtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ILEtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+INSTtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+INStex,single,1,1,1,"Transport, Outer Membrane",b0411
+Ktex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+CPGNtonex,other,0,0,0,"Transport, Outer Membrane",b1102 and (b1252 and b3005 and b3006)
+GLCRtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GLCNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GLCURtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GLNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0929 or b1377 or b2215 or b0241
+O2tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+HACD2,or_only,2,1,2,Membrane Lipid Metabolism,b3846 or b2341
+OCTAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+D_LACtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+NTD8pp,or_only,2,1,2,Nucleotide Salvage Pathway,b4055 or b0480
+ORNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+FRULYStex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MALTtexi,single,1,1,1,"Transport, Outer Membrane",b4036
+ECOAH5,or_only,2,1,2,Membrane Lipid Metabolism,b2341 or b3846
+DHFS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2315
+CITt7pp,single,1,1,1,"Transport, Inner Membrane",b0612
+CRNt7pp,single,1,1,1,"Transport, Inner Membrane",b0040
+GLCtex_copy1,single,1,1,1,"Transport, Outer Membrane",b4036
+CHLabcpp,and_only,4,4,1,"Transport, Inner Membrane",b2129 and b2128 and b2131 and b2130
+DGSNt2pp,single,1,1,1,"Transport, Inner Membrane",b2964
+FE3DCITtonex,other,0,0,0,"Transport, Outer Membrane",(b1252 and b3005 and b3006) and b4291
+DINSt2pp,single,1,1,1,"Transport, Inner Membrane",b2964
+DURIt2pp,or_only,2,1,2,"Transport, Inner Membrane",b2393 or b2964
+FE2abcpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b3409
+FRUptspp,and_only,4,4,1,"Transport, Inner Membrane",b2415 and b2167 and b2169 and b2416
+FUCtpp,single,1,1,1,"Transport, Inner Membrane",b2801
+GALCTt2rpp,or_only,2,1,2,"Transport, Inner Membrane",b2789 or b3127
+GALt2pp,single,1,1,1,"Transport, Inner Membrane",b2943
+ASPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ABUTt2pp,single,1,1,1,"Transport, Inner Membrane",b2663
+FUMt2_2pp,single,1,1,1,"Transport, Inner Membrane",b3528
+FUMt2_3pp,or_only,3,1,3,"Transport, Inner Membrane",b4138 or b4123 or b0621
+PHEtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+FEENTERtonex,other,0,0,0,"Transport, Outer Membrane",b0584 and (b1252 and b3005 and b3006)
+CSNt2pp,single,1,1,1,"Transport, Inner Membrane",b0336
+CYNTt2pp,single,1,1,1,"Transport, Inner Membrane",b0341
+CYSabcpp,and_only,3,3,1,"Transport, Inner Membrane",b1918 and b1920 and b1917
+SBTptspp,and_only,5,5,1,"Transport, Inner Membrane",b2416 and b2704 and b2703 and b2702 and b2415
+PItex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+TREHpp,single,1,1,1,Alternate Carbon Metabolism,b1197
+CYTBDpp,other,0,0,0,Oxidative Phosphorylation,(b0978 and b0979) or (b0734 and b0733 and b4515)
+CYTDt2pp_copy1,or_only,2,1,2,"Transport, Inner Membrane",b2393 or b2964
+CYTDt2pp_copy2,single,1,1,1,"Transport, Inner Membrane",b2406
+DADNt2pp,or_only,2,1,2,"Transport, Inner Membrane",b2393 or b2964
+DCYTt2pp,or_only,2,1,2,"Transport, Inner Membrane",b2393 or b2964
+CYTBD2pp,and_only,2,2,1,Oxidative Phosphorylation,b0978 and b0979
+ACGAMK,single,1,1,1,Murein Recycling,b1119
+ACALDtpp,single,1,1,1,"Transport, Inner Membrane",s0001
+ACt2rpp,single,1,1,1,"Transport, Inner Membrane",b0010
+DDGLCNt2rpp,single,1,1,1,"Transport, Inner Membrane",b3909
+RMNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b2215 or b0929 or b1377
+MALTTRtexi,single,1,1,1,"Transport, Outer Membrane",b4036
+MALTTTRtexi,single,1,1,1,"Transport, Outer Membrane",b4036
+MALTPTtexi,single,1,1,1,"Transport, Outer Membrane",b4036
+METS,or_only,2,1,2,Methionine Metabolism,b4019 or b3829
+ASPO3,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2574
+ASPO5,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2574
+ASPO4,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2574
+ASPO6,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2574
+LCTStex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+LEUtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+LYStex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GLYOX3,single,1,1,1,Methylglyoxal Metabolism,b1967
+FDMO3,single,1,1,1,Inorganic Ion Transport and Metabolism,b0935
+LYXtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MANtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MAN6Ptex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b0241 or b0929 or b1377
+FDMO4,single,1,1,1,Inorganic Ion Transport and Metabolism,b0935
+CYSabc2pp,and_only,2,2,1,"Transport, Inner Membrane",b0887 and b0886
+BUTSO3abcpp,other,0,0,0,"Transport, Inner Membrane",(b0934 and b0933 and b0936) or (b0366 and b0365 and b0367)
+ETHSO3abcpp,and_only,3,3,1,"Transport, Inner Membrane",b0934 and b0933 and b0936
+MELIBtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+DMSOtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+DURItex,single,1,1,1,"Transport, Outer Membrane",b0411
+FRUtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+FUCtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+O16GLCT1,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b2032
+O16AP2pp,and_only,2,2,1,Lipopolysaccharide Biosynthesis / Recycling,b2027 and b2035
+O16AP3pp,and_only,2,2,1,Lipopolysaccharide Biosynthesis / Recycling,b2027 and b2035
+FUMtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ACACT5r,or_only,2,1,2,Membrane Lipid Metabolism,b3845 or b2342
+O16A4Lpp,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3622
+PRASCSi,single,1,1,1,Purine and Pyrimidine Biosynthesis,b2476
+MALTATr,single,1,1,1,Alternate Carbon Metabolism,b0459
+MALDDH,single,1,1,1,Alternate Carbon Metabolism,b1800
+FE2tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b2215 or b0241 or b0929
+NMNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ENTERES,single,1,1,1,Inorganic Ion Transport and Metabolism,b0585
+NO2tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+TRSARr,or_only,2,1,2,Alternate Carbon Metabolism,b0509 or b3125
+DHPS2,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3177
+MTHFC,single,1,1,1,Folate Metabolism,b0529
+MTHFD,single,1,1,1,Folate Metabolism,b0529
+LYXI,single,1,1,1,Alternate Carbon Metabolism,b3903
+BUTt2rpp,single,1,1,1,"Transport, Inner Membrane",b2223
+CADVtpp,single,1,1,1,"Transport, Inner Membrane",b4132
+QULNS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0750
+23CAMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+23CCMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+23CUMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+23CGMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+3AMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+3CMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+LADGMDH,single,1,1,1,Murein Recycling,b1326
+ALKP,single,1,1,1,Alternate Carbon Metabolism,b2690
+GDPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0929 or b1377 or b2215 or b0241
+ALAGLUE,single,1,1,1,Murein Recycling,b1325
+FEENTERtpp,single,1,1,1,"Transport, Inner Membrane",b0591
+TMAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+TMAOtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+TREtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+L_LACD3,other,0,0,0,Oxidative Phosphorylation,(b0306 and b0308 and b0307) or b3605
+FEENTERtex,single,1,1,1,Inorganic Ion Transport and Metabolism,b3035
+L_LACD2,other,0,0,0,Oxidative Phosphorylation,(b0308 and b0306 and b0307) or b3605
+ACACT6r,or_only,2,1,2,Membrane Lipid Metabolism,b2342 or b3845
+TRPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+PTRCt2pp,or_only,3,1,3,"Transport, Inner Membrane",b0692 or b1296 or b2014
+GGGABAH,single,1,1,1,Alternate Carbon Metabolism,b1298
+PNTOtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+FRULYSK,single,1,1,1,Alternate Carbon Metabolism,b3374
+FDMO6,single,1,1,1,Inorganic Ion Transport and Metabolism,b0935
+TSULtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+TYRtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+URAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+UREAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+URItex,single,1,1,1,"Transport, Outer Membrane",b0411
+SULFACabcpp,and_only,3,3,1,"Transport, Inner Membrane",b0934 and b0933 and b0936
+ETHSO3tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+BUTSO3tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+LIPOtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b2215 or b0929 or b0241
+CYANSTpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b1308
+VALtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+XANtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MCPST,single,1,1,1,Cysteine Metabolism,b2521
+XYLtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+PPPNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ABUTtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+FORtppi,or_only,2,1,2,"Transport, Inner Membrane",b0904 or b2492
+PHEMEabcpp,and_only,5,5,1,"Transport, Inner Membrane",b2198 and b2199 and b2197 and b2200 and b2201
+PPTtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GALBDtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b0241 or b0929 or b1377
+LIPAHT2ex,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b0622
+DATPHs,single,1,1,1,Nucleotide Salvage Pathway,s0001
+GLCTR1,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3631
+LIPAabcpp,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b0914
+LIPAHTex,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b0622
+LIPACabcpp,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b0914
+ECAP1pp,and_only,2,2,1,Lipopolysaccharide Biosynthesis / Recycling,b3785 and b3793
+PTRCtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+UDCPDPpp,or_only,3,1,3,Cell Envelope Biosynthesis,b1278 or b3057 or b0841
+GGGABADr,single,1,1,1,Alternate Carbon Metabolism,b1300
+ECAP2pp,and_only,2,2,1,Lipopolysaccharide Biosynthesis / Recycling,b3785 and b3793
+ECA4OALpp,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3622
+FE3Ri,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3844
+NODOy,single,1,1,1,Nitrogen Metabolism,b2552
+PYRtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GALM2pp,single,1,1,1,Alternate Carbon Metabolism,b0756
+CU1abcpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b0484
+HG2abcpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b3469
+SULFACtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b2215 or b0241 or b0929
+GLCTR3,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3626
+HEPT4,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3623
+DSERtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+LA4NTpp,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b2257
+NODOx,single,1,1,1,Nitrogen Metabolism,b2552
+SERtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+NOtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+NOtpp,single,1,1,1,Inorganic Ion Transport and Metabolism,s0001
+NHFRBO,and_only,2,2,1,Nitrogen Metabolism,b2711 and b2710
+N2Otpp,single,1,1,1,Inorganic Ion Transport and Metabolism,s0001
+N2Otex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+CRNt8pp,single,1,1,1,"Transport, Inner Membrane",b0040
+CRNt2rpp,single,1,1,1,"Transport, Inner Membrane",b4111
+CRNDt2rpp,single,1,1,1,"Transport, Inner Membrane",b4111
+CTBTt2rpp,single,1,1,1,"Transport, Inner Membrane",b4111
+42A12BOOXpp,single,1,1,1,Nitrogen Metabolism,b1386
+TYROXDApp,single,1,1,1,Nitrogen Metabolism,b1386
+PEAMNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+PACALDtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+AGM4PA,single,1,1,1,Murein Recycling,b0110
+RNDR3b,other,0,0,0,Nucleotide Salvage Pathway,(b0849 and (b2675 and b2676)) or ((b2675 and b2676) and b3610) or ((b2675 and b2676) and b1064) or ((b2675 and b2676) and b1654)
+RNDR4b,other,0,0,0,Nucleotide Salvage Pathway,(b0849 and (b2675 and b2676)) or ((b2675 and b2676) and b3610) or ((b2675 and b2676) and b1654) or ((b2675 and b2676) and b1064)
+ACGAL1Ptex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ACGALtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GLCUR1Ptex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+UDPGLCURtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+UDPGALPpp,single,1,1,1,Alternate Carbon Metabolism,b0480
+UACGAMPpp,single,1,1,1,Alternate Carbon Metabolism,b0480
+UACGALPpp,single,1,1,1,Alternate Carbon Metabolism,b0480
+UGLCURPpp,single,1,1,1,Alternate Carbon Metabolism,b0480
+FEROpp,or_only,2,1,2,Inorganic Ion Transport and Metabolism,b0123 or b3336
+ISETACabcpp,other,0,0,0,"Transport, Inner Membrane",(b0365 and b0366 and b0367) or (b0933 and b0934 and b0936)
+ISETACtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+UDPGtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+UDPGALtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0929 or b1377 or b2215 or b0241
+ACGAM1Ptex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+UACGAMtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+UDPACGALtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+AM4PCP,single,1,1,1,Murein Recycling,b1192
+AM3PA,single,1,1,1,Murein Recycling,b0110
+UM4PCP,single,1,1,1,Murein Recycling,b1192
+CBLAT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1270
+NTRIR4pp,and_only,4,4,1,Nitrogen Metabolism,b4070 and b4071 and b4072 and b4073
+NTRIR3pp,and_only,4,4,1,Nitrogen Metabolism,b4070 and b4071 and b4072 and b4073
+INOSTt4pp,single,1,1,1,"Transport, Inner Membrane",b3679
+AGM3PA,single,1,1,1,Murein Recycling,b0110
+CYANtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+SO3tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+TCYNTtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ACANTHAT,single,1,1,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b1463
+METSOX1tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+METSOX2tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+3UMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MSO3abcpp,and_only,3,3,1,"Transport, Inner Membrane",b0933 and b0936 and b0934
+MSO3tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+TDP,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1134
+3PEPTabcpp,other,0,0,0,Murein Recycling,(b1245 and b1247 and b1244 and b1329 and b1246) or (b2177 and b2180 and b2178 and b2179) or (b1245 and b1247 and b1246 and b1244 and b1243)
+4PEPTabcpp,other,0,0,0,Murein Recycling,(b1243 and b1247 and b1244 and b1245 and b1246) or (b2177 and b2180 and b2178 and b2179)
+3GMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+FALDtpp,single,1,1,1,"Transport, Inner Membrane",s0001
+AGM3Pt2pp,single,1,1,1,Murein Recycling,b0433
+SO4tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+AGM4Pt2pp,single,1,1,1,Murein Recycling,b0433
+AGMt2pp,single,1,1,1,Murein Recycling,b0433
+FECRMexs,single,1,1,1,Inorganic Ion Transport and Metabolism,s0001
+METSOXR1,other,0,0,0,Methionine Metabolism,(b2582 and b4219) or (b3781 and b4219) or (b3551 and b2582) or (b3551 and b3781)
+METSOXR2,other,0,0,0,Methionine Metabolism,(b2582 and b1778) or (b3781 and b1778) or (b1832 and b3781) or (b1832 and b2582)
+DAPAL,single,1,1,1,Alternate Carbon Metabolism,b2871
+AMPTASECG,or_only,4,1,4,Cysteine Metabolism,b0932 or b4260 or b2523 or b0237
+DOPAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+4HOXPACDtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ARBTNexs,single,1,1,1,Inorganic Ion Transport and Metabolism,s0001
+FEOXAMexs,single,1,1,1,Inorganic Ion Transport and Metabolism,s0001
+LACZpp,single,1,1,1,Alternate Carbon Metabolism,b2132
+SPMDtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b0241 or b0929 or b1377
+GPDDA1pp,single,1,1,1,Glycerophospholipid Metabolism,b2239
+GPDDA5pp,single,1,1,1,Glycerophospholipid Metabolism,b2239
+ETHAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+G3PStex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+FEOXAMR1,single,1,1,1,Inorganic Ion Transport and Metabolism,b4367
+FEOXAMR2,single,1,1,1,Inorganic Ion Transport and Metabolism,b4367
+FEOXAMR3,single,1,1,1,Inorganic Ion Transport and Metabolism,b4367
+PTHRpp,or_only,2,1,2,Threonine and Lysine Metabolism,b4055 or b0383
+FLVR,other,0,0,0,Cofactor and Prosthetic Group Biosynthesis,b3844 or (b2764 and b2763)
+SUCCtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+FEENTERexs,single,1,1,1,Inorganic Ion Transport and Metabolism,s0001
+SUCRtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+FE3HOXexs,single,1,1,1,Inorganic Ion Transport and Metabolism,s0001
+FDMO2,single,1,1,1,Inorganic Ion Transport and Metabolism,b0935
+LALGP,single,1,1,1,Murein Recycling,b0237
+AGM4PApp,or_only,4,1,4,Murein Recycling,b2817 or b4169 or b2435 or b0867
+ARABDI,single,1,1,1,Alternate Carbon Metabolism,b2802
+AGt3,and_only,4,4,1,Inorganic Ion Transport and Metabolism,b0572 and b0574 and b0573 and b0575
+CD2t3pp,or_only,2,1,2,Inorganic Ion Transport and Metabolism,b3915 or b0752
+ZNabcpp,and_only,3,3,1,Inorganic Ion Transport and Metabolism,b1859 and b1858 and b1857
+SKMt2pp,single,1,1,1,"Transport, Inner Membrane",b1981
+FE2t2pp,single,1,1,1,Inorganic Ion Transport and Metabolism,b2392
+GLYC2Ptex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+PSERtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+TARTRtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+R5Ptex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+THRPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+TYRPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+R5PPpp,or_only,2,1,2,Alternate Carbon Metabolism,b4055 or b0383
+PSP_Lpp,or_only,2,1,2,Glycine and Serine Metabolism,b4055 or b0383
+TYRPpp,single,1,1,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b4055
+PAPSR2,other,0,0,0,Cysteine Metabolism,(b3610 and b2762) or (b0849 and b2762) or (b1064 and b2762) or (b1654 and b2762)
+GRXR,or_only,4,1,4,Unassigned,b1064 or b3610 or b1654 or b0849
+RNDR1b,other,0,0,0,Nucleotide Salvage Pathway,((b2675 and b2676) and b1064) or ((b2675 and b2676) and b3610) or (b0849 and (b2675 and b2676)) or ((b2675 and b2676) and b1654)
+R15BPK,single,1,1,1,Alternate Carbon Metabolism,b4094
+Kabcpp,other,0,0,0,Inorganic Ion Transport and Metabolism,(b0698 and b0697 and b0696) or (b0698 and b0696 and b0697 and b4513)
+RNDR2b,other,0,0,0,Nucleotide Salvage Pathway,(b0849 and (b2675 and b2676)) or ((b2675 and b2676) and b1064) or ((b2675 and b2676) and b1654) or ((b2675 and b2676) and b3610)
+TAURtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+FACOAE181,single,1,1,1,Cell Envelope Biosynthesis,b0452
+FACOAE160,single,1,1,1,Cell Envelope Biosynthesis,b0452
+FACOAE140,single,1,1,1,Cell Envelope Biosynthesis,b0452
+LEUabcpp,other,0,0,0,"Transport, Inner Membrane",(b3455 and b3460 and b3457 and b3454 and b3456) or (b3458 and b3456 and b3455 and b3457 and b3454)
+L_LACt2rpp,or_only,2,1,2,"Transport, Inner Membrane",b3603 or b2975
+MALt2_2pp,single,1,1,1,"Transport, Inner Membrane",b3528
+THRtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MALt2_3pp,or_only,2,1,2,"Transport, Inner Membrane",b4123 or b4138
+MALTabcpp,and_only,4,4,1,"Transport, Inner Membrane",b4033 and b4035 and b4032 and b4034
+MALTHXabcpp,and_only,4,4,1,"Transport, Inner Membrane",b4034 and b4032 and b4033 and b4035
+MALTPTabcpp,and_only,4,4,1,"Transport, Inner Membrane",b4035 and b4032 and b4033 and b4034
+AAMYL,single,1,1,1,Alternate Carbon Metabolism,b1927
+AAMYLpp,single,1,1,1,Alternate Carbon Metabolism,b3571
+MALTTRabcpp,and_only,4,4,1,"Transport, Inner Membrane",b4034 and b4035 and b4033 and b4032
+THMDtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MALTTTRabcpp,and_only,4,4,1,"Transport, Inner Membrane",b4033 and b4032 and b4034 and b4035
+MAN6Pt6_2pp,single,1,1,1,"Transport, Inner Membrane",b3666
+FACOAL80t2pp,or_only,2,1,2,Cell Envelope Biosynthesis,b1805 or b1701
+PPGPPDP,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3650
+CPGNabcpp,and_only,3,3,1,"Transport, Inner Membrane",b0151 and b0153 and b0152
+CPGNexs,single,1,1,1,Inorganic Ion Transport and Metabolism,s0001
+MANGLYCptspp,and_only,3,3,1,"Transport, Inner Membrane",b2415 and b0731 and b2416
+MELIBt2pp,or_only,2,1,2,"Transport, Inner Membrane",b4120 or b0343
+CBIuabcpp,and_only,3,3,1,"Transport, Inner Membrane",b1711 and b0158 and b1709
+METabcpp,and_only,3,3,1,"Transport, Inner Membrane",b0198 and b0197 and b0199
+CITtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ACGAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+DDCAtexi,single,1,1,1,"Transport, Outer Membrane",b2344
+TTDCAtexi,single,1,1,1,"Transport, Outer Membrane",b2344
+HDCAtexi,single,1,1,1,"Transport, Outer Membrane",b2344
+GGPTRCS,single,1,1,1,Alternate Carbon Metabolism,b1297
+RMNtpp,single,1,1,1,"Transport, Inner Membrane",b3907
+23PDE2pp,single,1,1,1,Nucleotide Salvage Pathway,b4213
+23PDE4pp,single,1,1,1,Nucleotide Salvage Pathway,b4213
+23PDE9pp,single,1,1,1,Nucleotide Salvage Pathway,b4213
+SERt4pp,single,1,1,1,"Transport, Inner Membrane",b3089
+METDtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+SUCCt2_3pp,or_only,2,1,2,"Transport, Inner Membrane",b4123 or b4138
+MNLptspp,other,0,0,0,"Transport, Inner Membrane",(b2415 and b3599 and b2416) or (b2415 and b2934 and b2933 and b2416) or (b2415 and b2704 and b2702 and b2703 and b2416)
+NAt3_1p5pp,single,1,1,1,Inorganic Ion Transport and Metabolism,b1186
+ATPHs,single,1,1,1,Nucleotide Salvage Pathway,s0001
+SARCOX,single,1,1,1,Glycine and Serine Metabolism,b1059
+GTPHs,single,1,1,1,Nucleotide Salvage Pathway,s0001
+MN6PP,or_only,4,1,4,Alternate Carbon Metabolism,b0822 or b1727 or b3697 or b3826
+NAt3_2pp,single,1,1,1,Inorganic Ion Transport and Metabolism,b0019
+NH4tpp,or_only,2,1,2,Inorganic Ion Transport and Metabolism,s0001 or b0451
+3KGK,single,1,1,1,Alternate Carbon Metabolism,b3580
+METtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+F6PP,or_only,5,1,5,Alternate Carbon Metabolism,b0822 or b3697 or b2690 or b2293 or b3826
+NMNPtpp,single,1,1,1,"Transport, Inner Membrane",b0751
+NO2t2rpp,or_only,2,1,2,Inorganic Ion Transport and Metabolism,b1223 or b3367
+NO3t7pp,or_only,2,1,2,Inorganic Ion Transport and Metabolism,b1223 or b1469
+ORNabcpp,and_only,4,4,1,"Transport, Inner Membrane",b2307 and b2308 and b2306 and b2310
+PIuabcpp,and_only,4,4,1,Inorganic Ion Transport and Metabolism,b3725 and b3727 and b3728 and b3726
+PNTOt4pp,single,1,1,1,"Transport, Inner Membrane",b3258
+FRULYSDG,single,1,1,1,Alternate Carbon Metabolism,b3371
+METDabcpp,and_only,3,3,1,"Transport, Inner Membrane",b0198 and b0199 and b0197
+GDPMNH,single,1,1,1,Cell Envelope Biosynthesis,b2051
+FACOAL60t2pp,or_only,2,1,2,Cell Envelope Biosynthesis,b1805 or b1701
+IDONt2rpp,single,1,1,1,"Transport, Inner Membrane",b4265
+ILEabcpp,and_only,5,5,1,"Transport, Inner Membrane",b3456 and b3455 and b3460 and b3457 and b3454
+INDOLEt2pp,other,0,0,0,"Transport, Inner Membrane",(b3266 and b3265) and b3035
+INSt2pp,or_only,3,1,3,"Transport, Inner Membrane",b2964 or b2406 or b2393
+PROabcpp,and_only,3,3,1,"Transport, Inner Membrane",b2677 and b2678 and b2679
+PROt2rpp,or_only,2,1,2,"Transport, Inner Membrane",b4111 or b0402
+MNLtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b2215 or b0241 or b0929
+PROt4pp,single,1,1,1,"Transport, Inner Membrane",b1015
+PTRCabcpp,other,0,0,0,"Transport, Inner Membrane",(b0854 and b0855 and b0857 and b0856) or (b1440 and b1442 and b1441 and b1443) or (b1125 and b1126 and b1124 and b1123)
+LYXt2pp,single,1,1,1,"Transport, Inner Membrane",b3907
+GDPDPK,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b2784 or b3650
+OCDCAtexi,single,1,1,1,"Transport, Outer Membrane",b2344
+OCDCEAtexi,single,1,1,1,"Transport, Outer Membrane",b2344
+ASNNpp,single,1,1,1,Alanine and Aspartate Metabolism,b2957
+GLUNpp,single,1,1,1,Glutamate Metabolism,b2957
+G6Ptex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+NTD12,or_only,4,1,4,Nucleotide Salvage Pathway,b2744 or b2291 or b3399 or b2361
+TUNGSabcpp,and_only,3,3,1,Inorganic Ion Transport and Metabolism,b0764 and b0765 and b0763
+NAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MOBDabcpp,other,0,0,0,Inorganic Ion Transport and Metabolism,(b0764 and b0765 and b0763) or (b2422 and b2423 and b2424 and b3917) or (b2425 and b2422 and b2423 and b2424)
+MOBDtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+NI2uabcpp,other,0,0,0,Inorganic Ion Transport and Metabolism,(b3480 and b3476 and b3479 and b3477 and b3478) or b4242
+FECRMtonex,other,0,0,0,"Transport, Outer Membrane",(b1252 and b3005 and b3006) and b0150
+ADOCBLabcpp,and_only,3,3,1,"Transport, Inner Membrane",b1709 and b0158 and b1711
+NI2tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+NTD10pp,or_only,2,1,2,Nucleotide Salvage Pathway,b4055 or b0480
+NTD1pp,or_only,2,1,2,Nucleotide Salvage Pathway,b0480 or b4055
+NTD2pp,or_only,3,1,3,Nucleotide Salvage Pathway,b4055 or b0480 or b0383
+NACtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+NTD3pp,or_only,2,1,2,Nucleotide Salvage Pathway,b0480 or b4055
+NTD4pp,or_only,3,1,3,Nucleotide Salvage Pathway,b0480 or b4055 or b0383
+NTD5pp,or_only,2,1,2,Nucleotide Salvage Pathway,b4055 or b0480
+CRNabcpp,and_only,3,3,1,"Transport, Inner Membrane",b2679 and b2677 and b2678
+CRNDabcpp,and_only,3,3,1,"Transport, Inner Membrane",b2679 and b2677 and b2678
+DNTPPA,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b1865 or b0099
+NTD6pp,or_only,2,1,2,Nucleotide Salvage Pathway,b0480 or b4055
+NTD7pp,or_only,3,1,3,Nucleotide Salvage Pathway,b0480 or b4055 or b0383
+CTBTabcpp,and_only,3,3,1,"Transport, Inner Membrane",b2678 and b2677 and b2679
+NTD9pp,or_only,3,1,3,Nucleotide Salvage Pathway,b0480 or b4055 or b0383
+NH4tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b2215 or b0241 or b0929
+PEAMNOpp,single,1,1,1,Nitrogen Metabolism,b1386
+GAL1PPpp,single,1,1,1,Alternate Carbon Metabolism,b1002
+NTPP9,single,1,1,1,Nucleotide Salvage Pathway,b2954
+NTPP10,single,1,1,1,Nucleotide Salvage Pathway,b2954
+NTPP11,single,1,1,1,Nucleotide Salvage Pathway,b2954
+H2O2tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ARGDCpp,single,1,1,1,Arginine and Proline Metabolism,b2938
+URIH,or_only,3,1,3,Alternate Carbon Metabolism,b2162 or b0651 or b0030
+ALLPI,single,1,1,1,Alternate Carbon Metabolism,b4090
+ALLK,single,1,1,1,Alternate Carbon Metabolism,b4084
+ALLULPE,single,1,1,1,Alternate Carbon Metabolism,b4085
+ADEtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ADNtex,single,1,1,1,"Transport, Outer Membrane",b0411
+NADPHQR2,single,1,1,1,Oxidative Phosphorylation,b3028
+NADPHQR3,single,1,1,1,Oxidative Phosphorylation,b3028
+NADPHQR4,single,1,1,1,Oxidative Phosphorylation,b3028
+GLBRAN2,single,1,1,1,Glycolysis/Gluconeogenesis,b3432
+ASR,and_only,2,2,1,Inorganic Ion Transport and Metabolism,b1064 and b3503
+ASO3tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+AGMtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ALAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b1377 or b2215 or b0929
+BALAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+DALAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MANGLYCtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+AMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b0241 or b0929 or b1377
+METOX1s,single,1,1,1,Methionine Metabolism,s0001
+XTSNH,single,1,1,1,Nucleotide Salvage Pathway,b0030
+METOX2s,single,1,1,1,Methionine Metabolism,s0001
+FRUURt2rpp,single,1,1,1,"Transport, Inner Membrane",b4321
+FRUURtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ARBtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ARGtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+INSH,single,1,1,1,Nucleotide Salvage Pathway,b0030
+ASCBtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+FACOAL100t2pp,or_only,2,1,2,Cell Envelope Biosynthesis,b1805 or b1701
+RIBabcpp,other,0,0,0,"Transport, Inner Membrane",(b4230 and b4227 and b4485 and b4231) or (b3750 and b3751 and b3749 and b3748) or (b4088 and b4086 and b4087)
+ECAtpp,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3792
+O16AT,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b2033
+O16GALFT,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b2034
+O16AUNDtpp,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b2037
+O16AP1pp,and_only,2,2,1,Lipopolysaccharide Biosynthesis / Recycling,b2027 and b2035
+GPDDA3pp,single,1,1,1,Glycerophospholipid Metabolism,b2239
+GPDDA4pp,single,1,1,1,Glycerophospholipid Metabolism,b2239
+GPDDA2pp,single,1,1,1,Glycerophospholipid Metabolism,b2239
+FACOAL120t2pp,or_only,2,1,2,Cell Envelope Biosynthesis,b1701 or b1805
+GLYCAt2rpp,or_only,2,1,2,"Transport, Inner Membrane",b3127 or b2789
+GLYCAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+FACOAL140t2pp,or_only,2,1,2,Cell Envelope Biosynthesis,b1701 or b1805
+BUTtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+AGM4PCP,single,1,1,1,Murein Recycling,b1192
+4PCP,single,1,1,1,Murein Recycling,b1192
+FE3HOXtonex,other,0,0,0,"Transport, Outer Membrane",(b1252 and b3005 and b3006) and b0150
+CU2abcpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b3469
+COBALT2abcpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b3469
+NI2abcpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b3469
+MG2uabcpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b4242
+4PCPpp,single,1,1,1,Murein Recycling,b2175
+HCYSMT2,single,1,1,1,Methionine Metabolism,b0261
+FALDH2,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0356
+CHLtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GLYBabcpp,other,0,0,0,"Transport, Inner Membrane",(b2131 and b2129 and b2130 and b2128) or (b2677 and b2679 and b2678)
+GLYC3Pt6pp,single,1,1,1,"Transport, Inner Membrane",b2240
+MMETtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+FE3tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MG2tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+Zn2tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MMETt2pp,single,1,1,1,"Transport, Inner Membrane",b0260
+CD2tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GLYCLTt4pp,single,1,1,1,"Transport, Inner Membrane",b4067
+GLYCtpp,or_only,2,1,2,"Transport, Inner Membrane",s0001 or b3927
+H2Otpp,or_only,2,1,2,"Transport, Inner Membrane",s0001 or b0875
+GLNabcpp,and_only,3,3,1,"Transport, Inner Membrane",b0811 and b0809 and b0810
+CO2tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GLUabcpp,and_only,4,4,1,"Transport, Inner Membrane",b0653 and b0655 and b0654 and b0652
+GLUABUTt7pp,single,1,1,1,"Transport, Inner Membrane",b1492
+GLUt2rpp,single,1,1,1,"Transport, Inner Membrane",b4077
+HCINNMt2rpp,single,1,1,1,"Transport, Inner Membrane",b0353
+HISabcpp,and_only,4,4,1,"Transport, Inner Membrane",b2307 and b2306 and b2308 and b2309
+HISt2rpp,single,1,1,1,"Transport, Inner Membrane",b0112
+CBIAT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1270
+GLUt4pp,single,1,1,1,"Transport, Inner Membrane",b3653
+GLYALDtpp,single,1,1,1,"Transport, Inner Membrane",b3927
+CRNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ACGK,single,1,1,1,Arginine and Proline Metabolism,b3959
+LYSabcpp,and_only,4,4,1,"Transport, Inner Membrane",b2308 and b2306 and b2310 and b2307
+COBALT2tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+LCTSt3ipp,or_only,3,1,3,"Transport, Inner Membrane",b1528 or b2170 or b0070
+PPK2,single,1,1,1,Oxidative Phosphorylation,b2501
+ARBt3ipp,single,1,1,1,"Transport, Inner Membrane",b1528
+14GLUCANabcpp,and_only,4,4,1,"Transport, Inner Membrane",b4032 and b4034 and b4035 and b4033
+14GLUCANtexi,single,1,1,1,"Transport, Outer Membrane",b4036
+DINStex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+DHPTPE,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2303
+PPDOy,single,1,1,1,Alternate Carbon Metabolism,b0325
+FALGTHLs,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,s0001
+NTD12pp,or_only,2,1,2,Nucleotide Salvage Pathway,b0480 or b4055
+PPA2,or_only,2,1,2,Anaplerotic Reactions,b2502 or b2744
+DIMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GNK,or_only,2,1,2,Alternate Carbon Metabolism,b3437 or b4268
+HMBS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3805
+3NTD7pp,or_only,2,1,2,Nucleotide Salvage Pathway,b4213 or b0383
+DMStex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+3NTD4pp,or_only,2,1,3,Nucleotide Salvage Pathway,b4213 or b0383 or b0383
+3NTD2pp,or_only,2,1,2,Nucleotide Salvage Pathway,b4213 or b0383
+3NTD9pp,or_only,2,1,2,Nucleotide Salvage Pathway,b4213 or b0383
+RMK,single,1,1,1,Alternate Carbon Metabolism,b3904
+FHL,other,0,0,0,Pyruvate Metabolism,(b4079 and (b2489 and b2487 and b2485 and b2482 and b2483 and b2486 and b2490 and b2488 and b2484 and b2481)) or (b4079 and (b2722 and b2723 and b2724 and b2720 and b2721 and b2719))
+MEPCT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2747
+GLUDy,other,0,0,0,Glutamate Metabolism,b1761 or (b3213 and b3212)
+23PDE7pp,single,1,1,1,Nucleotide Salvage Pathway,b4213
+GALTptspp,and_only,5,5,1,"Transport, Inner Membrane",b2092 and b2415 and b2094 and b2093 and b2416
+GALURt2rpp,single,1,1,1,"Transport, Inner Membrane",b3093
+ZN2abcpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b3469
+CSNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GLYCLTDy,or_only,2,1,2,Glyoxylate Metabolism,b1033 or b3553
+LYSDC,or_only,2,1,2,Threonine and Lysine Metabolism,b0186 or b4131
+DAAD,single,1,1,1,Alanine and Aspartate Metabolism,b1189
+GLCNt2rpp,or_only,4,1,4,"Transport, Inner Membrane",b4321 or b4476 or b3415 or b4265
+GLCptspp,other,0,0,0,"Transport, Inner Membrane",(b1621 and b2415 and b2417 and b2416) or (b1101 and b2416 and b2415 and b2417) or (b1819 and b2415 and b1818 and b1817 and b2416)
+GLCRt2rpp,or_only,2,1,2,"Transport, Inner Membrane",b3127 or b2789
+GLCt2pp,single,1,1,1,"Transport, Inner Membrane",b2943
+UREAtpp,single,1,1,1,"Transport, Inner Membrane",b3927
+XANt2pp,or_only,3,1,3,"Transport, Inner Membrane",b2882 or b3654 or b2888
+GLYC3Pabcpp,and_only,4,4,1,"Transport, Inner Membrane",b3452 and b3451 and b3453 and b3450
+PPPNt2rpp,single,1,1,1,"Transport, Inner Membrane",b2536
+PTRCORNt7pp,single,1,1,1,"Transport, Inner Membrane",b0692
+GLCURt2rpp,or_only,2,1,2,"Transport, Inner Membrane",b3909 or b3093
+ACMUMptspp,and_only,4,4,1,"Transport, Inner Membrane",b2417 and b2416 and b2415 and b2429
+HSTPT,single,1,1,1,Histidine Metabolism,b2021
+SPMDabcpp,other,0,0,0,"Transport, Inner Membrane",(b1123 and b1125 and b1124 and b1126) or (b1443 and b1442 and b1441 and b1440)
+CYNTtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b0241 or b0929 or b1377
+HG2tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+NTPP5,or_only,2,1,2,Nucleotide Salvage Pathway,b1865 or b2781
+THDPS,single,1,1,1,Threonine and Lysine Metabolism,b0166
+ACONMT,single,1,1,1,Unassigned,b1519
+XTSNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+CYStex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+THRD_L,or_only,2,1,2,"Valine, Leucine, and Isoleucine Metabolism",b3772 or b3117
+NTD3,or_only,3,1,3,Nucleotide Salvage Pathway,b2744 or b2291 or b2361
+CYTDtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GLYOX,single,1,1,1,Methylglyoxal Metabolism,b0212
+DADNtex,single,1,1,1,"Transport, Outer Membrane",b0411
+4PEPTtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+NAMNPP,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0931
+SELNPS,single,1,1,1,Unassigned,b1764
+DHAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ETOHtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MTRPOX,single,1,1,1,Glycine and Serine Metabolism,b1059
+AGM4PCPpp,single,1,1,1,Murein Recycling,b2175
+GTPDPDP,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3779
+CRNCAR,single,1,1,1,Oxidative Phosphorylation,b0036
+GALabcpp,other,0,0,0,"Transport, Inner Membrane",(b2148 and b2149 and b2150) or (b4227 and b4230 and b4485 and b4231)
+GLYCLTt2rpp,or_only,2,1,2,"Transport, Inner Membrane",b3603 or b2975
+GUAt2pp,single,1,1,1,"Transport, Inner Membrane",b3654
+HPPPNt2rpp,single,1,1,1,"Transport, Inner Membrane",b0353
+RNDR2,other,0,0,0,Nucleotide Salvage Pathway,(b3781 and (b2234 and b2235)) or (b2582 and (b2234 and b2235))
+ANHMK,single,1,1,1,Murein Recycling,b1640
+DCAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+DHFR,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b1606 or b0048
+PRAIi,single,1,1,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b1262
+XAND,and_only,3,3,1,Nucleotide Salvage Pathway,b2866 and b2867 and b2868
+HACD3,or_only,2,1,2,Membrane Lipid Metabolism,b3846 or b2341
+TYRTA,or_only,3,1,3,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b4054 or b0928 or b3770
+SHKK,or_only,2,1,2,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b3390 or b0388
+DCYTtex,single,1,1,1,"Transport, Outer Membrane",b0411
+ACACtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ACNAMtex,or_only,3,1,3,"Transport, Outer Membrane",b4311 or b0929 or b2215
+ARBTNabcpp,and_only,3,3,1,"Transport, Inner Membrane",b0151 and b0153 and b0152
+NNDMBRT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1991
+DGSNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+THRA2,or_only,2,1,2,Threonine and Lysine Metabolism,b2551 or b0870
+ASO3t8pp,single,1,1,1,"Transport, Inner Membrane",b3502
+H2Stex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b2215 or b0241 or b0929
+PPK,single,1,1,1,Oxidative Phosphorylation,b2501
+SADH,single,1,1,1,Arginine and Proline Metabolism,b1745
+GLUSy,and_only,2,2,1,Glutamate Metabolism,b3213 and b3212
+GUAPRT,or_only,2,1,2,Nucleotide Salvage Pathway,b0125 or b0238
+OMCDC,single,1,1,1,"Valine, Leucine, and Isoleucine Metabolism",s0001
+ABUTD,single,1,1,1,Arginine and Proline Metabolism,b1444
+E4PD,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b2927 or b1779
+IG3PS,and_only,2,2,1,Histidine Metabolism,b2023 and b2025
+PDH,and_only,3,3,1,Glycolysis/Gluconeogenesis,b0115 and b0116 and b0114
+MTHFR2,single,1,1,1,Folate Metabolism,b3941
+DMSOR2pp,and_only,2,2,1,Oxidative Phosphorylation,b1872 and b1873
+H2St1pp,single,1,1,1,"Transport, Inner Membrane",s0001
+DADK,single,1,1,1,Nucleotide Salvage Pathway,b0474
+DUTPDP,or_only,2,1,2,Nucleotide Salvage Pathway,b3640 or b2251
+HYD3pp,other,0,0,0,Oxidative Phosphorylation,(b0973 and b0974 and b0972) or (b2994 and b2997 and b2996 and b2995)
+NO3R1pp,other,0,0,0,Oxidative Phosphorylation,(b1467 and b1468 and b1466 and b1465) or (b1224 and b1227 and b1226 and b1225)
+NTP5,single,1,1,1,Nucleotide Salvage Pathway,b4161
+CELBpts,other,0,0,0,"Transport, Inner Membrane",(b2715 and b2416 and b2415) or (b2416 and (b1738 and b1737 and b1736) and b2415)
+FORt2pp,or_only,2,1,2,"Transport, Inner Membrane",b0904 or b2492
+MTAN,single,1,1,1,Arginine and Proline Metabolism,b0159
+DPR,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b0425 or b3774
+AACPS5,and_only,2,2,1,Cell Envelope Biosynthesis,b1094 and b2836
+MANptspp,and_only,5,5,1,"Transport, Inner Membrane",b1819 and b1818 and b1817 and b2416 and b2415
+NTD8,or_only,4,1,4,Nucleotide Salvage Pathway,b2744 or b2291 or b3399 or b2361
+GALCTD,single,1,1,1,Alternate Carbon Metabolism,b3128
+MLTG4,single,1,1,1,Alternate Carbon Metabolism,b0403
+UDPGDC,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b2255
+PUNP4,or_only,2,1,2,Nucleotide Salvage Pathway,b2407 or b4384
+AMAOTr,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0774
+G6PP,or_only,3,1,3,Glycolysis/Gluconeogenesis,b0822 or b3826 or b2293
+MMCD,single,1,1,1,Alternate Carbon Metabolism,b2919
+GLNS,single,1,1,1,Glutamate Metabolism,b3870
+TYMtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GTHS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2947
+ACACT1r,or_only,3,1,3,Membrane Lipid Metabolism,b2224 or b2342 or b3845
+ARGORNt7pp,single,1,1,1,"Transport, Inner Membrane",b1605
+CMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+DUMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+XMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+3PEPTtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ANHGMtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MALTptspp,and_only,4,4,1,"Transport, Inner Membrane",b1621 and b2417 and b2415 and b2416
+UDPKAAT,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b2253
+ULA4NFT,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b2255
+NTD11pp,or_only,2,1,2,Nucleotide Salvage Pathway,b0480 or b4055
+DKGLCNR2x,single,1,1,1,Alternate Carbon Metabolism,b3553
+ACGS,single,1,1,1,Arginine and Proline Metabolism,b2818
+PDE1,or_only,2,1,2,Nucleotide Salvage Pathway,b1489 or b3032
+UPLA4FNT,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b2254
+UPLA4FNF,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b2256
+ULA4Ntppi,and_only,2,2,1,Lipopolysaccharide Biosynthesis / Recycling,b2258 and b4544
+HEPT1,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3621
+FALDtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MCITD,single,1,1,1,Alternate Carbon Metabolism,b0334
+CU2tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b2215 or b0241 or b0929
+GLCATr,single,1,1,1,Alternate Carbon Metabolism,b0459
+ALR2,or_only,4,1,4,Methylglyoxal Metabolism,b3012 or b0207 or b1781 or b3001
+AMALT2,single,1,1,1,Alternate Carbon Metabolism,b3416
+MLTP1,single,1,1,1,Alternate Carbon Metabolism,b3417
+HEPT2,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3620
+ALAALAr,or_only,2,1,2,Cell Envelope Biosynthesis,b0381 or b0092
+CLtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+CYSDtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+HXAND,and_only,3,3,1,Nucleotide Salvage Pathway,b2866 and b2867 and b2868
+GMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b0241 or b0929 or b1377
+IMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+G3PItex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+CD2abcpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b3469
+G3PGtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+G3PEtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0929 or b1377 or b2215 or b0241
+G3PCtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MOAT3C,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3624
+UMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0929 or b1377 or b2215 or b0241
+G1Ptex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ADNK1,single,1,1,1,Nucleotide Salvage Pathway,b0474
+CUt3,and_only,4,4,1,"Transport, Outer Membrane",b0572 and b0574 and b0573 and b0575
+ZN2t3pp,or_only,2,1,2,Inorganic Ion Transport and Metabolism,b3915 or b0752
+SKMtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MNt2pp,single,1,1,1,"Transport, Inner Membrane",b2392
+RHAT1,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3629
+GLCabcpp,and_only,3,3,1,"Transport, Inner Membrane",b2149 and b2148 and b2150
+GALT1,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3628
+MNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GAL1Ptex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GLCTR2,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3627
+G2PPpp,or_only,2,1,2,Alternate Carbon Metabolism,b4055 or b0383
+UDPGPpp,single,1,1,1,Alternate Carbon Metabolism,b0480
+O2Stex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b2215 or b0241 or b0929
+HEPK1,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3630
+HEPT3,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3632
+HEPK2,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3625
+ALDD3y,or_only,3,1,3,Alternate Carbon Metabolism,b3588 or b4269 or b3011
+Kt3pp,or_only,4,1,4,Inorganic Ion Transport and Metabolism,b3350 or b0047 or b1216 or b0842
+R5PP,or_only,5,1,5,Alternate Carbon Metabolism,b0822 or b2690 or b0675 or b2293 or b3697
+CYSSADS,or_only,2,1,2,Cysteine Metabolism,b2810 or b1680
+CPPPGO2,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3867
+AGM3PH,single,1,1,1,Murein Recycling,b1107
+HOMt2pp,or_only,2,1,2,"Transport, Inner Membrane",b0813 or b3824
+AGM3PApp,or_only,4,1,4,Murein Recycling,b4169 or b2435 or b2817 or b0867
+PPPGO,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3850
+HOMtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+SO2tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+SO2tpp,single,1,1,1,Inorganic Ion Transport and Metabolism,s0001
+LDH_D2,single,1,1,1,Oxidative Phosphorylation,b2133
+SHCHF,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3368
+SUCOAS,and_only,2,2,1,Citric Acid Cycle,b0729 and b0728
+SUCBZL,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2260
+CYSDDS,single,1,1,1,Cysteine Metabolism,b1919
+CYStpp,or_only,2,1,2,"Transport, Inner Membrane",b2578 or b1533
+NTP1,or_only,2,1,2,Biomass and maintenance functions,b0650 or b4161
+DAMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+DCMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+DGMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+DTMPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ACSERtpp,or_only,2,1,2,"Transport, Inner Membrane",b2578 or b1533
+ACSERtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b2215 or b0241 or b0929
+NTP10,or_only,2,1,2,Nucleotide Salvage Pathway,b4161 or b4394
+PRAIS,single,1,1,1,Purine and Pyrimidine Biosynthesis,b2499
+GDMANE,single,1,1,1,Cell Envelope Biosynthesis,b2052
+GPDDA4,single,1,1,1,Glycerophospholipid Metabolism,b3449
+LPLIPAL2ATG120,single,1,1,1,Glycerophospholipid Metabolism,b3825
+PLIPA1E140pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+LPLIPAL2E140,single,1,1,1,Glycerophospholipid Metabolism,b3825
+PLIPA1E160pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+GALKr,single,1,1,1,Alternate Carbon Metabolism,b0757
+PLIPA1E161pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+AACPS8,and_only,2,2,1,Cell Envelope Biosynthesis,b1094 and b2836
+AACPS9,and_only,2,2,1,Cell Envelope Biosynthesis,b1094 and b2836
+LPLIPAL2E180,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2G161,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2G181,single,1,1,1,Glycerophospholipid Metabolism,b3825
+2AGPE120tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+HXCT,and_only,2,2,1,Alternate Carbon Metabolism,b2222 and b2221
+AACPS6,and_only,2,2,1,Cell Envelope Biosynthesis,b1094 and b2836
+2AGPEAT160,single,1,1,1,Glycerophospholipid Metabolism,b2836
+AACPS7,and_only,2,2,1,Cell Envelope Biosynthesis,b1094 and b2836
+PANTS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0133
+G3PGabcpp,and_only,4,4,1,"Transport, Inner Membrane",b3450 and b3451 and b3453 and b3452
+G3PIabcpp,and_only,4,4,1,"Transport, Inner Membrane",b3450 and b3451 and b3453 and b3452
+DURADx,and_only,2,2,1,Nucleotide Salvage Pathway,b2147 and b2146
+ECOAH7,or_only,2,1,2,Membrane Lipid Metabolism,b2341 or b3846
+G1PPpp,or_only,2,1,2,Glycolysis/Gluconeogenesis,b1002 or b0383
+GALCTND,single,1,1,1,Alternate Carbon Metabolism,b4478
+GCALDD,single,1,1,1,Folate Metabolism,b1415
+HISTP,single,1,1,1,Histidine Metabolism,b2022
+G3PSabcpp,and_only,4,4,1,"Transport, Inner Membrane",b3450 and b3451 and b3453 and b3452
+QMO2,single,1,1,1,Oxidative Phosphorylation,b3029
+QMO3,single,1,1,1,Oxidative Phosphorylation,b3029
+LPLIPAL2E141,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2E161,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LDH_D,single,1,1,1,Pyruvate Metabolism,b1380
+AMALT4,single,1,1,1,Alternate Carbon Metabolism,b3416
+NTD11,or_only,2,1,2,Nucleotide Salvage Pathway,b2744 or b3399
+LPLIPAL2E181,single,1,1,1,Glycerophospholipid Metabolism,b3825
+YUMPS,single,1,1,1,Purine and Pyrimidine Biosynthesis,b2165
+LPLIPAL2G180,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2G141,single,1,1,1,Glycerophospholipid Metabolism,b3825
+2AGPA120tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+2AGPG180tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+IPDDI,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2889
+ORNDC,or_only,2,1,2,Arginine and Proline Metabolism,b2965 or b0693
+UPP3MT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3368
+KAS15,single,1,1,1,Membrane Lipid Metabolism,b1091
+ALAALAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+FACOAL181t2pp,or_only,2,1,2,Cell Envelope Biosynthesis,b1805 or b1701
+T2DECAI,single,1,1,1,Cell Envelope Biosynthesis,b0954
+2AGPGAT180,single,1,1,1,Glycerophospholipid Metabolism,b2836
+2AGPGAT181,single,1,1,1,Glycerophospholipid Metabolism,b2836
+3OAS161,single,1,1,1,Cell Envelope Biosynthesis,b2323
+DHQS,single,1,1,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b3389
+EAR141y,single,1,1,1,Cell Envelope Biosynthesis,b1288
+EAR161x,single,1,1,1,Cell Envelope Biosynthesis,b1288
+2AGPG141tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+2AGPG161tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+2AGPG181tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+2AGPEAT140,single,1,1,1,Glycerophospholipid Metabolism,b2836
+2AGPEAT120,single,1,1,1,Glycerophospholipid Metabolism,b2836
+DASYN160,single,1,1,1,Glycerophospholipid Metabolism,b0175
+DASYN161,single,1,1,1,Glycerophospholipid Metabolism,b0175
+DASYN181,single,1,1,1,Glycerophospholipid Metabolism,b0175
+CDAPPA161,single,1,1,1,Glycerophospholipid Metabolism,b3918
+2AGPEAT161,single,1,1,1,Glycerophospholipid Metabolism,b2836
+2AGPEAT141,single,1,1,1,Glycerophospholipid Metabolism,b2836
+2AGPGAT160,single,1,1,1,Glycerophospholipid Metabolism,b2836
+PGSA180,single,1,1,1,Glycerophospholipid Metabolism,b1912
+PGCD,single,1,1,1,Glycine and Serine Metabolism,b2913
+PSSA140,single,1,1,1,Glycerophospholipid Metabolism,b2585
+2AGPGAT141,single,1,1,1,Glycerophospholipid Metabolism,b2836
+FACOAE180,single,1,1,1,Cell Envelope Biosynthesis,b0452
+LPLIPAL2ATG140,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2ATG141,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2ATG160,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2ATG180,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2ATG161,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2ATG181,single,1,1,1,Glycerophospholipid Metabolism,b3825
+FACOAE100,single,1,1,1,Cell Envelope Biosynthesis,b0452
+FACOAE80,single,1,1,1,Cell Envelope Biosynthesis,b0452
+FACOAE60,single,1,1,1,Cell Envelope Biosynthesis,b0452
+CLPNS180pp,or_only,2,1,2,Glycerophospholipid Metabolism,b1249 or b0789
+PLIPA1E120pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+CLPNS181pp,or_only,2,1,2,Glycerophospholipid Metabolism,b1249 or b0789
+PG161abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PGP120abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+MALtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+NO3tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b0241 or b0929 or b2215
+3OAS141,single,1,1,1,Cell Envelope Biosynthesis,b2323
+3OAR121,single,1,1,1,Cell Envelope Biosynthesis,b1093
+CFAS160G,single,1,1,1,Glycerophospholipid Metabolism,b1661
+PGP161abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PGP181abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PA120abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PLIPA1G120pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+URAt2pp,or_only,2,1,2,"Transport, Inner Membrane",b2497 or b1006
+FACOAE141,single,1,1,1,Cell Envelope Biosynthesis,b0452
+CLPNS120pp,or_only,2,1,2,Glycerophospholipid Metabolism,b0789 or b1249
+ALPATE160pp,and_only,2,2,1,Unassigned,b1677 and b0657
+FACOAE161,single,1,1,1,Cell Envelope Biosynthesis,b0452
+TTDCEAtexi,single,1,1,1,"Transport, Outer Membrane",b2344
+HDCEAtexi,single,1,1,1,"Transport, Outer Membrane",b2344
+ALPATG160pp,and_only,2,2,1,Unassigned,b1677 and b0657
+2AGPGAT120,single,1,1,1,Glycerophospholipid Metabolism,b2836
+LPLIPAL2ATE120,single,1,1,1,Glycerophospholipid Metabolism,b3825
+ALAALAD,single,1,1,1,Murein Recycling,b1488
+2AGPEAT180,single,1,1,1,Glycerophospholipid Metabolism,b2836
+LPLIPAL2ATE140,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2ATE160,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2ATE180,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2ATE141,single,1,1,1,Glycerophospholipid Metabolism,b3825
+2AGPEAT181,single,1,1,1,Glycerophospholipid Metabolism,b2836
+2AGPGAT140,single,1,1,1,Glycerophospholipid Metabolism,b2836
+PLIPA1E181pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PLIPA1G180pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+LPLIPAL2ATE161,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2ATE181,single,1,1,1,Glycerophospholipid Metabolism,b3825
+FACOAL141t2pp,or_only,2,1,2,Cell Envelope Biosynthesis,b1701 or b1805
+FACOAL161t2pp,or_only,2,1,2,Cell Envelope Biosynthesis,b1805 or b1701
+PA160abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PLIPA1G181pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+ALAALAabcpp,other,0,0,0,"Transport, Inner Membrane",(b3544 and b3542 and b3543 and b3540 and b3541) or (b1487 and b1486 and b1483 and b1485 and b1484)
+HEXt2rpp,single,1,1,1,"Transport, Inner Membrane",b2223
+G3PEabcpp,and_only,4,4,1,"Transport, Inner Membrane",b3450 and b3451 and b3453 and b3452
+G3PCabcpp,and_only,4,4,1,"Transport, Inner Membrane",b3450 and b3451 and b3453 and b3452
+2AGPGAT161,single,1,1,1,Glycerophospholipid Metabolism,b2836
+PA181abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+AMPTASEPG,or_only,4,1,4,Arginine and Proline Metabolism,b2523 or b0932 or b4260 or b0237
+ADSL1r,single,1,1,1,Purine and Pyrimidine Biosynthesis,b1131
+PROGLYabcpp,and_only,5,5,1,"Transport, Inner Membrane",b3544 and b3542 and b3540 and b3541 and b3543
+GTHRDabcpp,and_only,4,4,1,"Transport, Inner Membrane",b0831 and b0830 and b0829 and b0832
+PGPP140pp,or_only,2,1,2,Glycerophospholipid Metabolism,b0418 or b1278
+PGPP141pp,or_only,2,1,2,Glycerophospholipid Metabolism,b0418 or b1278
+PGPP160pp,or_only,2,1,2,Glycerophospholipid Metabolism,b0418 or b1278
+2AGPG140tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+PGPP180pp,or_only,2,1,2,Glycerophospholipid Metabolism,b0418 or b1278
+2AGPG160tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+SERD_D,single,1,1,1,Glycine and Serine Metabolism,b2366
+AICART,single,1,1,1,Purine and Pyrimidine Biosynthesis,b4006
+D_LACt2pp,or_only,2,1,2,"Transport, Inner Membrane",b3603 or b2975
+PLIPA1E180pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+RIBtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+FLVRx,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3844
+THMtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+XYLUtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+PLIPA1G140pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PLIPA1G161pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+CLPNS160pp,or_only,2,1,2,Glycerophospholipid Metabolism,b0789 or b1249
+CLPNS161pp,or_only,2,1,2,Glycerophospholipid Metabolism,b1249 or b0789
+ALLtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0929 or b0241 or b1377 or b2215
+PG160abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+FRUpts2pp,and_only,5,5,1,"Transport, Inner Membrane",b1818 and b1817 and b2416 and b1819 and b2415
+PGP140abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PAPA120pp,single,1,1,1,Glycerophospholipid Metabolism,b1278
+PAPA140pp,single,1,1,1,Glycerophospholipid Metabolism,b1278
+GGPTRCO,single,1,1,1,Alternate Carbon Metabolism,b1301
+PAPA141pp,single,1,1,1,Glycerophospholipid Metabolism,b1278
+34dhpactex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+PAPA160pp,single,1,1,1,Glycerophospholipid Metabolism,b1278
+G6Pt6_2pp,single,1,1,1,"Transport, Inner Membrane",b3666
+PAPA161pp,single,1,1,1,Glycerophospholipid Metabolism,b1278
+MALTHXtexi,single,1,1,1,"Transport, Outer Membrane",b4036
+PAPA180pp,single,1,1,1,Glycerophospholipid Metabolism,b1278
+PROtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b2215 or b0241 or b0929
+HPYRI,single,1,1,1,Alternate Carbon Metabolism,b0508
+HYD1pp,other,0,0,0,Oxidative Phosphorylation,(b0973 and b0974 and b0972) or (b2994 and b2997 and b2996 and b2995) or (b2722 and b2723 and b2724 and b2720 and b2721 and b2719)
+FE3DHBZStonex,other,0,0,0,"Transport, Outer Membrane",((b1252 and b3005 and b3006) and b0805) or ((b1252 and b3005 and b3006) and b2155)
+H2tpp,single,1,1,1,"Transport, Inner Membrane",s0001
+23DAPPAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+ECAP3pp,and_only,2,2,1,Lipopolysaccharide Biosynthesis / Recycling,b3785 and b3793
+FEOXAMtonex,other,0,0,0,"Transport, Outer Membrane",b0150 and (b1252 and b3005 and b3006)
+TPRDCOAS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0613
+GAMptspp,and_only,5,5,1,"Transport, Inner Membrane",b2415 and b2416 and b1819 and b1817 and b1818
+GSNt2pp,single,1,1,1,"Transport, Inner Membrane",b2964
+FMNRx,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b0937 or b3844
+GSNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+SBTtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+FORtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+PHEt2rpp,or_only,2,1,2,"Transport, Inner Membrane",b0576 or b0112
+DHBS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0594
+THIORDXi,other,0,0,0,Unassigned,(b3781 and b2480) or b1710 or (b2582 and b2480)
+PPPGO3,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3850
+PFK,or_only,2,1,2,Glycolysis/Gluconeogenesis,b3916 or b1723
+PDX5POi,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1638
+MDDCP1pp,or_only,6,1,6,Murein Biosynthesis,b0632 or b3182 or b0839 or b2010 or b0376 or b2430
+GUI2,single,1,1,1,Alternate Carbon Metabolism,b3092
+OMBZLM,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3833
+PLIPA1A181pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PGM,or_only,2,1,2,Glycolysis/Gluconeogenesis,b0755 or b3612
+LPLIPAL2A141,single,1,1,1,Glycerophospholipid Metabolism,b3825
+HG2t3pp,single,1,1,1,Inorganic Ion Transport and Metabolism,b3915
+CYTBO3_4pp,and_only,4,4,1,Oxidative Phosphorylation,b0432 and b0431 and b0429 and b0430
+GLYCK,single,1,1,1,Glyoxylate Metabolism,b0514
+MLTG5,single,1,1,1,Alternate Carbon Metabolism,b0403
+GPDDA3,single,1,1,1,Glycerophospholipid Metabolism,b3449
+EAR141x,single,1,1,1,Cell Envelope Biosynthesis,b1288
+EAR181x,single,1,1,1,Cell Envelope Biosynthesis,b1288
+TPI,single,1,1,1,Glycolysis/Gluconeogenesis,b3919
+EAR181y,single,1,1,1,Cell Envelope Biosynthesis,b1288
+G3PAT141,and_only,2,2,1,Glycerophospholipid Metabolism,b1094 and b4041
+2DOXG6PP,or_only,4,1,4,Alternate Carbon Metabolism,b3826 or b1727 or b2293 or b0446
+AGMH,single,1,1,1,Murein Recycling,b1107
+G3PAT181,and_only,2,2,1,Glycerophospholipid Metabolism,b1094 and b4041
+DASYN140,single,1,1,1,Glycerophospholipid Metabolism,b0175
+MPTG,other,0,0,0,Murein Biosynthesis,(b1069 and b0089 and b3208) or (b3396 and b1069 and b0089) or (b2519 and b1069 and b0089) or (b0149 and b1069 and b0089)
+DASYN180,single,1,1,1,Glycerophospholipid Metabolism,b0175
+MPTG2,other,0,0,0,Murein Biosynthesis,(b0149 and b1069 and b0089) or (b1069 and b0089 and b3208) or (b3396 and b1069 and b0089) or (b2519 and b1069 and b0089)
+DASYN141,single,1,1,1,Glycerophospholipid Metabolism,b0175
+RPI,or_only,2,1,2,Pentose Phosphate Pathway,b2914 or b4090
+MCTP1App,other,0,0,0,Murein Biosynthesis,(b0635 and b0084 and b3396) or (b0635 and b0084 and b0149)
+MCTP2App,other,0,0,0,Murein Biosynthesis,(b0635 and b0084 and b3396) or (b0635 and b0084 and b0149)
+CDAPPA160,single,1,1,1,Glycerophospholipid Metabolism,b3918
+CDAPPA141,single,1,1,1,Glycerophospholipid Metabolism,b3918
+MCTP1Bpp,or_only,2,1,2,Murein Biosynthesis,b1678 or b0925
+PERD,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2320
+MELIBt3ipp,single,1,1,1,"Transport, Inner Membrane",b1528
+PGSA141,single,1,1,1,Glycerophospholipid Metabolism,b1912
+5DOAN,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0159
+GLCtex_copy2,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+NAt3pp,or_only,2,1,2,Inorganic Ion Transport and Metabolism,b0842 or b1216
+SFGTHi,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b2154 or b0355
+PYDAMK,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2418
+K2L4Aabcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+FACOAE120,single,1,1,1,Cell Envelope Biosynthesis,b0452
+3OAR120,single,1,1,1,Cell Envelope Biosynthesis,b1093
+3HAD80,or_only,2,1,2,Cell Envelope Biosynthesis,b0954 or b0180
+3HAD120,or_only,2,1,2,Cell Envelope Biosynthesis,b0180 or b0954
+DSBCGT,single,1,1,1,Unassigned,b2893
+DSBGGT,single,1,1,1,Unassigned,b0604
+EAR180x,single,1,1,1,Cell Envelope Biosynthesis,b1288
+AKGtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+SO4t2pp,single,1,1,1,Inorganic Ion Transport and Metabolism,b2413
+EAR180y,single,1,1,1,Cell Envelope Biosynthesis,b1288
+AGPAT120,single,1,1,1,Glycerophospholipid Metabolism,b3018
+DHNAOT4,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3930
+AMPMS2,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3994
+ALR4x,single,1,1,1,Glycerophospholipid Metabolism,b3945
+PGPP120,or_only,2,1,2,Glycerophospholipid Metabolism,b0418 or b1278
+DAGK120,single,1,1,1,Glycerophospholipid Metabolism,b4042
+ALLTNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+PSSA180,single,1,1,1,Glycerophospholipid Metabolism,b2585
+ASNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+PSSA161,single,1,1,1,Glycerophospholipid Metabolism,b2585
+PSSA141,single,1,1,1,Glycerophospholipid Metabolism,b2585
+PSD160,single,1,1,1,Glycerophospholipid Metabolism,b4160
+PSD161,single,1,1,1,Glycerophospholipid Metabolism,b4160
+PSD180,single,1,1,1,Glycerophospholipid Metabolism,b4160
+COLIPAabcpp,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b0914
+LPLIPAL1G141pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+LPLIPAL1G180pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+LPLIPAL1G181pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+ACONIs,single,1,1,1,Unassigned,s0001
+ACONTb,or_only,2,1,2,Citric Acid Cycle,b0118 or b1276
+GLCP2,or_only,2,1,2,Glycolysis/Gluconeogenesis,b3417 or b3428
+F6Pt6_2pp,single,1,1,1,"Transport, Inner Membrane",b3666
+PLIPA2A140pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PLIPA2A141pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PLIPA2A180pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+GAM6Pt6_2pp,single,1,1,1,"Transport, Inner Membrane",b3666
+PLIPA2E141pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+FE3HOXabcpp,and_only,3,3,1,Inorganic Ion Transport and Metabolism,b0151 and b0152 and b0153
+PLIPA2E181pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PLIPA2G140pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PPALtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+CA2tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+CUtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+3HAD161,or_only,2,1,2,Cell Envelope Biosynthesis,b0954 or b0180
+PLIPA2G160pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+CU1Opp,single,1,1,1,Inorganic Ion Transport and Metabolism,b0123
+PLIPA2G181pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+SUCDi,and_only,4,4,1,Oxidative Phosphorylation,b0721 and b0722 and b0723 and b0724
+FADRx2,and_only,2,2,1,Cofactor and Prosthetic Group Biosynthesis,b2764 and b2763
+LPLIPAL1E141pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+LALDO2x,single,1,1,1,Methylglyoxal Metabolism,b3945
+12PPDRtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+LPLIPAL1E160pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+LPLIPAL1E180pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+ASNS1,single,1,1,1,Alanine and Aspartate Metabolism,b0674
+EAR80y,single,1,1,1,Cell Envelope Biosynthesis,b1288
+EAR120y,single,1,1,1,Cell Envelope Biosynthesis,b1288
+3OAR181,single,1,1,1,Cell Envelope Biosynthesis,b1093
+3HAD121,or_only,2,1,2,Cell Envelope Biosynthesis,b0954 or b0180
+EAR121y,single,1,1,1,Cell Envelope Biosynthesis,b1288
+LPLIPAL1E181pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+LPLIPAL1G160pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+LPLIPAL1G161pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+GTHRDHpp,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3447
+PROGLYtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MDDCP2pp,or_only,6,1,6,Murein Biosynthesis,b0632 or b3182 or b0839 or b2010 or b2430 or b0376
+LPLIPAL1G120pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+PLIPA2E140pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PLIPA2E160pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PLIPA2A161pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PLIPA2A181pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+F6Ptex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+MDDCP3pp,or_only,6,1,6,Murein Biosynthesis,b0632 or b3182 or b0839 or b2010 or b2430 or b0376
+EAR140x,single,1,1,1,Cell Envelope Biosynthesis,b1288
+EAR40y,single,1,1,1,Cell Envelope Biosynthesis,b1288
+GAMAN6Ptex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+3OAS181,single,1,1,1,Cell Envelope Biosynthesis,b1095
+EAR161y,single,1,1,1,Cell Envelope Biosynthesis,b1288
+G3PAT140,and_only,2,2,1,Glycerophospholipid Metabolism,b1094 and b4041
+G3PAT160,and_only,2,2,1,Glycerophospholipid Metabolism,b1094 and b4041
+G3PAT161,and_only,2,2,1,Glycerophospholipid Metabolism,b1094 and b4041
+AGPAT160,single,1,1,1,Glycerophospholipid Metabolism,b3018
+AGPAT140,single,1,1,1,Glycerophospholipid Metabolism,b3018
+PGSA160,single,1,1,1,Glycerophospholipid Metabolism,b1912
+MLDCP2Bpp,or_only,5,1,5,Murein Biosynthesis,b1113 or b0819 or b1990 or b1678 or b0925
+3OAS140,or_only,2,1,2,Cell Envelope Biosynthesis,b2323 or b1095
+3OAR140,single,1,1,1,Cell Envelope Biosynthesis,b1093
+CDAPPA140,single,1,1,1,Glycerophospholipid Metabolism,b3918
+MLDCP1App,or_only,5,1,5,Murein Biosynthesis,b0925 or b1990 or b1113 or b1678 or b0819
+EAR160y,single,1,1,1,Cell Envelope Biosynthesis,b1288
+3OAR160,single,1,1,1,Cell Envelope Biosynthesis,b1093
+PDE4,single,1,1,1,Nucleotide Salvage Pathway,b1489
+PGSA161,single,1,1,1,Glycerophospholipid Metabolism,b1912
+3HAD181,or_only,2,1,2,Cell Envelope Biosynthesis,b0954 or b0180
+PGPP160,or_only,2,1,2,Glycerophospholipid Metabolism,b0418 or b1278
+EAR100y,single,1,1,1,Cell Envelope Biosynthesis,b1288
+3OAR141,single,1,1,1,Cell Envelope Biosynthesis,b1093
+3OAR161,single,1,1,1,Cell Envelope Biosynthesis,b1093
+3HAD141,or_only,2,1,2,Cell Envelope Biosynthesis,b0954 or b0180
+EAR121x,single,1,1,1,Cell Envelope Biosynthesis,b1288
+PGPP180,or_only,2,1,2,Glycerophospholipid Metabolism,b0418 or b1278
+PGPP161,or_only,2,1,2,Glycerophospholipid Metabolism,b0418 or b1278
+PGPP181,or_only,2,1,2,Glycerophospholipid Metabolism,b1278 or b0418
+PSD140,single,1,1,1,Glycerophospholipid Metabolism,b4160
+MICITDr,single,1,1,1,Alternate Carbon Metabolism,b0118
+CDAPPA180,single,1,1,1,Glycerophospholipid Metabolism,b3918
+AGM4PH,single,1,1,1,Murein Recycling,b1107
+NTP12,single,1,1,1,Nucleotide Salvage Pathway,b4394
+PE141abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+CDAPPA181,single,1,1,1,Glycerophospholipid Metabolism,b3918
+PGSA140,single,1,1,1,Glycerophospholipid Metabolism,b1912
+LPLIPAL1A141pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+LPLIPAL1A180pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+LPLIPAL1E140pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+LPLIPAL1E161pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+LPLIPAL1G140pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+PE160abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PE161abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PSD141,single,1,1,1,Glycerophospholipid Metabolism,b4160
+PG140abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PG141abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+ACONTa,or_only,2,1,2,Citric Acid Cycle,b0118 or b1276
+MLDCP2App,or_only,5,1,5,Murein Biosynthesis,b1113 or b1678 or b0819 or b0925 or b1990
+PG180abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PG181abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+AM4PA,single,1,1,1,Murein Recycling,b0110
+PGP141abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PGP160abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PGPP120pp,or_only,2,1,2,Glycerophospholipid Metabolism,b0418 or b1278
+PGPP181pp,or_only,2,1,2,Glycerophospholipid Metabolism,b0418 or b1278
+PGP180abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PAPA181pp,single,1,1,1,Glycerophospholipid Metabolism,b1278
+PA140abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PGSA181,single,1,1,1,Glycerophospholipid Metabolism,b1912
+PGPP140,or_only,2,1,2,Glycerophospholipid Metabolism,b0418 or b1278
+PGPP141,or_only,2,1,2,Glycerophospholipid Metabolism,b0418 or b1278
+MDDCP5pp,or_only,6,1,6,Murein Biosynthesis,b0632 or b3182 or b0839 or b2010 or b2430 or b0376
+MLTGY3pp,or_only,8,1,8,Murein Recycling,b4392 or b2813 or b2701 or b1193 or b2963 or b2558 or b0211 or b1097
+MDDCP4pp,or_only,6,1,6,Murein Biosynthesis,b0632 or b3182 or b0839 or b2010 or b2430 or b0376
+CLPNS140pp,or_only,2,1,2,Glycerophospholipid Metabolism,b1249 or b0789
+CLPNS141pp,or_only,2,1,2,Glycerophospholipid Metabolism,b1249 or b0789
+G3PAT180,and_only,2,2,1,Glycerophospholipid Metabolism,b1094 and b4041
+PLIPA1G160pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PG120abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PE140abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+CFAS160E,single,1,1,1,Glycerophospholipid Metabolism,b1661
+PLIPA1G141pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+LPLIPAL2E160,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2G140,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2G160,single,1,1,1,Glycerophospholipid Metabolism,b3825
+CFAS180E,single,1,1,1,Glycerophospholipid Metabolism,b1661
+CFAS180G,single,1,1,1,Glycerophospholipid Metabolism,b1661
+PAPA160,single,1,1,1,Glycerophospholipid Metabolism,b1278
+2AGPE140tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+2AGPE160tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+2AGPE180tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+PAPA180,single,1,1,1,Glycerophospholipid Metabolism,b1278
+PAPA181,single,1,1,1,Glycerophospholipid Metabolism,b1278
+2AGPE141tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+2AGPE161tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+2AGPA161tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+2AGPA181tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+2AGPG120tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+LPLIPAL2G120,single,1,1,1,Glycerophospholipid Metabolism,b3825
+PA141abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PETNT161pp,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3546
+PSSA160,single,1,1,1,Glycerophospholipid Metabolism,b2585
+PSSA181,single,1,1,1,Glycerophospholipid Metabolism,b2585
+DAGK140,single,1,1,1,Glycerophospholipid Metabolism,b4042
+DAGK160,single,1,1,1,Glycerophospholipid Metabolism,b4042
+DAGK141,single,1,1,1,Glycerophospholipid Metabolism,b4042
+DAGK161,single,1,1,1,Glycerophospholipid Metabolism,b4042
+AGPAT181,single,1,1,1,Glycerophospholipid Metabolism,b3018
+PA161abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PA180abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PGPP161pp,or_only,2,1,2,Glycerophospholipid Metabolism,b0418 or b1278
+PE120abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+MDDEP3pp,or_only,7,1,7,Murein Recycling,b3182 or b2328 or b2134 or b2175 or b0376 or b1655 or b1856
+MDDEP4pp,or_only,7,1,7,Murein Recycling,b3182 or b2328 or b2134 or b0376 or b2175 or b1655 or b1856
+PE180abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+PAPA140,single,1,1,1,Glycerophospholipid Metabolism,b1278
+MLTGY1pp,or_only,8,1,8,Murein Recycling,b2963 or b4392 or b2813 or b2701 or b1193 or b2558 or b0211 or b1097
+CGLYtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+3HAD40,or_only,2,1,2,Cell Envelope Biosynthesis,b0954 or b0180
+PLIPA1E141pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+3OAS60,or_only,2,1,2,Cell Envelope Biosynthesis,b1095 or b2323
+3OAS160,or_only,2,1,2,Cell Envelope Biosynthesis,b2323 or b1095
+PAPA141,single,1,1,1,Glycerophospholipid Metabolism,b1278
+PAPA161,single,1,1,1,Glycerophospholipid Metabolism,b1278
+GTHOXtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+DSBAO1,and_only,2,2,1,Unassigned,b1185 and b3860
+DSBAO2,and_only,2,2,1,Unassigned,b1185 and b3860
+DSBDR,other,0,0,0,Unassigned,(b2582 and b4136) or (b3781 and b4136)
+TDSR1,and_only,2,2,1,"Transport, Inner Membrane",b2893 and b4136
+CGLYabcpp,and_only,5,5,1,"Transport, Inner Membrane",b3544 and b3542 and b3543 and b3540 and b3541
+PLIPA2A120pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PLIPA2A160pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+3OAR60,single,1,1,1,Cell Envelope Biosynthesis,b1093
+3OAR80,single,1,1,1,Cell Envelope Biosynthesis,b1093
+MLDCP3App,or_only,5,1,5,Murein Biosynthesis,b0925 or b1990 or b1113 or b1678 or b0819
+MLDCP1Bpp,or_only,5,1,5,Murein Biosynthesis,b0925 or b1990 or b1113 or b1678 or b0819
+2AGPE181tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+2AGPA140tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+LPLIPAL2E120,single,1,1,1,Glycerophospholipid Metabolism,b3825
+EAR100x,single,1,1,1,Cell Envelope Biosynthesis,b1288
+EAR120x,single,1,1,1,Cell Envelope Biosynthesis,b1288
+EAR160x,single,1,1,1,Cell Envelope Biosynthesis,b1288
+2AGPA160tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+ATHRDHr,single,1,1,1,Threonine and Lysine Metabolism,b1539
+2AGPA180tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+2AGPA141tipp,single,1,1,1,"Transport, Inner Membrane",b2835
+EAR140y,single,1,1,1,Cell Envelope Biosynthesis,b1288
+3OAS121,single,1,1,1,Cell Envelope Biosynthesis,b2323
+3OAS80,or_only,2,1,2,Cell Envelope Biosynthesis,b2323 or b1095
+3OAS100,or_only,2,1,2,Cell Envelope Biosynthesis,b2323 or b1095
+3OAS120,or_only,2,1,2,Cell Envelope Biosynthesis,b1095 or b2323
+LSERDHr,single,1,1,1,Glycine and Serine Metabolism,b1539
+3OAR40,single,1,1,1,Cell Envelope Biosynthesis,b1093
+3OAR100,single,1,1,1,Cell Envelope Biosynthesis,b1093
+DSERDHr,single,1,1,1,Glycine and Serine Metabolism,b1539
+3HAD60,or_only,2,1,2,Cell Envelope Biosynthesis,b0954 or b0180
+3HAD100,or_only,2,1,2,Cell Envelope Biosynthesis,b0954 or b0180
+3HAD140,or_only,2,1,2,Cell Envelope Biosynthesis,b0954 or b0180
+3HAD160,or_only,2,1,2,Cell Envelope Biosynthesis,b0954 or b0180
+PSD120,single,1,1,1,Glycerophospholipid Metabolism,b4160
+AGPAT180,single,1,1,1,Glycerophospholipid Metabolism,b3018
+AGPAT141,single,1,1,1,Glycerophospholipid Metabolism,b3018
+PAPA120,single,1,1,1,Glycerophospholipid Metabolism,b1278
+MDDEP1pp,or_only,7,1,7,Murein Recycling,b3182 or b2328 or b2134 or b1655 or b1856 or b2175 or b0376
+MDDEP2pp,or_only,7,1,7,Murein Recycling,b3182 or b2328 or b2134 or b1655 or b1856 or b2175 or b0376
+AGPAT161,single,1,1,1,Glycerophospholipid Metabolism,b3018
+DASYN120,single,1,1,1,Glycerophospholipid Metabolism,b0175
+EAR40x,single,1,1,1,Cell Envelope Biosynthesis,b1288
+EAR60y,single,1,1,1,Cell Envelope Biosynthesis,b1288
+MLDEP1pp,single,1,1,1,Murein Recycling,b2328
+PSD181,single,1,1,1,Glycerophospholipid Metabolism,b4160
+DAGK180,single,1,1,1,Glycerophospholipid Metabolism,b4042
+DAGK181,single,1,1,1,Glycerophospholipid Metabolism,b4042
+MLDEP2pp,single,1,1,1,Murein Recycling,b2328
+MLTGY2pp,or_only,8,1,8,Murein Recycling,b2963 or b4392 or b2813 or b2701 or b1193 or b2558 or b0211 or b1097
+PLIPA2E120pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PLIPA2G141pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+MLTGY4pp,or_only,8,1,8,Murein Recycling,b4392 or b2813 or b2701 or b1193 or b2963 or b2558 or b0211 or b1097
+EAR60x,single,1,1,1,Cell Envelope Biosynthesis,b1288
+PLIPA2G161pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+LPLIPAL1A120pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+LPLIPAL1A140pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+EAR80x,single,1,1,1,Cell Envelope Biosynthesis,b1288
+PE181abcpp,single,1,1,1,"Transport, Inner Membrane",b0914
+NTP11,single,1,1,1,Nucleotide Salvage Pathway,b4394
+LPLIPAL1A181pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+LPLIPAL1E120pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+3OAR180,single,1,1,1,Cell Envelope Biosynthesis,b1093
+G3PAT120,and_only,2,2,1,Glycerophospholipid Metabolism,b1094 and b4041
+PGSA120,single,1,1,1,Glycerophospholipid Metabolism,b1912
+3OAS180,or_only,2,1,2,Cell Envelope Biosynthesis,b1095 or b2323
+3HAD180,or_only,2,1,2,Cell Envelope Biosynthesis,b0954 or b0180
+CDAPPA120,single,1,1,1,Glycerophospholipid Metabolism,b3918
+TDSR2,and_only,2,2,1,"Transport, Inner Membrane",b0604 and b4136
+GTHRDtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b1377 or b2215
+GTHRDabc2pp,and_only,2,2,1,"Transport, Inner Membrane",b0886 and b0887
+PSSA120,single,1,1,1,Glycerophospholipid Metabolism,b2585
+UM4PL,single,1,1,1,Murein Recycling,b4233
+2MAHMP,or_only,2,1,2,Cofactor and Prosthetic Group Biosynthesis,b0446 or b1134
+ZN2tpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b3040
+NI2tpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b3816
+COBALT2t3pp,or_only,2,1,2,Inorganic Ion Transport and Metabolism,b0752 or b3915
+NADHPO,and_only,2,2,1,Unassigned,b0606 and b0605
+ACOAD7f,single,1,1,1,Membrane Lipid Metabolism,b0221
+ACOAD8f,single,1,1,1,Membrane Lipid Metabolism,b0221
+PLIPA1A120pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+ACOAD5f,single,1,1,1,Membrane Lipid Metabolism,b0221
+PLIPA1A140pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PLIPA1A141pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PLIPA1A160pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PLIPA1A161pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PLIPA1A180pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+LPLIPAL2A120,single,1,1,1,Glycerophospholipid Metabolism,b3825
+CAt6pp,single,1,1,1,Inorganic Ion Transport and Metabolism,b3196
+ACOAD3f,single,1,1,1,Membrane Lipid Metabolism,b0221
+ACOAD2f,single,1,1,1,Membrane Lipid Metabolism,b0221
+ACOAD4f,single,1,1,1,Membrane Lipid Metabolism,b0221
+ACOAD6f,single,1,1,1,Membrane Lipid Metabolism,b0221
+NADH16pp,and_only,13,13,1,Oxidative Phosphorylation,b2279 and b2277 and b2284 and b2282 and b2278 and b2288 and b2276 and b2287 and b2283 and b2281 and b2286 and b2280 and b2285
+NADH18pp,and_only,13,13,1,Oxidative Phosphorylation,b2279 and b2277 and b2284 and b2282 and b2278 and b2288 and b2276 and b2287 and b2283 and b2281 and b2286 and b2280 and b2285
+GLYBt2pp,or_only,2,1,2,"Transport, Inner Membrane",b1801 or b4111
+5DGLCNt2rpp,single,1,1,1,"Transport, Inner Membrane",b4265
+GALCTNt2pp,single,1,1,1,"Transport, Inner Membrane",b3691
+GALCTNLtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b1377 or b0929 or b0241
+DSERt2pp,single,1,1,1,"Transport, Inner Membrane",b4208
+ALAt4pp,single,1,1,1,"Transport, Inner Membrane",b0007
+LYSt3pp,or_only,2,1,2,"Transport, Inner Membrane",b2923 or b0874
+KDUI,single,1,1,1,Cell Envelope Biosynthesis,b2843
+CA2t3pp,single,1,1,1,Inorganic Ion Transport and Metabolism,b1216
+CTBTCAL2,single,1,1,1,Oxidative Phosphorylation,b0037
+OBTFL,other,0,0,0,Alternate Carbon Metabolism,((b0902 and b0903) and b2579) or (b0902 and b0903) or (b0902 and b3114)
+NADH17pp,and_only,13,13,1,Oxidative Phosphorylation,b2279 and b2277 and b2284 and b2282 and b2278 and b2288 and b2276 and b2287 and b2283 and b2281 and b2286 and b2280 and b2285
+FA161ACPHi,single,1,1,1,Cell Envelope Biosynthesis,b0404
+BGLA1,or_only,3,1,3,Alternate Carbon Metabolism,b1734 or b2716 or b3721
+FA141ACPHi,single,1,1,1,Cell Envelope Biosynthesis,b0404
+THRt2pp,or_only,2,1,2,"Transport, Inner Membrane",b0813 or b3823
+ARGt3pp,single,1,1,1,"Transport, Inner Membrane",b2923
+FA160ACPHi,single,1,1,1,Cell Envelope Biosynthesis,b0404
+MALDtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b2215 or b0241 or b0929
+OROTtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b0929 or b2215 or b0241
+GDPMNP,single,1,1,1,Cell Envelope Biosynthesis,b2467
+AMMQLT8,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3833
+FA120ACPHi,single,1,1,1,Cell Envelope Biosynthesis,b0404
+FA80ACPHi,single,1,1,1,Cell Envelope Biosynthesis,b0404
+FA140ACPHi,single,1,1,1,Cell Envelope Biosynthesis,b0404
+PPAt4pp,single,1,1,1,"Transport, Inner Membrane",b1015
+OROTt2_2pp,single,1,1,1,"Transport, Inner Membrane",b3528
+MALDt2_2pp,single,1,1,1,"Transport, Inner Membrane",b3528
+FA100ACPHi,single,1,1,1,Cell Envelope Biosynthesis,b0404
+CRNDCAL2,single,1,1,1,Oxidative Phosphorylation,b0037
+5DGLCNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b0241 or b0929 or b2215
+DTARTD,single,1,1,1,Alternate Carbon Metabolism,b4122
+CRNCAL2,single,1,1,1,Oxidative Phosphorylation,b0037
+CHLt2pp,or_only,2,1,2,"Transport, Inner Membrane",b0314 or b1801
+GLYt4pp,single,1,1,1,"Transport, Inner Membrane",b0007
+PLIPA2E161pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PLIPA2E180pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+FRULYSE,single,1,1,1,Alternate Carbon Metabolism,b4474
+FRULYSt2pp,single,1,1,1,"Transport, Inner Membrane",b3370
+TUNGStex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0929 or b2215 or b1377 or b0241
+PLIPA2G120pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+PLIPA2G180pp,single,1,1,1,Glycerophospholipid Metabolism,b3821
+LPLIPAL1A161pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+LPLIPAL1A160pp,single,1,1,1,Glycerophospholipid Metabolism,b0494
+PSCLYSt2pp,single,1,1,1,"Transport, Inner Membrane",b3370
+LYSt2pp,single,1,1,1,"Transport, Inner Membrane",b2156
+COBALT2tpp,or_only,2,1,2,Inorganic Ion Transport and Metabolism,b3040 or b3816
+OXCDC,single,1,1,1,Alternate Carbon Metabolism,b2373
+LPLIPAL2A140,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2A160,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2A161,single,1,1,1,Glycerophospholipid Metabolism,b3825
+LPLIPAL2A180,single,1,1,1,Glycerophospholipid Metabolism,b3825
+GLYt2pp,or_only,2,1,2,"Transport, Inner Membrane",b1801 or b4208
+ALAt2pp,or_only,2,1,2,"Transport, Inner Membrane",b4208 or b4130
+BALAt2pp,single,1,1,1,"Transport, Inner Membrane",b4208
+DALAt2pp,single,1,1,1,"Transport, Inner Membrane",b4208
+FE2tpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b3040
+LPLIPAL2A181,single,1,1,1,Glycerophospholipid Metabolism,b3825
+UM3PL,single,1,1,1,Murein Recycling,b4233
+MN2tpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b3040
+MG2tpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b3816
+5MTRtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b0929 or b2215 or b0241
+NI2t3pp,or_only,2,1,2,Inorganic Ion Transport and Metabolism,b3915 or b0752
+PPAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b1377 or b0929 or b2215
+GALCTNLt2pp,single,1,1,1,"Transport, Inner Membrane",b4356
+GALCTLO,single,1,1,1,Alternate Carbon Metabolism,b4358
+CLt3_2pp,single,1,1,1,Inorganic Ion Transport and Metabolism,b0155
+POR5,other,0,0,0,Pyruvate Metabolism,(b1378 and b0684) or (b1378 and b2895)
+HACD8,or_only,2,1,2,Membrane Lipid Metabolism,b3846 or b2341
+CTECOAI8,single,1,1,1,Membrane Lipid Metabolism,b3846
+CTECOAI6,single,1,1,1,Membrane Lipid Metabolism,b3846
+MTHTHFSs,single,1,1,1,Methionine Metabolism,s0001
+MALCOAMT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0777
+PSCLYStex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0929 or b2215 or b1377 or b0241
+THYMtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b1377 or b2215 or b0929
+CU2tpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b3040
+FE2t3pp,single,1,1,1,Inorganic Ion Transport and Metabolism,b3915
+MN2t3pp,or_only,2,1,2,Inorganic Ion Transport and Metabolism,b3915 or b0752
+CD2tpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b3040
+THRA,or_only,2,1,2,Threonine and Lysine Metabolism,b2551 or b0870
+OGMEACPS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1091
+OGMEACPR,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1093
+OPMEACPS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2323
+LIPAabctex,and_only,7,7,1,Lipopolysaccharide Biosynthesis / Recycling,b4262 and b4261 and b3199 and b3201 and b3200 and b0054 and b0641
+DGUNC,or_only,5,1,5,Nucleotide Salvage Pathway,b1341 or b1794 or b1535 or b1025 or b1490
+XYLK2,or_only,2,1,2,Alternate Carbon Metabolism,b0063 or b3580
+GLDBRAN2,single,1,1,1,Glycolysis/Gluconeogenesis,b3431
+LALADGLUtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b1377 or b0241 or b0929
+S2FE2SR,and_only,5,5,1,Cofactor and Prosthetic Group Biosynthesis,b1680 and b1679 and b1682 and b1681 and b1683
+CDGUNPD,or_only,5,1,5,Alternate Carbon Metabolism,b2503 or b1489 or b3525 or b1285 or b0315
+ACACT8r,or_only,2,1,2,Membrane Lipid Metabolism,b2342 or b3845
+LALALGLUtpp,or_only,4,1,4,"Transport, Inner Membrane",b1634 or b3496 or b4130 or b0709
+CTECOAI7,single,1,1,1,Membrane Lipid Metabolism,b3846
+CLIPAabctex,and_only,7,7,1,Lipopolysaccharide Biosynthesis / Recycling,b4262 and b4261 and b3199 and b3201 and b3200 and b0054 and b0641
+3AMACHYD,single,1,1,1,Nucleotide Salvage Pathway,b1009
+K2L4Aabctex,and_only,7,7,1,Lipopolysaccharide Biosynthesis / Recycling,b4262 and b4261 and b3199 and b3201 and b3200 and b0054 and b0641
+FDH4pp,other,0,0,0,Oxidative Phosphorylation,(b3893 and b3894 and b3892) or (b1474 and b1476 and b1475)
+FDH5pp,other,0,0,0,Oxidative Phosphorylation,(b1474 and b1476 and b1475) or (b3893 and b3894 and b3892)
+ACPPAT140,and_only,2,2,1,Glycerophospholipid Metabolism,b1094 and b1090
+APG3PAT140,single,1,1,1,Glycerophospholipid Metabolism,b3059
+LDGUNPD,single,1,1,1,Nucleotide Salvage Pathway,b1285
+MPTAT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0009
+APG3PAT141,single,1,1,1,Glycerophospholipid Metabolism,b3059
+MOADSUx,and_only,2,2,1,Cofactor and Prosthetic Group Biosynthesis,b0784 and b2530
+3HPPtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b0929 or b2215 or b0241
+CMtpp,other,0,0,0,"Transport, Outer Membrane",(b0463 and b3035 and b2470) or (b0463 and b3035 and b0462)
+FUSAtpp,other,0,0,0,"Transport, Outer Membrane",(b0463 and b3035 and b0462) or (b0463 and b3035 and b2470)
+APG3PAT181,single,1,1,1,Glycerophospholipid Metabolism,b3059
+APH140,single,1,1,1,Glycerophospholipid Metabolism,b0968
+APH160,single,1,1,1,Glycerophospholipid Metabolism,b0968
+OPMEACPD,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0180
+EPMEACPR,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1288
+RFAMPtex,single,1,1,1,"Transport, Outer Membrane",s0001
+MINCYCtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b0241 or b0929 or b2215
+AOXSr2,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0776
+MINCYCtpp,other,0,0,0,"Transport, Outer Membrane",(b0463 and b3035 and b2470) or (b0463 and b3035 and b0462)
+MEOHtrpp,single,1,1,1,"Transport, Inner Membrane",s0001
+SCYSDS,and_only,2,2,1,Cofactor and Prosthetic Group Biosynthesis,b1680 and b1679
+DOXRBCNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0929 or b2215 or b1377 or b0241
+DOXRBCNtpp,other,0,0,0,"Transport, Outer Membrane",(b0463 and b3035 and b0462) or (b0463 and b3035 and b2470)
+S2FE2SS,and_only,5,5,1,Cofactor and Prosthetic Group Biosynthesis,b1680 and b1683 and b1681 and b1682 and b1679
+S4FE4SR,and_only,3,3,1,Cofactor and Prosthetic Group Biosynthesis,b1682 and b1681 and b1683
+CCGS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0444
+SELtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b0929 or b2215 or b0241
+SELR,and_only,4,4,1,Inorganic Ion Transport and Metabolism,b1589 and b1590 and b1588 and b1587
+OGMEACPD,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0180
+EGMEACPR,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1288
+OPMEACPR,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1093
+PMEACPE,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3412
+ETOHtrpp,single,1,1,1,"Transport, Inner Membrane",s0001
+REPHACCOAI,single,1,1,1,Alternate Carbon Metabolism,b1394
+ACPPAT141,and_only,2,2,1,Glycerophospholipid Metabolism,b1094 and b1090
+ACPPAT161,and_only,2,2,1,Glycerophospholipid Metabolism,b1094 and b1090
+ACPPAT180,and_only,2,2,1,Glycerophospholipid Metabolism,b1094 and b1090
+APG3PAT160,single,1,1,1,Glycerophospholipid Metabolism,b3059
+APG3PAT161,single,1,1,1,Glycerophospholipid Metabolism,b3059
+MEOHtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0929 or b1377 or b2215 or b0241
+APG3PAT180,single,1,1,1,Glycerophospholipid Metabolism,b3059
+ICYSDS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2530
+MECDPDH5,other,0,0,0,Cofactor and Prosthetic Group Biosynthesis,(b2515 and b2895) or (b2515 and b0684)
+CDGR,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2794
+RNTR1c2,other,0,0,0,Nucleotide Salvage Pathway,(b3924 and b0684 and b4238 and b4237) or (b3924 and b2895 and b4238 and b4237) or (b0684 and b4238) or (b2895 and b4238)
+RNTR2c2,other,0,0,0,Nucleotide Salvage Pathway,(b3924 and b2895 and b4238 and b4237) or (b2895 and b4238) or (b3924 and b0684 and b4238 and b4237) or (b0684 and b4238)
+I4FE4SR,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2529
+S2FE2ST,and_only,4,4,1,Cofactor and Prosthetic Group Biosynthesis,b1682 and b1681 and b1684 and b1683
+BMOCOS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0827
+BWCOS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0827
+RNTR3c2,other,0,0,0,Nucleotide Salvage Pathway,(b3924 and b0684 and b4238 and b4237) or (b3924 and b2895 and b4238 and b4237) or (b2895 and b4238) or (b0684 and b4238)
+RNTR4c2,other,0,0,0,Nucleotide Salvage Pathway,(b3924 and b0684 and b4238 and b4237) or (b3924 and b2895 and b4238 and b4237) or (b0684 and b4238) or (b2895 and b4238)
+BWCOGDS1,other,0,0,0,Cofactor and Prosthetic Group Biosynthesis,(b3857 and b3856) or b3857
+BWCOGDS2,other,0,0,0,Cofactor and Prosthetic Group Biosynthesis,(b3857 and b3856) or b3857
+FLDR2,other,0,0,0,Unassigned,(b3924 and b2895) or (b3924 and b0684)
+TTRCYCtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0929 or b0241 or b1377 or b2215
+DHNPTE,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3058
+DHMPTR,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1606
+NOVBCNtpp,other,0,0,0,"Transport, Outer Membrane",(b0463 and b3035 and b2470) or (b0463 and b3035 and b0462)
+CMtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b0929 or b1377 or b0241
+TTRCYCtpp,other,0,0,0,"Transport, Outer Membrane",(b0463 and b3035 and b2470) or (b0463 and b3035 and b0462)
+LALALGLUtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b0241 or b0929 or b2215
+CBMD,single,1,1,1,Nucleotide Salvage Pathway,s0001
+LALADGLUtpp,or_only,4,1,4,"Transport, Inner Membrane",b0709 or b1634 or b3496 or b4130
+I2FE2SS,and_only,2,2,1,Cofactor and Prosthetic Group Biosynthesis,b2530 and b2529
+I2FE2ST,and_only,2,2,1,Cofactor and Prosthetic Group Biosynthesis,b2529 and b2528
+FESR,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b4209
+OXCOAHDH,single,1,1,1,Alternate Carbon Metabolism,b1387
+DHACOAH,single,1,1,1,Alternate Carbon Metabolism,b1393
+I2FE2SS2,and_only,2,2,1,Cofactor and Prosthetic Group Biosynthesis,b2530 and b2529
+MSAR,or_only,2,1,2,Nucleotide Salvage Pathway,b1008 or b1539
+I4FE4ST,and_only,2,2,1,Cofactor and Prosthetic Group Biosynthesis,b2529 and b2528
+S4FE4ST,and_only,4,4,1,Cofactor and Prosthetic Group Biosynthesis,b1682 and b1681 and b1684 and b1683
+THFAT,single,1,1,1,Folate Metabolism,b2551
+FOMETRi,single,1,1,1,Folate Metabolism,b2912
+SLNTtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b0929 or b2215 or b0241
+S2FE2SS2,and_only,5,5,1,Cofactor and Prosthetic Group Biosynthesis,b1680 and b1683 and b1681 and b1682 and b1679
+BTS5,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0775
+GDPTPDP,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3650
+LIPOS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0628
+COLIPAKpp,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b2174
+ACPPAT120,and_only,2,2,1,Glycerophospholipid Metabolism,b1094 and b1090
+MPTSS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0826
+CPMPS,and_only,2,2,1,Cofactor and Prosthetic Group Biosynthesis,b0783 and b0781
+LIPOCT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0630
+LIPATPT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b4386
+LIPAMPL,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b4386
+ALDD19xr,single,1,1,1,Alternate Carbon Metabolism,b1385
+MMM,single,1,1,1,Alternate Carbon Metabolism,b2917
+MOGDS,other,0,0,0,Cofactor and Prosthetic Group Biosynthesis,(b3857 and b3856) or b3857
+CPH4S,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2765
+WCOS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0827
+RFAMPtpp,other,0,0,0,"Transport, Outer Membrane",(b0463 and b3035 and b0462) or (b0463 and b3035 and b2470)
+SHCHCS3,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2263
+VPAMTr,single,1,1,1,"Valine, Leucine, and Isoleucine Metabolism",b3572
+ACOLIPAabctex,and_only,7,7,1,Lipopolysaccharide Biosynthesis / Recycling,b4262 and b4261 and b3199 and b3201 and b3200 and b0054 and b0641
+PYK4,single,1,1,1,Nucleotide Salvage Pathway,b1854
+NADPHXD,single,1,1,1,Metabolite Repair,b4167
+NADHHR,or_only,2,1,2,Metabolite Repair,s0001 or b1779
+ECA4COLIPAabctex,and_only,7,7,1,Lipopolysaccharide Biosynthesis / Recycling,b4262 and b4261 and b3199 and b3201 and b3200 and b0054 and b0641
+COLIPAPabctex,and_only,7,7,1,Lipopolysaccharide Biosynthesis / Recycling,b4262 and b4261 and b3199 and b3201 and b3200 and b0054 and b0641
+NADPHXE,single,1,1,1,Metabolite Repair,b4167
+ALAtpp,single,1,1,1,"Transport, Inner Membrane",b2670
+TARTRDtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b2215 or b0241 or b0929
+3OXCOAT,single,1,1,1,Alternate Carbon Metabolism,b1397
+URACPAH,single,1,1,1,Nucleotide Salvage Pathway,b1011
+BTNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b1377 or b0241 or b0929
+DHBSZ3FEabcpp,and_only,4,4,1,Inorganic Ion Transport and Metabolism,b0588 and b0589 and b0590 and b0592
+FE3DHBZS3R,single,1,1,1,Inorganic Ion Transport and Metabolism,b3070
+DXYLTD,or_only,2,1,2,Alternate Carbon Metabolism,b0269 or b4297
+2DDARAA,or_only,2,1,2,Alternate Carbon Metabolism,b4298 or b0268
+2DGLCptspp,and_only,5,5,1,"Transport, Inner Membrane",b2415 and b1817 and b1819 and b2416 and b1818
+2DGULRGx,single,1,1,1,Alternate Carbon Metabolism,b3553
+2DGULRGy,single,1,1,1,Alternate Carbon Metabolism,b3553
+AP4AS,single,1,1,1,Nucleotide Salvage Pathway,b4129
+ARBTptspp,other,0,0,0,"Transport, Inner Membrane",(b3722 and b2416 and b2415) or (b2715 and b2416 and b2415)
+ARBTtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b0929 or b1377 or b0241
+GNP,or_only,2,1,2,Alternate Carbon Metabolism,b3715 or b2690
+ALLTAMH2,single,1,1,1,Nitrogen Metabolism,b0516
+UGCIAMH,single,1,1,1,Nitrogen Metabolism,b0515
+DMSOtpp,single,1,1,1,"Transport, Inner Membrane",s0001
+POAACR,single,1,1,1,Nucleotide Salvage Pathway,b1010
+PYDXtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b0929 or b1377 or b0241
+SUCASPtpp,or_only,3,1,3,"Transport, Inner Membrane",b4138 or b4123 or b0621
+METGLCUR,single,1,1,1,Alternate Carbon Metabolism,b1617
+ACOAD1fr,single,1,1,1,Membrane Lipid Metabolism,b1695
+23DOGULNt4pp,and_only,3,3,1,"Transport, Inner Membrane",b3577 and b3579 and b3578
+FE3DCITexs,single,1,1,1,Inorganic Ion Transport and Metabolism,s0001
+SUCMALtpp,or_only,3,1,3,"Transport, Inner Membrane",b4138 or b4123 or b0621
+PYDXNtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b0929 or b1377 or b0241
+FEENTERES,single,1,1,1,Inorganic Ion Transport and Metabolism,b0585
+FEENTERR4,single,1,1,1,Inorganic Ion Transport and Metabolism,b3070
+ACPPAT160,and_only,2,2,1,Glycerophospholipid Metabolism,b1094 and b1090
+DXYLONtex,or_only,3,1,3,"Transport, Outer Membrane Porin",b1377 or b0929 or b2215
+PYDAMtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b0929 or b1377 or b0241
+PSURItex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0929 or b1377 or b2215 or b0241
+ALR2x,single,1,1,1,Methylglyoxal Metabolism,b1771
+OMPHHXy,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2907
+CHLt3pp,single,1,1,1,"Transport, Inner Membrane",b0543
+13PPDH2,single,1,1,1,Alternate Carbon Metabolism,b3011
+TARTt2_3pp,single,1,1,1,"Transport, Inner Membrane",b4123
+SUCTARTtpp,single,1,1,1,"Transport, Inner Membrane",b4123
+APCS,single,1,1,1,Arginine and Proline Metabolism,b0121
+CHTBSptspp,other,0,0,0,"Transport, Inner Membrane",(b1738 and b1737 and b1736) and b2415 and b2416
+GLYBt3pp,single,1,1,1,"Transport, Inner Membrane",b0543
+AI2tpp,single,1,1,1,"Transport, Inner Membrane",b1601
+ACPPAT181,and_only,2,2,1,Glycerophospholipid Metabolism,b1094 and b1090
+Ftpp,single,1,1,1,"Transport, Inner Membrane",b0624
+SQVOSI,single,1,1,1,Alternate Carbon Metabolism,b3880
+6D6SPA,single,1,1,1,Alternate Carbon Metabolism,b3881
+CHTBStex,or_only,5,1,5,"Transport, Outer Membrane Porin",b2215 or b0929 or b1377 or b0241 or b0681
+TRPtipp,single,1,1,1,"Transport, Inner Membrane",b1473
+TYRtipp,single,1,1,1,"Transport, Inner Membrane",b1473
+GHBDHx,single,1,1,1,Arginine and Proline Metabolism,b3882
+DHPStr,single,1,1,1,"Transport, Inner Membrane",b3877
+SQtr,single,1,1,1,"Transport, Inner Membrane",b3876
+DHPStex,single,1,1,1,"Transport, Outer Membrane",b3875
+APPLDHr,single,1,1,1,Threonine and Lysine Metabolism,b3945
+SPMDt3pp,and_only,2,2,1,"Transport, Inner Membrane",b1600 and b1599
+FMNtex,or_only,4,1,4,"Transport, Outer Membrane",b0929 or b0241 or b2215 or b1377
+APH141,single,1,1,1,Glycerophospholipid Metabolism,b0968
+AI2K,single,1,1,1,Methionine Metabolism,b1511
+PHEtipp,single,1,1,1,"Transport, Inner Membrane",b1473
+G2PP,single,1,1,1,Alternate Carbon Metabolism,b2533
+APH161,single,1,1,1,Glycerophospholipid Metabolism,b0968
+DHNPA2r,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3058
+GLYC2Pabcpp,and_only,4,4,1,"Transport, Inner Membrane",b3450 and b3453 and b3451 and b3452
+CRNDtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b1377 or b2215 or b0241 or b0929
+SHGO,single,1,1,1,Glycine and Serine Metabolism,b2660
+CLBtex,or_only,4,1,4,"Transport, Outer Membrane",b0241 or b1377 or b0929 or b2215
+ACOXT,single,1,1,1,Membrane Lipid Metabolism,b2371
+2HESR,or_only,2,1,2,Alternate Carbon Metabolism,b2989 or b2302
+CHOLID,single,1,1,1,Alternate Carbon Metabolism,b1619
+CHOLATEtpp,single,1,1,1,"Transport, Inner Membrane",b4337
+NADHXD,single,1,1,1,Metabolite Repair,b4167
+NADPHHR,or_only,2,1,2,Metabolite Repair,s0001 or b1779
+NADPHHS,or_only,2,1,2,Metabolite Repair,b1779 or s0001
+4ABZGLUH,and_only,2,2,1,Cofactor and Prosthetic Group Biosynthesis,b1337 and b1338
+4ABZGLUtr,single,1,1,1,"Transport, Inner Membrane",b1336
+NADHHS,or_only,2,1,2,Metabolite Repair,s0001 or b1779
+APH180,single,1,1,1,Glycerophospholipid Metabolism,b0968
+NADHXE,single,1,1,1,Metabolite Repair,b4167
+SELabcpp,other,0,0,0,Inorganic Ion Transport and Metabolism,(b2423 and b2422 and b2425 and b2424) or (b2423 and b2422 and b3917 and b2424)
+PHDA,single,1,1,1,Alternate Carbon Metabolism,b2873
+TEO2M,single,1,1,1,Unassigned,b1430
+PACOAT,single,1,1,1,Alternate Carbon Metabolism,b1396
+CYSItpp,single,1,1,1,"Transport, Inner Membrane",b3943
+PYK2,single,1,1,1,Nucleotide Salvage Pathway,b1854
+PYK3,single,1,1,1,Nucleotide Salvage Pathway,b1854
+APH181,single,1,1,1,Glycerophospholipid Metabolism,b0968
+DHPTDNR,single,1,1,1,Alternate Carbon Metabolism,b0578
+DHPTDNRN,single,1,1,1,Alternate Carbon Metabolism,b0578
+GTHPi,single,1,1,1,Unassigned,b1710
+SEPHCHCS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2264
+DHNCOAS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2262
+PCNO,single,1,1,1,Alternate Carbon Metabolism,b3253
+PYK6,single,1,1,1,Nucleotide Salvage Pathway,b1854
+DHNCOAT,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1686
+FADt,single,1,1,1,"Transport, Inner Membrane",b1985
+HPACOAT,single,1,1,1,Alternate Carbon Metabolism,b1396
+PUACGAMtr,and_only,2,2,1,"Transport, Inner Membrane",b1021 and b1022
+DC6PDA,single,1,1,1,Alternate Carbon Metabolism,b1733
+5DGLCNR,single,1,1,1,Alternate Carbon Metabolism,b4266
+PIt2rpp,or_only,2,1,2,Inorganic Ion Transport and Metabolism,b3493 or b2987
+FADtex,or_only,4,1,4,"Transport, Outer Membrane",b0241 or b2215 or b1377 or b0929
+AI2abcpp,and_only,4,4,1,"Transport, Inner Membrane",b1516 and b1513 and b1515 and b1514
+PAI2I,single,1,1,1,Methionine Metabolism,b1518
+4HBZt3pp,and_only,2,2,1,"Transport, Inner Membrane",b3240 and b3241
+CURR,single,1,1,1,Alternate Carbon Metabolism,b1449
+LKDRA,single,1,1,1,Alternate Carbon Metabolism,b2245
+LEUt2rpp,single,1,1,1,"Transport, Inner Membrane",b0401
+LCTStpp,single,1,1,1,"Transport, Inner Membrane",b0343
+ILEt3pp,single,1,1,1,"Transport, Inner Membrane",b4141
+METNA,single,1,1,1,Methionine Metabolism,b1448
+METt3pp,or_only,2,1,2,"Transport, Inner Membrane",b1798 or b4141
+FESD1s,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,s0001
+GSNt3pp,single,1,1,1,"Transport, Inner Membrane",b3662
+CLtipp,single,1,1,1,Inorganic Ion Transport and Metabolism,b1592
+5DKGR,or_only,2,1,2,Alternate Carbon Metabolism,b2842 or b4266
+XYHDL,single,1,1,1,Cell Envelope Biosynthesis,b3656
+2DGLCtex,or_only,4,1,4,"Transport, Outer Membrane",b1377 or b0241 or b2215 or b0929
+E4PP,or_only,5,1,5,Alternate Carbon Metabolism,b0822 or b2293 or b2690 or b3826 or b1727
+PUACGAMS,and_only,2,2,1,Cell Envelope Biosynthesis,b1021 and b1022
+PItpp,single,1,1,1,Inorganic Ion Transport and Metabolism,b4020
+RU5PP,single,1,1,1,Alternate Carbon Metabolism,b2293
+6D6SFK,single,1,1,1,Alternate Carbon Metabolism,b3883
+3SLAR,single,1,1,1,Alternate Carbon Metabolism,b3882
+LEUt3pp,or_only,2,1,2,"Transport, Inner Membrane",b1798 or b4141
+INSt3pp,single,1,1,1,"Transport, Inner Membrane",b3662
+INDOLEt2rpp,single,1,1,1,"Transport, Inner Membrane",b3161
+SQtex,single,1,1,1,"Transport, Outer Membrane",b3875
+ILEt2rpp,single,1,1,1,"Transport, Inner Membrane",b0401
+GLYtpp,single,1,1,1,"Transport, Inner Membrane",b3927
+URATEtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b0241 or b0929 or b1377
+CBL1tonex,other,0,0,0,"Transport, Outer Membrane",(b1252 and b3005 and b3006) and b3966
+CBItonex,other,0,0,0,"Transport, Outer Membrane",(b1252 and b3005 and b3006) and b3966
+ARHGDx,single,1,1,1,Glycine and Serine Metabolism,b2913
+CPL,single,1,1,1,Alternate Carbon Metabolism,b4098
+PSURItpp,single,1,1,1,"Transport, Inner Membrane",b2164
+CYSTA,single,1,1,1,Cysteine Metabolism,b0928
+FE3DCITR5,single,1,1,1,Inorganic Ion Transport and Metabolism,b3070
+4HTHRA,single,1,1,1,Glycine and Serine Metabolism,b0870
+I2FE2SR,and_only,2,2,1,Cofactor and Prosthetic Group Biosynthesis,b2529 and b2530
+GAPP,single,1,1,1,Alternate Carbon Metabolism,b1727
+TYRL,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b3991
+METGLCURt2pp,single,1,1,1,"Transport, Inner Membrane",b1616
+METGLCURtex,or_only,4,1,4,"Transport, Outer Membrane",b1377 or b0241 or b2215 or b0929
+INOSTO,single,1,1,1,Alternate Carbon Metabolism,b3488
+THZPSN3,and_only,5,5,1,Cofactor and Prosthetic Group Biosynthesis,b0423 and b3990 and b2530 and b3992 and b4407
+HPYRP,single,1,1,1,Alternate Carbon Metabolism,b1813
+PSURIK,single,1,1,1,Purine and Pyrimidine Biosynthesis,b2166
+FMNt,single,1,1,1,"Transport, Inner Membrane",b1985
+AI2tex,or_only,4,1,4,"Transport, Outer Membrane",b2215 or b0929 or b0241 or b1377
+PAI2T,single,1,1,1,Methionine Metabolism,b1517
+CUt2pp,or_only,7,1,7,"Transport, Inner Membrane",b3291 or b0465 or b1330 or b0577 or b4159 or b2924 or b0808
+Ftex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0241 or b0929 or b2215 or b1377
+APG3PAT120,single,1,1,1,Glycerophospholipid Metabolism,b3059
+CYSItex,or_only,4,1,4,"Transport, Outer Membrane Porin",b0929 or b0241 or b1377 or b2215
+SERtpp,single,1,1,1,"Transport, Inner Membrane",b1533
+QUINDHyi,single,1,1,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b1692
+DHCURR,single,1,1,1,Alternate Carbon Metabolism,b1449
+RHMND,single,1,1,1,Alternate Carbon Metabolism,b2247
+3HBZCT,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b0597
+CXSAMS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b1870
+THRt2rpp,single,1,1,1,"Transport, Inner Membrane",b3116
+SERt2rpp,or_only,2,1,2,"Transport, Inner Membrane",b2796 or b3116
+DHGLYH,single,1,1,1,Glyoxylate Metabolism,s0001
+PNSPA,single,1,1,1,Purine and Pyrimidine Biosynthesis,b1103
+4HTHRK,single,1,1,1,Glycine and Serine Metabolism,b0003
+ACOAD1f,single,1,1,1,Membrane Lipid Metabolism,b0221
+AMPNTAT,single,1,1,1,Inorganic Ion Transport and Metabolism,b4093
+APH120,single,1,1,1,Glycerophospholipid Metabolism,b0968
+URATEtpp,single,1,1,1,"Transport, Inner Membrane",b2888
+CS1tex,or_only,4,1,4,"Transport, Outer Membrane",b0929 or b2215 or b0241 or b1377
+ADOCBLtonex,other,0,0,0,"Transport, Outer Membrane",(b1252 and b3005 and b3006) and b3966
+SQGH,single,1,1,1,Alternate Carbon Metabolism,b3878
+ASPtpp,single,1,1,1,"Transport, Inner Membrane",b1206
+FUMt1pp,single,1,1,1,"Transport, Inner Membrane",b1206
+SUCCt1pp,single,1,1,1,"Transport, Inner Membrane",b1206
+QUINDH,single,1,1,1,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",b1692
+PETNT181pp,single,1,1,1,Lipopolysaccharide Biosynthesis / Recycling,b3546
+ARMEPNS,and_only,4,4,1,Alternate Carbon Metabolism,b4096 and b4100 and b4099 and b4101
+LCARSyi,single,1,1,1,Alternate Carbon Metabolism,b0325
+MOCDS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2877
+RPNTPH,single,1,1,1,Alternate Carbon Metabolism,b4095
+PRCPD,single,1,1,1,Alternate Carbon Metabolism,b4092
+FUSAtex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b0929 or b1377 or b0241
+MEPNtex,or_only,4,1,4,"Transport, Outer Membrane",b0929 or b0241 or b2215 or b1377
+UDPGPT,single,1,1,1,Cell Envelope Biosynthesis,b2047
+MEPNabcpp,and_only,3,3,1,"Transport, Inner Membrane",b4104 and b4105 and b4106
+OMMBLHXy,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0662
+OPHHXy,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b2906
+PROD3,single,1,1,1,Arginine and Proline Metabolism,b1014
+NOVBCNtex,single,1,1,1,"Transport, Outer Membrane",s0001
+F1PP,or_only,4,1,4,Alternate Carbon Metabolism,b2690 or b2293 or b0822 or b3697
+ACP1p,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0383
+3HPADHi,single,1,1,1,Alternate Carbon Metabolism,b1300
+4ABZGLUtex,or_only,4,1,4,"Transport, Outer Membrane",b0241 or b1377 or b2215 or b0929
+QUIN2tex,or_only,4,1,4,"Transport, Outer Membrane Porin",b2215 or b1377 or b0241 or b0929
+2HPTCOAT,single,1,1,1,Alternate Carbon Metabolism,b1400
+MC6PH,single,1,1,1,Alternate Carbon Metabolism,b1734
+FORCT,single,1,1,1,Alternate Carbon Metabolism,b2374
+SLNTabcpp,other,0,0,0,Inorganic Ion Transport and Metabolism,(b2423 and b2422 and b2425 and b2424) or (b2423 and b2422 and b3917 and b2424)
+VALt2rpp,single,1,1,1,"Transport, Inner Membrane",b0401
+DHPTDCs2,single,1,1,1,Methionine Metabolism,s0001
+VALt3pp,other,0,0,0,"Transport, Inner Membrane",(b2683 and b2682) or b4141
+MN2tipp,single,1,1,1,"Transport, Inner Membrane",b1821
+PACCOAE,and_only,5,5,1,Alternate Carbon Metabolism,b1391 and b1388 and b1392 and b1389 and b1390
+OXDHCOAT,and_only,2,2,1,Alternate Carbon Metabolism,b1397 and b1394
+HADPCOADH3,single,1,1,1,Alternate Carbon Metabolism,b1395
+O16A4COLIPAabctex,and_only,7,7,1,Lipopolysaccharide Biosynthesis / Recycling,b4262 and b4261 and b3199 and b3201 and b3200 and b0054 and b0641
+COLIPAabctex,and_only,7,7,1,Lipopolysaccharide Biosynthesis / Recycling,b0641 and b3200 and b4262 and b3201 and b3199 and b0054 and b4261
+ENLIPAabctex,and_only,7,7,1,Lipopolysaccharide Biosynthesis / Recycling,b4262 and b4261 and b3199 and b3201 and b3200 and b0054 and b0641
+PYROX,and_only,2,2,1,Nucleotide Salvage Pathway,b1007 and b1012
+BMOGDS1,other,0,0,0,Cofactor and Prosthetic Group Biosynthesis,b3857 or (b3857 and b3856)
+MPTS,and_only,2,2,1,Cofactor and Prosthetic Group Biosynthesis,b0785 and b0784
+MOCOS,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b0827
+BMOGDS2,other,0,0,0,Cofactor and Prosthetic Group Biosynthesis,(b3857 and b3856) or b3857
+FESD2s,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,s0001
+OCTNLL,single,1,1,1,Cofactor and Prosthetic Group Biosynthesis,b4386

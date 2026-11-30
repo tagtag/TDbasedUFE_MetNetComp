@@ -1,0 +1,69 @@
+### start 2026-10-19 15:54:39
+### host   cs03
+### job    5194184
+### script consume_hypothesis.R  (mtime 2026-10-19 15:54:10.513862000 +0900)
+### args   
+###
+Warning message:
+package ‘jsonlite’ was built under R version 4.6.1 
+戦略 681 件 / 標的 105 種
+consume/produce を分類中...
+標的に触れる遺伝子の割合 中央値 0.033 / 消費側 0.031
+消費遺伝子を1つ以上含む戦略 51%
+
+tensor_all.rds を読み込み中...
+
+[full] (A') 中央値 0.496  (B) 中央値 0.563  両方0.95超 39 件（期待 1.7）
+
+[c23] (A') 中央値 0.535  (B) 中央値 0.655  両方0.95超 16 件（期待 1.7）
+
+========== 消費酵素の割合と当たりやすさ ==========
+  pA_23     ~ frac_consume  rho = +0.087  p = 0.023
+  pA_23     ~ frac_produce  rho = +0.210  p = 3.3e-08
+  pA_23     ~ frac_touch    rho = +0.108  p = 0.0049
+
+  pA_full   ~ frac_consume  rho = +0.118  p = 0.002
+  pA_full   ~ frac_produce  rho = +0.187  p = 8.9e-07
+  pA_full   ~ frac_touch    rho = +0.141  p = 0.00023
+
+  pB_23     ~ frac_consume  rho = +0.054  p = 0.16
+  pB_23     ~ frac_produce  rho = +0.263  p = 3e-12
+  pB_23     ~ frac_touch    rho = +0.075  p = 0.05
+
+  pB_full   ~ frac_consume  rho = +0.055  p = 0.15
+  pB_full   ~ frac_produce  rho = +0.158  p = 3.6e-05
+  pB_full   ~ frac_touch    rho = +0.077  p = 0.043
+
+-- 消費遺伝子を含むか別 --
+            grp 件数 pA_23 pB_23 当たり
+1: 消費酵素なし  334 0.482 0.661     14
+2: 消費酵素あり  347 0.556 0.648      2
+
+Wilcoxon(消費酵素あり > なし): p = 0.413
+
+-- 当たり（2:3 で両方 0.95 超）の内訳 --
+     target             name n_gene consume touch pA_23 pA_full pB_full
+ 1:  ditp_c         DITP(4-)     20    0.00  0.00 1.000   0.469   0.629
+ 2:  ditp_c         DITP(4-)     23    0.00  0.00 1.000   0.800   0.811
+ 3:  ditp_c         DITP(4-)     24    0.00  0.00 1.000   0.812   0.815
+ 4:  ditp_c         DITP(4-)     27    0.00  0.00 1.000   0.905   0.915
+ 5:  dimp_c DIMP C10H12N4O7P     20    0.00  0.00 0.991   0.865   0.935
+ 6:  dimp_c DIMP C10H12N4O7P     25    0.00  0.00 0.991   0.874   0.944
+ 7:  dimp_c DIMP C10H12N4O7P     20    0.00  0.00 0.982   0.752   0.900
+ 8:  dimp_c DIMP C10H12N4O7P     21    0.00  0.00 0.982   0.795   0.947
+ 9: dpcoa_c    Dephospho-CoA     28    0.00  0.00 0.964   0.836   0.899
+10: dpcoa_c    Dephospho-CoA     31    0.00  0.00 0.964   0.905   0.884
+11: dpcoa_c    Dephospho-CoA     31    0.00  0.00 0.964   0.898   0.885
+12: dpcoa_c    Dephospho-CoA     32    0.00  0.00 0.964   0.851   0.901
+13: dpcoa_c    Dephospho-CoA     33    0.00  0.00 0.964   0.907   0.885
+14: dpcoa_c    Dephospho-CoA     37    0.00  0.00 0.964   0.887   0.770
+15:   gua_c          Guanine     22    0.14  0.14 0.961   0.853   0.947
+16:   gua_c          Guanine     23    0.09  0.09 0.961   0.944   0.997
+
+そのうち打ち切りなしでも両方 0.95 超: 0 件
+
+consume_hypothesis.csv を書きました。
+
+rho が正で有意なら、単一欠損データが見ているのは加算的な分解阻害であり、
+MetNetComp のうち検証できるのはその型の戦略に限られる、と言える。
+### exit=0  2026-10-19 15:57:25

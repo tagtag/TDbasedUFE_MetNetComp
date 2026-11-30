@@ -1,0 +1,96 @@
+### start 2026-11-02 18:38:24
+### host   cs31
+### job    5226367
+### script swap_representative.R  (mtime 2026-11-02 18:37:38.805819000 +0900)
+### args   
+###
+Warning message:
+package ‘jsonlite’ was built under R version 4.6.1 
+母集団 1338 / 戦略 945 / プール 245
+差し替え可能な遺伝子 62 個(注釈・測定の両方を満たす群のみ)
+差し替え対象を含む戦略: 337 / 945 (35.7%)
+    gene n_cand n_strategy
+ 1: xdhC      3        157
+ 2: eutC      2         88
+ 3: nuoE     13         77
+ 4: abgA      2         22
+ 5: pntB      2         18
+ 6: glcF      3         15
+ 7: ahpF      2         13
+ 8: sucA      2         10
+ 9: sucC      2          8
+10: pflC      2          3
+11: fhuB      3          3
+12: sdhA      4          2
+13: dhaK      2          2
+14: fdoH      3          1
+15: fdnG      3          1
+16: mdtJ      2          1
+17: glcE      3          0
+18: glcD      3          0
+19: pntA      2          0
+20: ahpC      2          0
+21: nuoC     13          0
+22: nuoA     13          0
+23: nuoG     13          0
+24: nuoK     13          0
+25: nuoL     13          0
+26: nuoN     13          0
+27: nuoF     13          0
+28: nuoH     13          0
+29: nuoI     13          0
+30: nuoM     13          0
+31: nuoB     13          0
+32: nuoJ     13          0
+33: eutB      2          0
+34: frdC      4          0
+35: frdB      4          0
+36: frdA      4          0
+37: frdD      4          0
+38: ccmE      5          0
+39: ccmD      5          0
+40: ccmA      5          0
+41: ccmB      5          0
+42: ccmC      5          0
+43: sucB      2          0
+44: abgB      2          0
+45: xdhB      3          0
+46: xdhA      3          0
+47: pflD      2          0
+48: sdhD      4          0
+49: sdhB      4          0
+50: sdhC      4          0
+51: dhaL      2          0
+52: dhaM      2          0
+53: fdoG      3          0
+54: fdoI      3          0
+55: fdnH      3          0
+56: fdnI      3          0
+57: sucD      2          0
+58: mdtI      2          0
+59: fhuD      3          0
+60: fhuC      3          0
+61: rutF      2          0
+62: rutA      2          0
+    gene n_cand n_strategy
+
+tensor_all.rds を読み込み中...
+
+========== 代表を差し替えたときの coherence 分位 ==========
+ランク 方式  基準値 -> 差し替え後 [95%]
+c23    random  全体 0.967 -> 0.961 [0.959, 0.963]   対象のみ 0.956 -> 0.934 [0.927, 0.941]
+c23    forced  全体 0.967 -> 0.959 [0.957, 0.960]   対象のみ 0.956 -> 0.924 [0.919, 0.931]
+full   random  全体 0.904 -> 0.899 [0.897, 0.901]   対象のみ 0.889 -> 0.858 [0.849, 0.869]
+full   forced  全体 0.904 -> 0.897 [0.895, 0.898]   対象のみ 0.889 -> 0.847 [0.838, 0.852]
+
+========== 判定 ==========
+c23    random  対象戦略の中央値 -0.022  基準値は 95% 区間の外
+c23    forced  対象戦略の中央値 -0.032  基準値は 95% 区間の外
+full   random  対象戦略の中央値 -0.030  基準値は 95% 区間の外
+full   forced  対象戦略の中央値 -0.042  基準値は 95% 区間の外
+
+区間の中に基準値が入っていれば、代表の選び方は結果を動かしていない。
+外に出て下がっていれば、coherence は代表の選び方に依存している。
+
+swap_representative.csv を書きました。
+### exit=0  2026-11-02 18:39:02

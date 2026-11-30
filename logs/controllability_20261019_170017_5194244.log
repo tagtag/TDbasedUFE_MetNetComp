@@ -1,0 +1,147 @@
+### start 2026-10-19 17:00:17
+### host   cs35
+### job    5194244
+### script controllability.R  (mtime 2026-10-19 17:00:00.586935000 +0900)
+### args   
+###
+Warning message:
+package ‘jsonlite’ was built under R version 4.6.1 
+========== metnetcomp CSV の列 ==========
+  target_id              character   例: 10fthf_c | 12dgr161_c | 12dgr161_p
+  strategy_id            integer     例: 1 | 2 | 3
+  deletion_size          integer     例: 24 | 25 | 26
+  max_growth_rate        numeric     例: 0.311608282413841 | 0.318724459439376 | 0.318724459439409
+  min_production_rate    numeric     例: 1.19437803126372 | 1.22165396063365 | 1.22165396063424
+  genes_b                character   例: b4382 b1241 b0351 b4069 b4384 b2297 b2458 b3617 b0030 b2407 
+
+数値列: strategy_id, deletion_size, max_growth_rate, min_production_rate
+全戦略 26792 / 標的 443
+
+制御性の表: 443 標的 x 7 列
+戦略数の分布:    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   1.00   35.50   74.00   60.48   82.50  137.00 
+最小遺伝子数の分布:    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   1.00    9.00   19.00   15.95   20.00   36.00 
+
+解析対象: 戦略 1103 / 標的 169（イオンに落とせたもの 105）
+
+tensor_all.rds を読み込み中...
+
+========== 制御性 vs 標的の主効果（偏 Spearman、イオン数と戦略の大きさを統制）==========
+
+-- eff_c23 --
+  n_strategy       単純 rho = -0.233 (p = 0.017    )   偏 rho = -0.229 (p = 0.019)
+  min_gene         単純 rho = -0.051 (p = 0.6      )   偏 rho = +0.001 (p = 0.99)
+  med_gene         単純 rho = -0.085 (p = 0.39     )   偏 rho = -0.057 (p = 0.56)
+  strategy_id      単純 rho = -0.233 (p = 0.017    )   偏 rho = -0.229 (p = 0.019)
+  deletion_size    単純 rho = -0.085 (p = 0.39     )   偏 rho = -0.057 (p = 0.56)
+  max_growth_rate  単純 rho = +0.169 (p = 0.084    )   偏 rho = +0.175 (p = 0.074)
+  min_production_rate 単純 rho = -0.138 (p = 0.16     )   偏 rho = -0.132 (p = 0.18)
+
+-- eff_full --
+  n_strategy       単純 rho = -0.079 (p = 0.42     )   偏 rho = -0.063 (p = 0.52)
+  min_gene         単純 rho = -0.077 (p = 0.43     )   偏 rho = -0.068 (p = 0.49)
+  med_gene         単純 rho = -0.091 (p = 0.36     )   偏 rho = -0.081 (p = 0.41)
+  strategy_id      単純 rho = -0.079 (p = 0.42     )   偏 rho = -0.063 (p = 0.52)
+  deletion_size    単純 rho = -0.091 (p = 0.36     )   偏 rho = -0.081 (p = 0.41)
+  max_growth_rate  単純 rho = +0.199 (p = 0.042    )   偏 rho = +0.188 (p = 0.055)
+  min_production_rate 単純 rho = -0.162 (p = 0.099    )   偏 rho = -0.154 (p = 0.12)
+
+-- coh_c23 --
+  n_strategy       単純 rho = +0.360 (p = 0.00016  )   偏 rho = +0.306 (p = 0.0015)
+  min_gene         単純 rho = +0.321 (p = 0.00084  )   偏 rho = +0.257 (p = 0.0081)
+  med_gene         単純 rho = +0.263 (p = 0.0068   )   偏 rho = +0.167 (p = 0.088)
+  strategy_id      単純 rho = +0.360 (p = 0.00016  )   偏 rho = +0.306 (p = 0.0015)
+  deletion_size    単純 rho = +0.263 (p = 0.0068   )   偏 rho = +0.167 (p = 0.088)
+  max_growth_rate  単純 rho = -0.153 (p = 0.12     )   偏 rho = -0.057 (p = 0.56)
+  min_production_rate 単純 rho = +0.011 (p = 0.91     )   偏 rho = -0.010 (p = 0.92)
+
+-- coh_full --
+  n_strategy       単純 rho = +0.375 (p = 8e-05    )   偏 rho = +0.272 (p = 0.005)
+  min_gene         単純 rho = +0.362 (p = 0.00015  )   偏 rho = +0.184 (p = 0.06)
+  med_gene         単純 rho = +0.380 (p = 6.2e-05  )   偏 rho = +0.216 (p = 0.027)
+  strategy_id      単純 rho = +0.375 (p = 8e-05    )   偏 rho = +0.272 (p = 0.005)
+  deletion_size    単純 rho = +0.380 (p = 6.2e-05  )   偏 rho = +0.216 (p = 0.027)
+  max_growth_rate  単純 rho = -0.244 (p = 0.012    )   偏 rho = -0.061 (p = 0.54)
+  min_production_rate 単純 rho = +0.034 (p = 0.73     )   偏 rho = -0.004 (p = 0.97)
+
+========== 主効果の上位・下位と、その制御性 ==========
+
+-- c23 主効果の上位10 --
+      target                       name   eff n_ion n_strategy min_gene   coh
+ 1:   ditp_c                   DITP(4-) 0.167     2         82       16 0.996
+ 2:   dimp_c           DIMP C10H12N4O7P 0.138     7         85       16 0.982
+ 3:  accoa_c                 Acetyl-CoA 0.138     1         81       29 0.731
+ 4:  2ohph_c 2-Octaprenyl-6-hydroxyphen 0.136     1         50        9 0.192
+ 5:  dpcoa_c              Dephospho-CoA 0.135     1         80       26 0.966
+ 6: fprica_c 5-Formamido-1-(5-phospho-D 0.128     5         80       18 0.992
+ 7:  dcamp_c N6-(1,2-Dicarboxyethyl)-AM 0.127     2         77       19 0.931
+ 8:    gtp_c          GTP C10H12N5O14P3 0.125     2         70       18 0.853
+ 9:  5aizc_c 5-amino-1-(5-phospho-D-rib 0.111     3         80       21 0.976
+10:  rhcys_c   S-Ribosyl-L-homocysteine 0.089     3         41       24 0.972
+-- c23 主効果の下位10 --
+        target                       name    eff n_ion n_strategy min_gene
+ 1:    2omph_c 2-Octaprenyl-6-methoxyphen -0.259     2         79       18
+ 2:     dcmp_c            DCMP C9H12N3O7P -0.250     1        117       19
+ 3:      xtp_c                        XTP -0.245     2         79       18
+ 4:    dhgly_c             Dehydroglycine -0.207     3         88       20
+ 5:    dhnpt_c           Dihydroneopterin -0.158     5         90       22
+ 6: 6hmhptpp_c 6-hydroxymethyl-dihydropte -0.142     5         95       22
+ 7:     2dhp_c          2-Dehydropantoate -0.124     7        109       12
+ 8:   ser__D_c                   D-Serine -0.110     4         86       14
+ 9:   trp__L_c               L-Tryptophan -0.108     8        116       33
+10:   trp__L_e               L-Tryptophan -0.108     8         80       29
+      coh
+ 1: 0.988
+ 2: 0.960
+ 3: 0.977
+ 4: 0.915
+ 5: 0.917
+ 6: 0.997
+ 7: 0.966
+ 8: 0.966
+ 9: 0.562
+10: 0.980
+
+-- full 主効果の上位10 --
+      target                       name   eff n_ion n_strategy min_gene   coh
+ 1:  dcamp_c N6-(1,2-Dicarboxyethyl)-AM 0.307     2         77       19 0.829
+ 2:    adn_c                  Adenosine 0.259    13         87       18 0.861
+ 3:    adn_e                  Adenosine 0.259    13         82       18 0.913
+ 4:    adn_p                  Adenosine 0.259    13         74       19 0.642
+ 5:   dgsn_c             Deoxyguanosine 0.259    13         77       20 0.896
+ 6:    gsn_c                  Guanosine 0.253     6         79       18 0.916
+ 7:    gsn_e                  Guanosine 0.253     6         49       18 0.853
+ 8: fprica_c 5-Formamido-1-(5-phospho-D 0.234     5         80       18 0.971
+ 9:    gmp_c            GMP C10H12N5O8P 0.197     5        102       18 0.840
+10:    ins_c                    Inosine 0.195     9         38       18 0.921
+-- full 主効果の下位10 --
+        target                       name    eff n_ion n_strategy min_gene
+ 1:    acald_e               Acetaldehyde -0.419     1         20        9
+ 2:     dcmp_c            DCMP C9H12N3O7P -0.305     1        117       19
+ 3:      xtp_c                        XTP -0.274     2         79       18
+ 4:    dhgly_c             Dehydroglycine -0.223     3         88       20
+ 5:    2omph_c 2-Octaprenyl-6-methoxyphen -0.222     2         79       18
+ 6:     dmpp_c  Dimethylallyl diphosphate -0.212    13        111       18
+ 7:       ac_c                    Acetate -0.205    16         17        4
+ 8:    dhnpt_c           Dihydroneopterin -0.204     5         90       22
+ 9:     2dhp_c          2-Dehydropantoate -0.169     7        109       12
+10: 6hmhptpp_c 6-hydroxymethyl-dihydropte -0.138     5         95       22
+      coh
+ 1: 0.386
+ 2: 0.960
+ 3: 0.902
+ 4: 0.933
+ 5: 0.969
+ 6: 0.843
+ 7: 0.866
+ 8: 0.905
+ 9: 0.869
+10: 0.973
+
+controllability.csv を書きました。
+
+相関があれば、代謝物データとモデルは標的の水準で繋がっている。
+戦略ごとの特異性が無くても成立する主張であり、交互作用の否定とは両立する。
+相関が無ければ、主効果はイオンの性質だけで決まっており、MetNetComp とは無関係。
+### exit=0  2026-10-19 17:00:33

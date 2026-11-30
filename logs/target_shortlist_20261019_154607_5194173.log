@@ -1,0 +1,87 @@
+### start 2026-10-19 15:46:07
+### host   cs31
+### job    5194173
+### script target_shortlist.R  (mtime 2026-10-19 15:45:44.972058000 +0900)
+### args   
+###
+Warning message:
+package ‘jsonlite’ was built under R version 4.6.1 
+戦略 681 件 / 標的 105 種
+
+標的どうしのイオン集合の Jaccard: 中央値 0.000 / 0 の割合 98%
+イオン集合が完全に一致する標的の組 0%
+
+tensor_all.rds を読み込み中...
+
+(A') イオン集合が重ならない標的だけで入れ替え...
+  入れ替え候補数 中央値 656。検定できた戦略 681/681
+(B) 遺伝子入れ替え...
+
+(A') 分位 中央値 0.535  0.5超 52%  符号検定 p = 0.14164
+(B)  分位 中央値 0.652  0.5超 60%  符号検定 p = 2.3699e-08
+
+========== 両方 0.95 超の戦略 14 件（期待 1.7 件）==========
+     target             name n_gene n_ion effect    pA    pB
+ 1:  ditp_c         DITP(4-)     27     2  0.307 1.000 0.992
+ 2:  ditp_c         DITP(4-)     24     2  0.298 1.000 0.988
+ 3:  ditp_c         DITP(4-)     23     2  0.291 1.000 0.974
+ 4:  ditp_c         DITP(4-)     20     2  0.291 1.000 0.972
+ 5: dpcoa_c    Dephospho-CoA     28     1  0.232 0.964 0.976
+ 6: dpcoa_c    Dephospho-CoA     31     1  0.204 0.964 0.974
+ 7: dpcoa_c    Dephospho-CoA     33     1  0.199 0.964 0.970
+ 8: dpcoa_c    Dephospho-CoA     31     1  0.195 0.964 0.970
+ 9: dpcoa_c    Dephospho-CoA     29     1  0.194 0.964 0.970
+10: dpcoa_c    Dephospho-CoA     32     1  0.192 0.964 0.968
+11:  dimp_c DIMP C10H12N4O7P     20     7  0.229 0.982 0.962
+12:   gua_c          Guanine     22     9  0.098 0.961 1.000
+13:   gua_c          Guanine     23     9  0.070 0.961 0.996
+14:  dimp_c DIMP C10H12N4O7P     20     7  0.228 0.991 0.960
+
+-- 標的ごとの件数 --
+    target             name N
+1: dpcoa_c    Dephospho-CoA 6
+2:  ditp_c         DITP(4-) 4
+3:  dimp_c DIMP C10H12N4O7P 2
+4:   gua_c          Guanine 2
+
+-- 上位5件の遺伝子 --
+  ditp_c       (27 遺伝子) aas aceE acs deoA deoD eamA eutI focA focB glpF metC mmuM pta rihC sdaA sdaB tdcB tdcG tnaA xapA xdhC ydfG ygf
+  ditp_c       (24 遺伝子) aceE ade deoC deoD eamA focA focB glpF glpQ metC poxB rbsK sdaA sdaB tdcB tdcG tnaA ugpQ xapA ydeV ydfG yicE y
+  ditp_c       (23 遺伝子) aas aceE ade deoA deoD eamA focA focB glpF metC mmuM poxB rihC sdaA sdaB tdcB tdcG tnaA xapA ydfG yicE yicO yi
+  ditp_c       (20 遺伝子) aas aceE amn deoC deoD eamA focA focB glpF metC mmuM poxB rihC sdaA sdaB tdcB tdcG tnaA xapA ydfG
+  dpcoa_c      (28 遺伝子) aas aceE acs adhE amn aroP deoC deoD eamA eutI focA focB kbl mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdk tnaA x
+
+-- 標的ごとの中央値（A' の降順、上位15）--
+      target                     name 件数 イオン数     A     B 最良A
+ 1:   ditp_c                 DITP(4-)    6        2 1.000 0.973 1.000
+ 2:    dha_e         Dihydroxyacetone   13       11 0.985 0.780 0.998
+ 3:   dimp_c         DIMP C10H12N4O7P    7        7 0.982 0.946 0.991
+ 4:  accoa_c               Acetyl-CoA    5        1 0.981 0.822 0.982
+ 5:  dpcoa_c            Dephospho-CoA   16        1 0.964 0.947 0.973
+ 6:  dcamp_c N6-(1,2-Dicarboxyethyl)-    4        2 0.939 0.894 0.940
+ 7: fprica_c 5-Formamido-1-(5-phospho    2        5 0.937 0.942 0.940
+ 8:  5aizc_c 5-amino-1-(5-phospho-D-r    2        3 0.929 0.953 0.929
+ 9:  rhcys_c S-Ribosyl-L-homocysteine   11        3 0.919 0.946 0.919
+10:    gtp_c        GTP C10H12N5O14P3    2        2 0.917 0.840 0.935
+11:    ins_p                  Inosine    2        9 0.891 0.948 0.894
+12:   dgsn_c           Deoxyguanosine   21       13 0.882 0.984 0.916
+13:    adn_c                Adenosine    3       13 0.880 0.988 0.882
+14:    adn_e                Adenosine    4       13 0.880 0.987 0.882
+15:    ins_c                  Inosine    4        9 0.879 0.950 0.894
+
+-- 同 下位8 --
+       target                     name 件数 イオン数     A     B 最良A
+1:   ser__D_c                 D-Serine   44        4 0.024 0.071 0.116
+2:     2dhp_c        2-Dehydropantoate   10        7 0.024 0.026 0.089
+3: 6hmhptpp_c 6-hydroxymethyl-dihydrop    5        5 0.013 0.036 0.013
+4:    dhnpt_c         Dihydroneopterin    2        5 0.011 0.124 0.011
+5:    dhgly_c           Dehydroglycine    1        3 0.009 0.042 0.009
+6:      xtp_c                      XTP    2        2 0.006 0.031 0.006
+7:     dcmp_c          DCMP C9H12N3O7P    2        1 0.003 0.088 0.003
+8:    2omph_c 2-Octaprenyl-6-methoxyph    2        2 0.000 0.006 0.000
+
+target_shortlist.csv / target_shortlist_top.csv を書きました。
+
+全戦略が当たる必要はない。両方 0.95 超の戦略が期待件数を明確に上回れば、
+その個別の戦略が、代謝物データに支持された実験候補である。
+### exit=0  2026-10-19 15:46:54

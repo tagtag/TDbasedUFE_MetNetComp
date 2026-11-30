@@ -1,0 +1,101 @@
+subsystem,ion,mode,mz,change,in_own,ncand,kegg
+Pentose Phosphate Pathway,4466,neg,111.020472136397,-1.77748381180608,FALSE,3,C00106 Uracil | C00295 Orotate | C06142 1-Butanol
+Pentose Phosphate Pathway,4671,neg,155.009774735936,-1.38697883563217,FALSE,3,C00295 Orotate | C06454 Fosfomycin | C00603 (-)-Ureidoglycolate
+Pentose Phosphate Pathway,758,pos,188.175378294138,-0.971874428482814,FALSE,,
+Pentose Phosphate Pathway,866,pos,203.052889838108,0.908911299411905,FALSE,20,C00031 D-Glucose | C00095 D-Fructose | C00124 D-Galactose
+Pentose Phosphate Pathway,730,pos,186.221350384178,-0.898704737132425,FALSE,,
+Pentose Phosphate Pathway,102,pos,89.1071843876165,-0.871039458670288,FALSE,1,C00134 Putrescine
+Pentose Phosphate Pathway,1323,pos,268.104513153914,-0.741021512104189,FALSE,5,C00212 Adenosine | C00330 Deoxyguanosine | C00020 AMP
+Pentose Phosphate Pathway,4684,neg,157.025282973654,-0.682000637380576,FALSE,12,C00337 (S)-Dihydroorotate | C01454 Toluate | C03765 4-Hydroxyphenylacetald
+Pentose Phosphate Pathway,349,pos,132.102360508503,-0.592860345115312,FALSE,5,C00123 L-Leucine | C00407 L-Isoleucine | C02378 6-Aminohexanoate
+Pentose Phosphate Pathway,84,pos,86.9928472654337,-0.575975949658145,FALSE,,
+Pentose Phosphate Pathway,66,pos,84.9593712998445,-0.515023290662428,FALSE,,
+Pentose Phosphate Pathway,4577,neg,134.047437499668,0.500422524914319,FALSE,4,C00147 Adenine | C06056 4-Hydroxy-L-threonine | C00441 L-Aspartate 4-semialde
+Pentose Phosphate Pathway,152,pos,102.970374630173,-0.497386504977817,FALSE,,
+Pentose Phosphate Pathway,976,pos,219.027156964975,-0.492279082819934,FALSE,20,"C04045 3-(3,4-Dihydroxyphenyl | C00031 D-Glucose | C00095 D-Fructose"
+Pentose Phosphate Pathway,4566,neg,132.03065941811,-0.481611343872285,FALSE,6,C00049 L-Aspartate | C00402 D-Aspartate | C01596 Maleamate
+Pentose Phosphate Pathway,4544,neg,128.036121469313,0.456379357644883,FALSE,16,C01877 4-Oxoproline | C01879 5-Oxoproline | C02237 5-Oxo-D-proline
+Pentose Phosphate Pathway,386,pos,136.062102571489,-0.451314469178221,FALSE,2,C00147 Adenine | C06056 4-Hydroxy-L-threonine
+Pentose Phosphate Pathway,4863,neg,195.050519595207,0.440030146339151,FALSE,18,C00257 D-Gluconic acid | C00514 D-Mannonate | C00800 L-Gulonate
+Pentose Phosphate Pathway,237,pos,116.070333448617,-0.43669542717349,FALSE,3,C00148 L-Proline | C00763 D-Proline | C00791 Creatinine
+Pentose Phosphate Pathway,5321,neg,277.033964365485,0.423233790435266,TRUE,21,C00085 D-Fructose 6-phosphate | C00092 D-Glucose 6-phosphate | C00103 D-Glucose 1-phosphate
+Pentose Phosphate Pathway,660,pos,175.118929782927,0.412917040938464,FALSE,2,C00062 L-Arginine | C00792 D-Arginine
+Pentose Phosphate Pathway,4634,neg,146.04569030546,0.410785666787941,FALSE,12,C00025 L-Glutamate | C00217 D-Glutamate | C00302 DL-Glutamate
+Pentose Phosphate Pathway,249,pos,118.08608107116,-0.379303687870961,FALSE,9,C00183 L-Valine | C00431 5-Aminopentanoate | C00719 Betaine
+Pentose Phosphate Pathway,4371,neg,59.0509231288712,0.374074522414221,FALSE,6,C01845 Propan-2-ol | C05979 Propane-1-ol | C00989 4-Hydroxybutanoic acid
+Pentose Phosphate Pathway,4771,neg,175.036581482695,-0.3707746690642,FALSE,3,C00438 N-Carbamoyl-L-aspartat | C00337 (S)-Dihydroorotate | C06317 4-Hydroxy-3-methoxy-be
+Citric Acid Cycle,866,pos,203.052889838108,-2.00323800178434,FALSE,20,C00031 D-Glucose | C00095 D-Fructose | C00124 D-Galactose
+Citric Acid Cycle,758,pos,188.175378294138,1.89972818542306,FALSE,,
+Citric Acid Cycle,976,pos,219.027156964975,-1.02473193929623,FALSE,20,"C04045 3-(3,4-Dihydroxyphenyl | C00031 D-Glucose | C00095 D-Fructose"
+Citric Acid Cycle,4466,neg,111.020472136397,-0.658998752505388,FALSE,3,C00106 Uracil | C00295 Orotate | C06142 1-Butanol
+Citric Acid Cycle,4844,neg,191.019136300136,0.633303862669622,TRUE,9,C00158 Citrate | C00311 Isocitrate | C00679 5-Dehydro-4-deoxy-D-gl
+Citric Acid Cycle,4638,neg,147.030195160642,0.574361132648673,TRUE,28,"C00684 2-Dehydro-3-deoxy-L-ar | C01114 L-Arabinono-1,4-lacton | C02266 D-Xylonolactone"
+Citric Acid Cycle,343,pos,131.118722561869,0.573183908397172,FALSE,1,C02714 N-Acetylputrescine
+Citric Acid Cycle,1323,pos,268.104513153914,0.362529834522912,FALSE,5,C00212 Adenosine | C00330 Deoxyguanosine | C00020 AMP
+Citric Acid Cycle,4572,neg,133.014693765526,0.359341202341922,TRUE,7,C00149 (S)-Malate | C00497 (R)-Malate | C03064 3-Dehydro-L-threonate
+Citric Acid Cycle,431,pos,142.947386119403,-0.33557590872933,FALSE,,
+Citric Acid Cycle,5321,neg,277.033964365485,0.329792726084645,FALSE,21,C00085 D-Fructose 6-phosphate | C00092 D-Glucose 6-phosphate | C00103 D-Glucose 1-phosphate
+Citric Acid Cycle,224,pos,114.09096531813,0.317422556184592,FALSE,6,C06593 epsilon-Caprolactam | C00123 L-Leucine | C00407 L-Isoleucine
+Citric Acid Cycle,5623,neg,328.045361315833,-0.314415823397771,FALSE,5,"C00575 3',5'-Cyclic AMP | C02353 2',3'-Cyclic AMP | C00020 AMP"
+Citric Acid Cycle,4765,neg,174.040954634765,-0.299897936375877,FALSE,3,C01042 N-Acetyl-L-aspartate | C01045 N-Formyl-L-glutamate | C02220 2-Aminomuconate
+Citric Acid Cycle,4566,neg,132.03065941811,0.292985301330576,FALSE,6,C00049 L-Aspartate | C00402 D-Aspartate | C01596 Maleamate
+Citric Acid Cycle,237,pos,116.070333448617,-0.290898773280411,FALSE,3,C00148 L-Proline | C00763 D-Proline | C00791 Creatinine
+Citric Acid Cycle,2667,pos,475.282073647589,0.286658350484788,FALSE,,
+Citric Acid Cycle,386,pos,136.062102571489,0.267160394885343,FALSE,2,C00147 Adenine | C06056 4-Hydroxy-L-threonine
+Citric Acid Cycle,211,pos,112.050752667604,0.261894400257127,FALSE,1,C00380 Cytosine
+Citric Acid Cycle,1324,pos,268.120245322488,0.258661183455805,FALSE,1,C00378 Thiamine
+Citric Acid Cycle,102,pos,89.1071843876165,0.258510921542465,FALSE,1,C00134 Putrescine
+Citric Acid Cycle,4671,neg,155.009774735936,-0.253836989819519,FALSE,3,C00295 Orotate | C06454 Fosfomycin | C00603 (-)-Ureidoglycolate
+Citric Acid Cycle,4548,neg,129.019861104687,0.188885630477833,TRUE,24,"C00433 2,5-Dioxopentanoate | C00490 Itaconate | C01732 Mesaconate"
+Citric Acid Cycle,730,pos,186.221350384178,-0.186047614084257,FALSE,,
+Citric Acid Cycle,249,pos,118.08608107116,-0.184558027518101,FALSE,9,C00183 L-Valine | C00431 5-Aminopentanoate | C00719 Betaine
+Alanine and Aspartate Metabolism,4684,neg,157.025282973654,-0.513367032648625,FALSE,12,C00337 (S)-Dihydroorotate | C01454 Toluate | C03765 4-Hydroxyphenylacetald
+Alanine and Aspartate Metabolism,5192,neg,255.232678120488,0.430516678111124,FALSE,1,C00249 Hexadecanoic acid
+Alanine and Aspartate Metabolism,1323,pos,268.104513153914,0.360633217152734,TRUE,5,C00212 Adenosine | C00330 Deoxyguanosine | C00020 AMP
+Alanine and Aspartate Metabolism,5321,neg,277.033964365485,-0.316400264350291,FALSE,21,C00085 D-Fructose 6-phosphate | C00092 D-Glucose 6-phosphate | C00103 D-Glucose 1-phosphate
+Alanine and Aspartate Metabolism,5352,neg,281.247785111297,0.311076046326966,FALSE,1,C00712 (9Z)-Octadecenoic acid
+Alanine and Aspartate Metabolism,4566,neg,132.03065941811,-0.302863898224641,TRUE,6,C00049 L-Aspartate | C00402 D-Aspartate | C01596 Maleamate
+Alanine and Aspartate Metabolism,386,pos,136.062102571489,0.270577364224199,FALSE,2,C00147 Adenine | C06056 4-Hydroxy-L-threonine
+Alanine and Aspartate Metabolism,4371,neg,59.0509231288712,0.253731934613324,FALSE,6,C01845 Propan-2-ol | C05979 Propane-1-ol | C00989 4-Hydroxybutanoic acid
+Alanine and Aspartate Metabolism,4447,neg,103.039783883674,0.251159354536146,FALSE,16,C00989 4-Hydroxybutanoic acid | C01089 (R)-3-Hydroxybutanoate | C05984 2-Hydroxybutanoic acid
+Alanine and Aspartate Metabolism,4771,neg,175.036581482695,-0.235258998468098,FALSE,3,C00438 N-Carbamoyl-L-aspartat | C00337 (S)-Dihydroorotate | C06317 4-Hydroxy-3-methoxy-be
+Alanine and Aspartate Metabolism,4466,neg,111.020472136397,-0.232658529822566,FALSE,3,C00106 Uracil | C00295 Orotate | C06142 1-Butanol
+Alanine and Aspartate Metabolism,4634,neg,146.04569030546,0.217719588845684,TRUE,12,C00025 L-Glutamate | C00217 D-Glutamate | C00302 DL-Glutamate
+Alanine and Aspartate Metabolism,866,pos,203.052889838108,0.196468985553759,FALSE,20,C00031 D-Glucose | C00095 D-Fructose | C00124 D-Galactose
+Alanine and Aspartate Metabolism,730,pos,186.221350384178,0.153066597531783,FALSE,,
+Alanine and Aspartate Metabolism,4765,neg,174.040954634765,-0.152359200379964,FALSE,3,C01042 N-Acetyl-L-aspartate | C01045 N-Formyl-L-glutamate | C02220 2-Aminomuconate
+Alanine and Aspartate Metabolism,4638,neg,147.030195160642,-0.150636250849408,FALSE,28,"C00684 2-Dehydro-3-deoxy-L-ar | C01114 L-Arabinono-1,4-lacton | C02266 D-Xylonolactone"
+Alanine and Aspartate Metabolism,4969,neg,215.032914654365,-0.150452655336869,FALSE,28,C11434 2-C-Methyl-D-erythrito | C01557 Bergapten | C01494 Ferulate
+Alanine and Aspartate Metabolism,758,pos,188.175378294138,-0.143563437976788,FALSE,,
+Alanine and Aspartate Metabolism,4482,neg,113.027489496247,-0.142122504137433,FALSE,4,"C00106 Uracil | C00596 2-Hydroxy-2,4-pentadie | C07091 cis-Acetylacrylate"
+Alanine and Aspartate Metabolism,4423,neg,94.9806119799238,0.138258484204174,FALSE,,
+Alanine and Aspartate Metabolism,4790,neg,179.069954617381,-0.137793815402462,FALSE,4,"C00590 Coniferyl alcohol | C04314 cis-1,2-Dihydronaphtha | C06579 cis-2,3-Dihydroxy-2,3-"
+Alanine and Aspartate Metabolism,4789,neg,179.05579397296,-0.135047226176815,FALSE,51,C00031 D-Glucose | C00095 D-Fructose | C00124 D-Galactose
+Alanine and Aspartate Metabolism,4556,neg,130.087437416719,-0.132660823422475,FALSE,5,C00123 L-Leucine | C00407 L-Isoleucine | C02378 6-Aminohexanoate
+Alanine and Aspartate Metabolism,4412,neg,89.0251250685791,-0.12939705210851,FALSE,12,C00184 Glycerone | C00186 (S)-Lactate | C00256 (R)-Lactate
+Alanine and Aspartate Metabolism,5180,neg,253.217721371397,0.123913054082545,FALSE,1,C08362 (9Z)-Hexadecenoic acid
+Cysteine Metabolism,4466,neg,111.020472136397,-4.25938126751822,FALSE,3,C00106 Uracil | C00295 Orotate | C06142 1-Butanol
+Cysteine Metabolism,4671,neg,155.009774735936,-2.62071094502956,FALSE,3,C00295 Orotate | C06454 Fosfomycin | C00603 (-)-Ureidoglycolate
+Cysteine Metabolism,4634,neg,146.04569030546,2.55779703916913,TRUE,12,C00025 L-Glutamate | C00217 D-Glutamate | C00302 DL-Glutamate
+Cysteine Metabolism,4684,neg,157.025282973654,-1.21306523044482,FALSE,12,C00337 (S)-Dihydroorotate | C01454 Toluate | C03765 4-Hydroxyphenylacetald
+Cysteine Metabolism,4556,neg,130.087437416719,0.992181255755405,FALSE,5,C00123 L-Leucine | C00407 L-Isoleucine | C02378 6-Aminohexanoate
+Cysteine Metabolism,4544,neg,128.036121469313,0.904460054715506,TRUE,16,C01877 4-Oxoproline | C01879 5-Oxoproline | C02237 5-Oxo-D-proline
+Cysteine Metabolism,4566,neg,132.03065941811,-0.815100671144938,FALSE,6,C00049 L-Aspartate | C00402 D-Aspartate | C01596 Maleamate
+Cysteine Metabolism,5321,neg,277.033964365485,0.777770323096146,FALSE,21,C00085 D-Fructose 6-phosphate | C00092 D-Glucose 6-phosphate | C00103 D-Glucose 1-phosphate
+Cysteine Metabolism,4969,neg,215.032914654365,0.702142769861513,FALSE,28,C11434 2-C-Methyl-D-erythrito | C01557 Bergapten | C01494 Ferulate
+Cysteine Metabolism,4771,neg,175.036581482695,-0.593966637797978,FALSE,3,C00438 N-Carbamoyl-L-aspartat | C00337 (S)-Dihydroorotate | C06317 4-Hydroxy-3-methoxy-be
+Cysteine Metabolism,4719,neg,165.041411208771,0.55853499805172,FALSE,17,C00502 D-Xylonate | C00545 L-Arabinonate | C05411 L-Xylonate
+Cysteine Metabolism,730,pos,186.221350384178,-0.443668520669927,FALSE,,
+Cysteine Metabolism,4638,neg,147.030195160642,-0.443064662389889,FALSE,28,"C00684 2-Dehydro-3-deoxy-L-ar | C01114 L-Arabinono-1,4-lacton | C02266 D-Xylonolactone"
+Cysteine Metabolism,4371,neg,59.0509231288712,0.43553336954259,FALSE,6,C01845 Propan-2-ol | C05979 Propane-1-ol | C00989 4-Hydroxybutanoic acid
+Cysteine Metabolism,4467,neg,111.043015373745,-0.417517558898864,FALSE,7,"C04091 cis-1,2-Dihydrobenzene | C06105 Cyclohexane-1,2-dione | C08063 1,4-Cyclohexanedione"
+Cysteine Metabolism,866,pos,203.052889838108,0.414968756396791,FALSE,20,C00031 D-Glucose | C00095 D-Fructose | C00124 D-Galactose
+Cysteine Metabolism,4789,neg,179.05579397296,0.364579899291972,FALSE,51,C00031 D-Glucose | C00095 D-Fructose | C00124 D-Galactose
+Cysteine Metabolism,4980,neg,216.925518162444,0.337750008199941,TRUE,1,C00009 Orthophosphate
+Cysteine Metabolism,4577,neg,134.047437499668,-0.327669230086865,FALSE,4,C00147 Adenine | C06056 4-Hydroxy-L-threonine | C00441 L-Aspartate 4-semialde
+Cysteine Metabolism,4720,neg,165.054069820116,0.29471924337527,FALSE,12,C01198 3-(2-Hydroxyphenyl)pro | C01456 Tropate | C05581 3-Methoxy-4-hydroxyphe
+Cysteine Metabolism,4611,neg,141.090218914464,0.289883262184017,FALSE,1,C14112 cis-2-Carboxycyclohexy
+Cysteine Metabolism,4447,neg,103.039783883674,0.285156252727844,FALSE,16,C00989 4-Hydroxybutanoic acid | C01089 (R)-3-Hydroxybutanoate | C05984 2-Hydroxybutanoic acid
+Cysteine Metabolism,4715,neg,164.070936186788,0.268103500836219,FALSE,2,C00079 L-Phenylalanine | C02265 D-Phenylalanine
+Cysteine Metabolism,5623,neg,328.045361315833,0.267206823656232,TRUE,5,"C00575 3',5'-Cyclic AMP | C02353 2',3'-Cyclic AMP | C00020 AMP"
+Cysteine Metabolism,4982,neg,217.028653733217,0.249632723327495,FALSE,1,C00590 Coniferyl alcohol

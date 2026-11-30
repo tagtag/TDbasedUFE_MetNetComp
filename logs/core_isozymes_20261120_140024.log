@@ -1,0 +1,55 @@
+Warning message:
+package ‘jsonlite’ was built under R version 4.6.1 
+GPR を持つ反応 2266（DNF 展開できなかったもの 0）
+戦略 945 / 中核 13 遺伝子: focA focB aceE sdaA sdaB tdcB tnaA tdcG eamA deoD xapA acs amn
+
+========== 1. 中核遺伝子が現れる反応 ==========
+節が 2 つ以上ある反応では、各節から一つずつ消さないと止まらない。
+中核遺伝子が異なる節に分かれていれば、それらは互いにアイソザイム的である。
+
+PUNP3      [Nucleotide Salvage Pathway]
+   節1: xapA                               <- 中核 xapA
+   節2: deoD                               <- 中核 deoD
+
+PUNP5      [Nucleotide Salvage Pathway]
+   節1: xapA                               <- 中核 xapA
+   節2: deoD                               <- 中核 deoD
+
+PUNP6      [Nucleotide Salvage Pathway]
+   節1: deoD                               <- 中核 deoD
+   節2: xapA                               <- 中核 xapA
+
+SERD_L     [Glycine and Serine Metabolism]
+   節1: tdcG                               <- 中核 tdcG
+   節2: sdaA                               <- 中核 sdaA
+   節3: sdaB                               <- 中核 sdaB
+   節4: tnaA                               <- 中核 tnaA
+   節5: tdcB                               <- 中核 tdcB
+
+FORtppi    [Transport, Inner Membrane]
+   節1: focA                               <- 中核 focA
+   節2: focB                               <- 中核 focB
+
+FORt2pp    [Transport, Inner Membrane]
+   節1: focA                               <- 中核 focA
+   節2: focB                               <- 中核 focB
+
+PUNP4      [Nucleotide Salvage Pathway]
+   節1: xapA                               <- 中核 xapA
+   節2: deoD                               <- 中核 deoD
+
+========== 2. 冗長な組（異なる節にあるため両方必要）==========
+  deoD   - xapA     反応: PUNP3 PUNP5 PUNP6 PUNP4
+  sdaA   - sdaB     反応: SERD_L
+  sdaA   - tdcB     反応: SERD_L
+  sdaA   - tnaA     反応: SERD_L
+  sdaA   - tdcG     反応: SERD_L
+  sdaB   - tdcB     反応: SERD_L
+  sdaB   - tnaA     反応: SERD_L
+  sdaB   - tdcG     反応: SERD_L
+  tdcB   - tnaA     反応: SERD_L
+  tdcB   - tdcG     反応: SERD_L
+  tnaA   - tdcG     反応: SERD_L
+  focA   - focB     反応: FORtppi FORt2pp
+Error in par[[a]] <- b_ : object of type 'closure' is not subsettable
+Execution halted

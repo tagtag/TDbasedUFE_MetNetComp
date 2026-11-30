@@ -1,0 +1,8 @@
+   target_id strategy_id deletion_size max_growth_rate min_production_rate
+1:    succ_c           1             3       0.8280286           0.2738266
+2:    succ_c           2            10       0.6979888           0.4290688
+3:    succ_c           3            16       0.6787147           0.7529342
+                                                                                           genes_b
+1:                                                                               b0945 b0723 b1206
+2:                                     b2297 b2458 b2779 b2925 b2097 b2926 b2690 b3945 b0723 b1206
+3: b0871 b2925 b2097 b0907 b1779 b2690 b0675 b0822 b1727 b0114 b0789 b1249 b0723 b1206 b3893 b1474

@@ -1,0 +1,8 @@
+Warning message:
+package ‘jsonlite’ was built under R version 4.6.1 
+=== mixed 群を含む反応の GPR ===
+PFL        (pflA and pflB) or (pflA and tdcE) or (pflD and pflC) or ((pflA and pflB) and grcA)
+FDH4pp     (fdoH and fdoG and fdoI) or (fdnG and fdnI and fdnH)
+FDH5pp     (fdnG and fdnI and fdnH) or (fdoH and fdoG and fdoI)
+
+=== b 番号以外の識別子を含む反応 45 件、種類: s0001

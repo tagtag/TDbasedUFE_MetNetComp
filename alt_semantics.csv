@@ -1,0 +1,23 @@
+members,size,n_reaction,verdict,detail,gene_names,n_target
+b0114 b0115,2,1,AND,AND:1,aceE aceF,160
+b4467 b4468 b2979,3,3,AND,AND:3,glcF glcE glcD,8
+b1602 b1603,2,1,AND,AND:1,pntB pntA,8
+b0606 b0605,2,1,AND,AND:1,ahpF ahpC,10
+b2285 b2286 b2288 b2283 b2279 b2278 b2276 b2284 b2282 b2281 b2277 b2287 b2280,13,3,AND,AND:3,nuoE nuoC nuoA nuoG nuoK nuoL nuoN nuoF nuoH nuoI nuoM nuoB nuoJ,22
+b2440 b2441,2,1,AND,AND:1,eutC eutB,12
+b0886 b0887,2,2,AND,AND:2,cydC cydD,13
+b4152 b4153 b4154 b4151,4,2,AND,AND:2,frdC frdB frdA frdD,159
+b2197 b2198 b2201 b2200 b2199,5,1,AND,AND:1,ccmE ccmD ccmA ccmB ccmC,130
+b0726 b0727,2,1,AND,AND:1,sucA sucB,11
+b1338 b1337,2,1,AND,AND:1,abgA abgB,3
+b2868 b2867 b2866,3,2,AND,AND:2,xdhC xdhB xdhA,13
+b3952 b3951,2,1,mixed,mixed:1,pflC pflD,9
+b0723 b0722 b0724 b0721,4,1,AND,AND:1,sdhA sdhD sdhB sdhC,14
+b1200 b1199 b1198,3,1,AND,AND:1,dhaK dhaL dhaM,3
+b3893 b3894 b3892,3,2,mixed,mixed:2,fdoH fdoG fdoI,2
+b1474 b1475 b1476,3,2,mixed,mixed:2,fdnG fdnH fdnI,2
+b0033 b0032,2,1,AND,AND:1,carB carA,1
+b0728 b0729,2,1,AND,AND:1,sucC sucD,1
+b1600 b1599,2,1,AND,AND:1,mdtJ mdtI,2
+b0153 b0152 b0151,3,5,AND,AND:5,fhuB fhuD fhuC,1
+b1007 b1012,2,1,AND,AND:1,rutF rutA,1

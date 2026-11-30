@@ -1,0 +1,37 @@
+# 取得データ。00_download.R で再取得できる
+fuhrer_data/
+aux/
+metnetcomp/
+
+# 再生成できる中間ファイル。本プロジェクトの .rds はすべて中間物（最大で数 GB）
+*.rds
+
+# R の作業ファイル
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+.Renviron
+
+# PBS が直接書く出力（logs/ 側に tee したものを残す）
+*.o[0-9]*
+*.e[0-9]*
+pbs/*.log
+
+# OS
+.DS_Store
+
+# パッチ適用時のバックアップ
+*.bak
+*.bak2
+*.R.bak2
+
+# 調査中に手で落とした MetNetComp の HTML（metnetcomp/alt/ に正規版がある）
+alt_*.html
+
+# 調査中に手で落とした HTML（取得スクリプトで再取得できる）
+idx.html
+strat_*.html
+
+# 補助ファイル
+gitignore_for_repo.txt

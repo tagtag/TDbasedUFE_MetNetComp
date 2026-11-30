@@ -1,0 +1,48 @@
+mode,key,subsystem,auc_gene,auc_ion,rank_ion,n
+core,2,Glutamate Metabolism,0.717331326812139,0.612616340721747,7,28
+core,3,Glutamate Metabolism,0.687233508903938,0.491961913770234,12,28
+core,4,Pentose Phosphate Pathway,0.757910014513788,0.374679396833459,28,28
+core,5,Histidine Metabolism,0.711372180451128,0.592474584152347,6,28
+core,6,Purine and Pyrimidine Biosynthesis,0.771092564491654,0.505320462684724,23,28
+core,7,Citric Acid Cycle,0.661930071952851,0.570255700362392,18,28
+core,8,Pentose Phosphate Pathway,0.751582002902758,0.527620015126609,27,28
+core,9,Anaplerotic Reactions,0.737563748850431,0.6844329004329,5,28
+core,10,Pentose Phosphate Pathway,0.691901306240929,0.56380107672428,28,28
+core,11,Citric Acid Cycle,0.726579166214702,0.566789339815878,19,28
+core,12,Anaplerotic Reactions,0.741911211437171,0.663833136560409,5,28
+core,13,Citric Acid Cycle,0.765773583541237,0.6056536565602,12,28
+core,14,Anaplerotic Reactions,0.63280662151994,0.652429752066116,12,28
+core,15,Cysteine Metabolism,0.705681272424217,0.636932203389831,21,28
+core,16,Pentose Phosphate Pathway,0.732481857764877,0.533198998629674,28,28
+core,17,Anaplerotic Reactions,0.702867653206254,0.632434474616293,7,28
+core,18,Membrane Lipid Metabolism,0.735617469879518,0.614428139352526,3,28
+core,19,Glycine and Serine Metabolism,0.678675048355899,0.604797275828372,18,28
+core,20,Anaplerotic Reactions,0.663573279826102,0.627995277449823,15,28
+direct,Alanine and Aspartate Metabolism,Alanine and Aspartate Metabolism,,0.678527131782946,1,28
+direct,Alternate Carbon Metabolism,Alternate Carbon Metabolism,,0.584570563079116,13,28
+direct,Anaplerotic Reactions,Anaplerotic Reactions,,0.663789059425423,6,28
+direct,Arginine and Proline Metabolism,Arginine and Proline Metabolism,,0.617283987491301,4,28
+direct,Cell Envelope Biosynthesis,Cell Envelope Biosynthesis,,0.592438638914513,12,28
+direct,Citric Acid Cycle,Citric Acid Cycle,,0.658690098363608,3,28
+direct,Cofactor and Prosthetic Group Biosynthesis,Cofactor and Prosthetic Group Biosynthesis,,0.555851185247815,26,28
+direct,Cysteine Metabolism,Cysteine Metabolism,,0.54831450094162,28,28
+direct,Folate Metabolism,Folate Metabolism,,0.542453397723925,26,28
+direct,Glutamate Metabolism,Glutamate Metabolism,,0.631836807082236,3,28
+direct,Glycerophospholipid Metabolism,Glycerophospholipid Metabolism,,0.586688630350061,22,28
+direct,Glycine and Serine Metabolism,Glycine and Serine Metabolism,,0.590167243195066,5,28
+direct,Glycolysis/Gluconeogenesis,Glycolysis/Gluconeogenesis,,0.625830263451663,5,28
+direct,Histidine Metabolism,Histidine Metabolism,,0.602923615074081,10,28
+direct,Lipopolysaccharide Biosynthesis / Recycling,Lipopolysaccharide Biosynthesis / Recycling,,0.635,10,28
+direct,Membrane Lipid Metabolism,Membrane Lipid Metabolism,,0.592766845483324,6,28
+direct,Methionine Metabolism,Methionine Metabolism,,0.605480607877519,25,28
+direct,Methylglyoxal Metabolism,Methylglyoxal Metabolism,,0.633532730584632,2,28
+direct,Murein Biosynthesis,Murein Biosynthesis,,0.599954389353939,19,28
+direct,Nitrogen Metabolism,Nitrogen Metabolism,,0.588781297442715,18,28
+direct,Nucleotide Salvage Pathway,Nucleotide Salvage Pathway,,0.599108370217073,16,28
+direct,Oxidative Phosphorylation,Oxidative Phosphorylation,,0.650039105050109,8,28
+direct,Pentose Phosphate Pathway,Pentose Phosphate Pathway,,0.526724140336972,27,28
+direct,Purine and Pyrimidine Biosynthesis,Purine and Pyrimidine Biosynthesis,,0.531778701683613,16,28
+direct,Pyruvate Metabolism,Pyruvate Metabolism,,0.62686956802309,6,28
+direct,Threonine and Lysine Metabolism,Threonine and Lysine Metabolism,,0.541044965593156,25,28
+direct,"Tyrosine, Tryptophan, and Phenylalanine Metabolism","Tyrosine, Tryptophan, and Phenylalanine Metabolism",,0.590320891730796,13,28
+direct,"Valine, Leucine, and Isoleucine Metabolism","Valine, Leucine, and Isoleucine Metabolism",,0.582325729910412,24,28

@@ -1,0 +1,15 @@
+target,target_name,n_gene,n_ion,genes,effect,pA,pB,both
+ditp_c,DITP(4-),27,2,aas aceE acs deoA deoD eamA eutI focA focB glpF metC mmuM pta rihC sdaA sdaB tdcB tdcG tnaA xapA xdhC ydfG ygfQ yicE yicO yieG yjcD,0.306839503501035,1,0.992,0.992
+ditp_c,DITP(4-),24,2,aceE ade deoC deoD eamA focA focB glpF glpQ metC poxB rbsK sdaA sdaB tdcB tdcG tnaA ugpQ xapA ydeV ydfG yicE yicO yieG,0.297502057299234,1,0.988,0.988
+ditp_c,DITP(4-),23,2,aas aceE ade deoA deoD eamA focA focB glpF metC mmuM poxB rihC sdaA sdaB tdcB tdcG tnaA xapA ydfG yicE yicO yieG,0.291239877349553,1,0.974,0.974
+ditp_c,DITP(4-),20,2,aas aceE amn deoC deoD eamA focA focB glpF metC mmuM poxB rihC sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.29095497034649,1,0.972,0.972
+dpcoa_c,Dephospho-CoA,28,1,aas aceE acs adhE amn aroP deoC deoD eamA eutI focA focB kbl mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdk tnaA xapA xapB xdhC ydfG yicM,0.231666085151281,0.96390977443609,0.976,0.96390977443609
+dpcoa_c,Dephospho-CoA,31,1,aas aceE acs ade adhE aroP deoC deoD eamA eutI focA focB mhpF pta rbsK sdaA sdaB tdcB tdcG tdh tdk tnaA xapA xapB ydeV ydfG yiaY yicE yicM yicO yieG,0.203725048790093,0.96390977443609,0.974,0.96390977443609
+dpcoa_c,Dephospho-CoA,33,1,aas aceE acs adhE aroP deoA deoC eamA eutI focA focB guaD lsrG mhpF pta rbsK sdaA sdaB tdcB tdcG tdh tnaA xapA xapB xdhC ydfG ygfQ yiaY yicE yicM yicO yieG yjcD,0.198806458602106,0.96390977443609,0.97,0.96390977443609
+dpcoa_c,Dephospho-CoA,31,1,aceE acs adhE aroP deoA deoD eamA eutI focA focB kbl mhpF mmuM pta sdaA sdaB surE tdcB tdcG tesB tnaA xapA xapB xdhC ydfG ygfQ yicE yicM yicO yieG yjcD,0.194877069405435,0.96390977443609,0.97,0.96390977443609
+dpcoa_c,Dephospho-CoA,29,1,aas aceE acs ade adhE aroP deoA deoD dsdA eamA eutI focA focB kbl lsrG mhpF pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB yicE yicM yicO yieG,0.193543067468407,0.96390977443609,0.97,0.96390977443609
+dpcoa_c,Dephospho-CoA,32,1,aceE ackA acs ade adhE aroP deoC deoD eamA focA focB mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tdh tdk tesB tnaA xapA xapB ydfG yiaY yicE yicM yicO yieG,0.192454080705809,0.96390977443609,0.968,0.96390977443609
+dimp_c,DIMP C10H12N4O7P,20,7,aceE amn deoA deoD eamA eutC focA focB glpF metC poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ydeV ydfG,0.228701432537399,0.981818181818182,0.962,0.962
+gua_c,Guanine,22,9,aceE ackA acs deoC dsdA eamA focA focB guaD lsrF purT sdaA sdaB surE tdcB tdcD tdcG tesB tnaA xdhC ygfQ yjcD,0.0980327825054534,0.960815047021944,1,0.960815047021944
+gua_c,Guanine,23,9,aceE ackA acs adhE deoC dsdA focA focB guaD mhpF purT sdaA sdaB surE tdcB tdcD tdcG tdh tnaA tsx xdhC ydeV yiaY,0.0697381930054404,0.960815047021944,0.996,0.960815047021944
+dimp_c,DIMP C10H12N4O7P,20,7,aceE amn deoC deoD eamA focA focB glpF lsrF metC pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.22831032489456,0.990909090909091,0.96,0.96

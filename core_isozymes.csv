@@ -1,0 +1,22 @@
+reaction,subsystem,n_clause,core_genes,rule
+DURIPP,Nucleotide Salvage Pathway,2,deoD,b4382 or b4384
+ACS,Pyruvate Metabolism,1,acs,b4069
+CYSDS,Cysteine Metabolism,2,tnaA,b3008 or b3708
+TRPAS2,"Tyrosine, Tryptophan, and Phenylalanine Metabolism",1,tnaA,b3708
+PUNP1,Nucleotide Salvage Pathway,1,deoD,b4384
+PUNP2,Nucleotide Salvage Pathway,1,deoD,b4384
+PUNP3,Nucleotide Salvage Pathway,2,deoD xapA,b2407 or b4384
+PUNP5,Nucleotide Salvage Pathway,2,deoD xapA,b2407 or b4384
+PUNP6,Nucleotide Salvage Pathway,2,deoD xapA,b4384 or b2407
+PUNP7,Nucleotide Salvage Pathway,1,xapA,b2407
+SERD_L,Glycine and Serine Metabolism,5,sdaA sdaB tdcB tnaA tdcG,b4471 or b1814 or b2797 or b3708 or b3117
+AMPN,Nucleotide Salvage Pathway,1,amn,b1982
+ACCOAL,Alternate Carbon Metabolism,2,acs,b4069 or b0335
+FORtppi,"Transport, Inner Membrane",2,focA focB,b0904 or b2492
+THRD_L,"Valine, Leucine, and Isoleucine Metabolism",2,tdcB,b3772 or b3117
+PDH,Glycolysis/Gluconeogenesis,1,aceE,b0115 and b0116 and b0114
+FORt2pp,"Transport, Inner Membrane",2,focA focB,b0904 or b2492
+PUNP4,Nucleotide Salvage Pathway,2,deoD xapA,b2407 or b4384
+CYStpp,"Transport, Inner Membrane",2,eamA,b2578 or b1533
+ACSERtpp,"Transport, Inner Membrane",2,eamA,b2578 or b1533
+SERtpp,"Transport, Inner Membrane",1,eamA,b1533

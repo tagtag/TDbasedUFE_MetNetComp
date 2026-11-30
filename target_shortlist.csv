@@ -1,0 +1,682 @@
+target,target_name,n_gene,n_ion,genes,effect,pA,pB,both
+ditp_c,DITP(4-),27,2,aas aceE acs deoA deoD eamA eutI focA focB glpF metC mmuM pta rihC sdaA sdaB tdcB tdcG tnaA xapA xdhC ydfG ygfQ yicE yicO yieG yjcD,0.306839503501035,1,0.992,0.992
+ditp_c,DITP(4-),24,2,aceE ade deoC deoD eamA focA focB glpF glpQ metC poxB rbsK sdaA sdaB tdcB tdcG tnaA ugpQ xapA ydeV ydfG yicE yicO yieG,0.297502057299234,1,0.988,0.988
+ditp_c,DITP(4-),23,2,aas aceE ade deoA deoD eamA focA focB glpF metC mmuM poxB rihC sdaA sdaB tdcB tdcG tnaA xapA ydfG yicE yicO yieG,0.291239877349553,1,0.974,0.974
+ditp_c,DITP(4-),20,2,aas aceE amn deoC deoD eamA focA focB glpF metC mmuM poxB rihC sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.29095497034649,1,0.972,0.972
+dpcoa_c,Dephospho-CoA,28,1,aas aceE acs adhE amn aroP deoC deoD eamA eutI focA focB kbl mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdk tnaA xapA xapB xdhC ydfG yicM,0.231666085151281,0.96390977443609,0.976,0.96390977443609
+dpcoa_c,Dephospho-CoA,31,1,aas aceE acs ade adhE aroP deoC deoD eamA eutI focA focB mhpF pta rbsK sdaA sdaB tdcB tdcG tdh tdk tnaA xapA xapB ydeV ydfG yiaY yicE yicM yicO yieG,0.203725048790093,0.96390977443609,0.974,0.96390977443609
+dpcoa_c,Dephospho-CoA,33,1,aas aceE acs adhE aroP deoA deoC eamA eutI focA focB guaD lsrG mhpF pta rbsK sdaA sdaB tdcB tdcG tdh tnaA xapA xapB xdhC ydfG ygfQ yiaY yicE yicM yicO yieG yjcD,0.198806458602106,0.96390977443609,0.97,0.96390977443609
+dpcoa_c,Dephospho-CoA,31,1,aceE acs adhE aroP deoA deoD eamA eutI focA focB kbl mhpF mmuM pta sdaA sdaB surE tdcB tdcG tesB tnaA xapA xapB xdhC ydfG ygfQ yicE yicM yicO yieG yjcD,0.194877069405435,0.96390977443609,0.97,0.96390977443609
+dpcoa_c,Dephospho-CoA,29,1,aas aceE acs ade adhE aroP deoA deoD dsdA eamA eutI focA focB kbl lsrG mhpF pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB yicE yicM yicO yieG,0.193543067468407,0.96390977443609,0.97,0.96390977443609
+dpcoa_c,Dephospho-CoA,32,1,aceE ackA acs ade adhE aroP deoC deoD eamA focA focB mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tdh tdk tesB tnaA xapA xapB ydfG yiaY yicE yicM yicO yieG,0.192454080705809,0.96390977443609,0.968,0.96390977443609
+dimp_c,DIMP C10H12N4O7P,20,7,aceE amn deoA deoD eamA eutC focA focB glpF metC poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ydeV ydfG,0.228701432537399,0.981818181818182,0.962,0.962
+gua_c,Guanine,22,9,aceE ackA acs deoC dsdA eamA focA focB guaD lsrF purT sdaA sdaB surE tdcB tdcD tdcG tesB tnaA xdhC ygfQ yjcD,0.0980327825054534,0.960815047021944,1,0.960815047021944
+gua_c,Guanine,23,9,aceE ackA acs adhE deoC dsdA focA focB guaD mhpF purT sdaA sdaB surE tdcB tdcD tdcG tdh tnaA tsx xdhC ydeV yiaY,0.0697381930054404,0.960815047021944,0.996,0.960815047021944
+dimp_c,DIMP C10H12N4O7P,20,7,aceE amn deoC deoD eamA focA focB glpF lsrF metC pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.22831032489456,0.990909090909091,0.96,0.96
+dpcoa_c,Dephospho-CoA,29,1,aceE acs ade adhE amn aroP deoA deoD dsdA eamA eutI focA focB glpQ kbl mhpF mmuM pldB pta rbsK sdaA sdaB tdcB tdcG tnaA ugpB xapA xapB yicM,0.171745020340744,0.96390977443609,0.95,0.95
+dimp_c,DIMP C10H12N4O7P,23,7,aceE ade deoC deoD dsdA eamA focA focB glpF lsrG metC pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA yicE yicO yieG,0.194727901235899,0.990909090909091,0.948,0.948
+dpcoa_c,Dephospho-CoA,37,1,aceE acs deoC eamA entF eutI fbp focA focB fsaA fsaB glpF glpX guaD lsrG metC pldA pta sdaA sdaB surE tdcB tdcG tdk tnaA xapB xdhC ydfG yfiK ygfQ yggF yicE yicM yicO yidA yieG yjcD,0.158924551592532,0.96390977443609,0.948,0.948
+dimp_c,DIMP C10H12N4O7P,25,7,aceE ackA acs amn deoC deoD eamA eutC focA focB galP gcd glpF lsrF purT rihC sdaA sdaB tdcB tdcD tdcG tnaA xapA ydfG yliI,0.202227005593638,0.990909090909091,0.946,0.946
+dpcoa_c,Dephospho-CoA,27,1,aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB kbl mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tesB tnaA xapA xapB xdhC yicM,0.17858688453867,0.96390977443609,0.946,0.946
+dpcoa_c,Dephospho-CoA,32,1,aceE acs adhE aroP deoC dsdA eamA eutI focA focB guaD kbl mhpF pldA pta rihC sdaA sdaB tdcB tdcG tdk tnaA xapA xapB xdhC ydeV ygfQ yicE yicM yicO yieG yjcD,0.164806258272403,0.96390977443609,0.944,0.944
+dimp_c,DIMP C10H12N4O7P,21,7,aceE acs adhE amn deoA deoD eutI focA focB kbl mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.230749122281326,0.981818181818182,0.942,0.942
+dha_e,Dihydroxyacetone,7,11,deoC dhaK edd lsrG pfkA pfkB zwf,0.130670982598262,0.989280245022971,0.942,0.942
+dpcoa_c,Dephospho-CoA,29,1,aceE ackA acs adhE amn aroP deoA deoD eamA focA focB mhpF mmuM pldA purT rihC sdaA sdaB tdcB tdcD tdcG tdh tnaA xapA xapB xdhC ydfG yiaY yicM,0.161732516528957,0.972932330827068,0.94,0.94
+fprica_c,5-Formamido-1-(5-phospho-D-ribosyl)imidazole-4-carboxamide,29,5,aceE ackA acs ade adhE deoC deoD eamA focA focB kbl lsrG mhpF purT rihC sdaA sdaB tdcB tdcD tdcG tdk tnaA xapA xapB ydfG yicE yicM yicO yieG,0.171863312535112,0.939577039274924,0.958,0.939577039274924
+dpcoa_c,Dephospho-CoA,28,1,aceE acs ade adhE amn aroP deoA deoD dsdA eamA eutC eutI focA focB glpQ kbl mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB yicM,0.173527485000128,0.96390977443609,0.936,0.936
+gua_c,Guanine,23,9,aceE acs adhE deoC dsdA eutI focA focB guaD lsrF mhpF pta sdaA sdaB surE tdcB tdcG tdh tnaA xdhC ygfQ yiaY yjcD,0.0687740380919357,0.932601880877743,0.992,0.932601880877743
+dpcoa_c,Dephospho-CoA,27,1,aas aceE acs ade adhE amn aroP deoA deoD dsdA eamA eutI focA focB kbl mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB yicM,0.161016223647997,0.96390977443609,0.932,0.932
+ditp_c,DITP(4-),24,2,aceE ackA acs amn deoC deoD eamA fadD focA focB glpF lsrG metC purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA ydfG ydiD,0.225291246172614,1,0.93,0.93
+5aizc_c,5-amino-1-(5-phospho-D-ribosyl)imidazole-4-carboxylate,26,3,aceE acs amn deoA deoD eamA eutI focA focB glpF metC mmuM pta rihC sdaA sdaB tdcB tdcG tesA tnaA xapA xapB ydfG yfiK ygeD yicM,0.192647801397054,0.929098966026588,0.944,0.929098966026588
+5aizc_c,5-amino-1-(5-phospho-D-ribosyl)imidazole-4-carboxylate,27,3,aceE ackA acs amn deoC deoD eamA eutC focA focB glpF metC mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tesA tnaA xapA xapB ydfG yfiK yicM,0.186553062253977,0.929098966026588,0.962,0.929098966026588
+dimp_c,DIMP C10H12N4O7P,21,7,aceE acs adhE amn deoA deoD eutI focA focB kbl mhpF pta rihC sdaA sdaB tdcB tdcG tnaA xapA ydeV ydfG,0.20901542615781,0.981818181818182,0.926,0.926
+fprica_c,5-Formamido-1-(5-phospho-D-ribosyl)imidazole-4-carboxamide,24,5,aceE acs adhE amn deoA deoD eamA eutI focA focB kbl mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB ydfG yicM,0.171454138665155,0.933534743202417,0.926,0.926
+btn_c,Biotin,29,3,aceE ackA acs adhE amn aroP deoA deoD eamA focA focB gcl mhpF mmuM pldA purT rbsK sdaA sdaB tdcB tdcD tdcG tdh tnaA xapA xapB ydfG yiaY yicM,0.111743576863467,0.923896499238965,0.998,0.923896499238965
+btn_c,Biotin,29,3,aceE ackA acs adhE amn aroP deoA deoD eamA focA focB gcl mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tdh tesB tnaA xapA xapB ydfG yiaY yicM,0.111259082841184,0.923896499238965,0.998,0.923896499238965
+btn_c,Biotin,28,3,aceE ackA acs adhE amn aroP deoA deoD dsdA eamA focA focB gcl kbl mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tesB tnaA xapA xapB yicM,0.100429586076985,0.923896499238965,0.984,0.923896499238965
+btn_c,Biotin,29,3,aas aceE acs adhE amn aroP deoC deoD dsdA eamA eutI focA focB gcl mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdh tdk tnaA xapA xapB yiaY yicM,0.0937867009380273,0.923896499238965,0.992,0.923896499238965
+btn_c,Biotin,28,3,aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB gcl mhpF mmuM pldA pta rihC sdaA sdaB tdcB tdcG tdh tnaA xapA xapB yiaY yicM,0.0823761762658888,0.923896499238965,0.976,0.923896499238965
+btn_c,Biotin,33,3,aceE ackA acs adhE amn aroP deoA deoC deoD dsdA eamA focA focB gcl guaD kbl mhpF mmuM purT rihC sdaA sdaB surE tdcB tdcD tdcG tesB tnaA xapB xdhC ygfQ yicM yjcD,0.0805801454901706,0.923896499238965,0.98,0.923896499238965
+dpcoa_c,Dephospho-CoA,28,1,aceE acs adhE allD amn aroP deoA deoD dsdA eamA eutI focA focB gcl kbl mhpF mmuM pldA pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB yicM,0.157634727483204,0.96390977443609,0.922,0.922
+rhcys_c,S-Ribosyl-L-homocysteine,25,3,aceE acs amn deoC deoD eamA eutC eutI focA focB glpF luxS metC pta rihC sdaA sdaB tdcB tdcG tesB tnaA xapA xapB ydfG yicM,0.174079025510274,0.9185667752443,0.974,0.9185667752443
+rhcys_c,S-Ribosyl-L-homocysteine,31,3,aas aceE acs adhE amn aroP deoA deoD eamA eutI focA focB garR glxR hyi kbl lldP luxS mhpF pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB ydfG yghK yicM,0.169270839587105,0.9185667752443,0.98,0.9185667752443
+rhcys_c,S-Ribosyl-L-homocysteine,31,3,aas aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB garR glxR hyi kbl lldP luxS mhpF pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB yghK yicM,0.142380602829041,0.9185667752443,0.966,0.9185667752443
+rhcys_c,S-Ribosyl-L-homocysteine,31,3,aceE adhE aldB amn aroP deoA deoD dsdA eamA focA focB kbl luxS metC mhpF poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB ybbO yeaS yghA yicM yjeH yjgB yqhD,0.134478780951296,0.9185667752443,0.948,0.9185667752443
+rhcys_c,S-Ribosyl-L-homocysteine,35,3,aceE ackA acs adhE amn aroP deoC deoD eamA focA focB garR glxR hyi lldP luxS mhpF pldB purT rbsK sdaA sdaB tdcB tdcD tdcG tdh tdk tesB tnaA xapA xapB ydfG yghK yiaY yicM,0.133937608902313,0.9185667752443,0.962,0.9185667752443
+dpcoa_c,Dephospho-CoA,30,1,aceE ackA acs ade adhE amn aroP deoC deoD dsdA eamA focA focB glpQ kbl mhpF mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tdk tnaA ugpQ xapA xapB yicM,0.151261474425651,0.972932330827068,0.918,0.918
+accoa_c,Acetyl-CoA,37,1,aceE ackA acs amn aroP deoA deoD dsdA eamA entE focA focB gcl glpF gshB lldP metC mmuM mtr pldA purT rihC sdaA sdaB tdcB tdcD tdcG tnaA tnaB xapA xapB yddG yeaS yfiK yghK yicM yjeH,0.131959264545396,0.980769230769231,0.918,0.918
+dcamp_c,"N6-(1,2-Dicarboxyethyl)-AMP",27,2,aceE ackA acs adhE amn aroP deoA deoD dsdA eamA focA focB kbl mhpF mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tesB tnaA xapA xapB yicM,0.143486960109906,0.937406855439642,0.916,0.916
+dgsn_c,Deoxyguanosine,26,13,aceE ackA acs ade deoC deoD eamA focA focB glpF lsrG pldB purT rihC sdaA sdaB tdcB tdcD tdcG tesA tnaA xapA ydfG yicE yicO yieG,0.121760792118917,0.915857605177994,0.996,0.915857605177994
+dgsn_c,Deoxyguanosine,21,13,aceE acs adhE amn deoA deoD eutI focA focB kbl lsrF mhpF pta rihC sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.118979259104658,0.915857605177994,0.99,0.915857605177994
+dgsn_c,Deoxyguanosine,23,13,aceE acs amn deoC deoD dsdA eamA eutI focA focB glpF glpQ lsrG pldB pta rbsK sdaA sdaB tdcB tdcG tnaA ugpB xapA,0.10574889395218,0.915857605177994,0.992,0.915857605177994
+dgsn_c,Deoxyguanosine,25,13,aceE deoC deoD dsdA eamA focA focB glpF lsrF metC pldA poxB rihC sdaA sdaB tdcB tdcG tnaA xapA xdhC ygfQ yicE yicO yieG yjcD,0.104802593331095,0.915857605177994,0.988,0.915857605177994
+dgsn_c,Deoxyguanosine,25,13,aceE adhE aldB amn deoC deoD dsdA focA focB kbl lsrF metC mhpF poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ybbO yghA yjgB yqhD,0.0969739993467519,0.915857605177994,0.978,0.915857605177994
+dgsn_c,Deoxyguanosine,22,13,aceE acs amn deoC deoD dsdA eamA eutI fadD focA focB glpF lsrG pta rihC sdaA sdaB tdcB tdcG tnaA xapA ydiD,0.0769231517058401,0.915857605177994,0.932,0.915857605177994
+adn_p,Adenosine,26,13,aas aceE acs amn deoA deoD dsdA eamA eutI focA focB glpF lsrF metC pta rihC sdaA sdaB surE tdcB tdcG tnaA tsx xapA xdhC yicM,0.0716073545844008,0.915857605177994,0.916,0.915857605177994
+dha_e,Dihydroxyacetone,12,11,deoA deoD dhaK gcd gpt gsk hpt lsrG pfkA pfkB ybhE yliI,0.0851363468189642,0.98468606431853,0.914,0.914
+rhcys_c,S-Ribosyl-L-homocysteine,25,3,aceE acs amn deoA deoD eamA eutI fadE focA focB glpF luxS metC pta rihC sdaA sdaB tdcB tdcG tesB tnaA xapA xapB ydfG yicM,0.125699319511925,0.9185667752443,0.912,0.912
+dpcoa_c,Dephospho-CoA,28,1,aceE ackA acs adhE amn aroP deoA deoD dsdA eamA focA focB kbl mhpF mmuM pldA purT rihC sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB xdhC yicM,0.149150075102777,0.972932330827068,0.908,0.908
+btn_c,Biotin,29,3,aceE ackA acs adhE amn aroP deoC deoD eamA focA focB gcl kbl mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tdk tesB tnaA xapA xapB ydfG yicM,0.114717011494765,0.904109589041096,0.998,0.904109589041096
+urdglyc_c,(-)-Ureidoglycolate,20,6,aceE acs adhE allA deoC eutI focA focB kbl lsrG mhpF pta sdaA sdaB tdcB tdcG tnaA ybbW ybcF ydfG,0.142223004696992,0.909361069836553,0.902,0.902
+2ohph_c,2-Octaprenyl-6-hydroxyphenol,10,1,abgT aroP entC gnd menF pheP talA talB tyrP yddG,0.253402346759783,0.991111111111111,0.9,0.9
+gua_e,Guanine,20,9,aceE deoC dsdA eamA focA focB glpT guaD lsrF metC pldB poxB sdaA sdaB surE tdcB tdcG tnaA ugpB xdhC,0.092234438633314,0.898119122257053,0.998,0.898119122257053
+dcamp_c,"N6-(1,2-Dicarboxyethyl)-AMP",25,2,aceE acs amn deoA deoD dsdA eamA eutI focA focB glpF metC mmuM pldB pta rbsK sdaA sdaB tdcB tdcG tesA tnaA xapA xapB yicM,0.143588773346124,0.940387481371088,0.896,0.896
+ins_p,Inosine,25,9,aceE acs amn deoA deoD eamA eutI focA focB glpF metC mmuM pldB pta rihC sdaA sdaB surE tdcB tdcG tesB tnaA tsx xapA ydfG,0.109736217996365,0.894419306184012,0.954,0.894419306184012
+ins_c,Inosine,24,9,aas aceE acs amn deoA deoD eamA eutI focA focB glpF metC pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB xdhC ydeV ydfG,0.106116047591206,0.894419306184012,0.964,0.894419306184012
+ins_c,Inosine,24,9,aceE acs adhE amn deoA deoD eamA eutI focA focB kbl lsrG mhpF pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB xdhC ydfG,0.100889647124753,0.894419306184012,0.95,0.894419306184012
+dcamp_c,"N6-(1,2-Dicarboxyethyl)-AMP",29,2,aceE acs amn deoC deoD dsdA eamA eutI focA focB glpF guaD metC mmuM pldB pta rbsK sdaA sdaB surE tdcB tdcG tesA tnaA xapB xdhC ygfQ yicM yjcD,0.128557960309903,0.940387481371088,0.892,0.892
+rhcys_c,S-Ribosyl-L-homocysteine,31,3,aas aceE acs adhE amn aroP deoC deoD dsdA eamA eutI focA focB gcl lldP luxS mhpF pta rbsK sdaA sdaB tdcB tdcG tdh tdk tnaA xapA xapB yghK yiaY yicM,0.0999012650228193,0.9185667752443,0.892,0.892
+ins_e,Inosine,26,9,aceE acs amn deoC deoD eamA eutI focA focB glpF guaD metC pldA pta rbsK sdaA sdaB surE tdcB tdcG tnaA xdhC ydeV ydfG ygfQ yjcD,0.0976376664414875,0.888386123680241,0.926,0.888386123680241
+ins_p,Inosine,30,9,aceE allC amn deoA deoD dsdA eamA eutC fbp focA focB fsaA fsaB glpF glpX metC poxB rihC sdaA sdaB tdcB tdcG tnaA tsx xapA xapB ybbW ydeV yggF yidA,0.0858827676664955,0.888386123680241,0.942,0.888386123680241
+ditp_c,DITP(4-),21,2,aceE amn deoC deoD dsdA eamA focA focB glpF lsrF metC pldB poxB rbsK sdaA sdaB tdcB tdcG tesB tnaA xapA,0.200645911897763,1,0.884,0.884
+rhcys_c,S-Ribosyl-L-homocysteine,27,3,aceE ackA acs amn deoC deoD eamA fadB focA focB glpF luxS metC purT rbsK sdaA sdaB tdcB tdcD tdcG tesB tnaA xapA xapB ydfG yfcX yicM,0.138251973948485,0.882736156351792,0.946,0.882736156351792
+adn_c,Adenosine,27,13,aceE acs ade deoC deoD eamA eutI focA focB glpF lsrG metC pldA pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB ydfG yicE yicM yicO yieG,0.116168992131981,0.881877022653722,0.998,0.881877022653722
+dgsn_c,Deoxyguanosine,25,13,aceE acs ade adhE deoC deoD eutI focA focB lsrG mhpF pta rbsK sdaA sdaB tdcB tdcG tdh tnaA xapA ydfG yiaY yicE yicO yieG,0.114244723988094,0.881877022653722,0.99,0.881877022653722
+adn_e,Adenosine,24,13,aas aceE acs amn deoC deoD eamA eutI focA focB glpF metC mmuM pta rbsK sdaA sdaB surE tdcB tdcG tnaA xapA ydfG yicM,0.110410469107371,0.881877022653722,0.996,0.881877022653722
+dgsn_c,Deoxyguanosine,20,13,aceE amn deoA deoD eamA focA focB glpF lsrG metC pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.10988618364384,0.881877022653722,0.982,0.881877022653722
+adn_e,Adenosine,28,13,aceE amn deoC deoD eamA fbp focA focB fsaA fsaB glpF glpX metC mmuM poxB rihC sdaA sdaB surE tdcB tdcG tesB tnaA xapA ydfG yggF yicM yidA,0.107414276287518,0.881877022653722,0.996,0.881877022653722
+dgsn_c,Deoxyguanosine,23,13,aceE ade deoA deoD dsdA eamA eutC focA focB glpF lsrF metC poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA yicE yicO yieG,0.101054580007952,0.881877022653722,0.988,0.881877022653722
+dgsn_c,Deoxyguanosine,25,13,aceE acs ade deoA deoD dsdA eamA eutI focA focB glpF lsrF pldB pta rbsK sdaA sdaB tdcB tdcG tesA tnaA xapA yicE yicO yieG,0.0928293073635823,0.881877022653722,0.972,0.881877022653722
+dgsn_c,Deoxyguanosine,24,13,aceE deoC dsdA eamA eutC focA focB glpF guaD metC mmuM poxB sdaA sdaB surE tdcB tdcG tnaA xdhC ygfQ yicE yicO yieG yjcD,0.0708755970331129,0.881877022653722,0.926,0.881877022653722
+dgsn_c,Deoxyguanosine,22,13,aceE acs adhE amn deoA deoD eutI focA focB lsrF mhpF pta rbsK sdaA sdaB tdcB tdcG tdh tnaA xapA ydfG yiaY,0.10796955943729,0.880258899676375,0.986,0.880258899676375
+dgsn_c,Deoxyguanosine,26,13,aceE ackA acs adhE amn deoC deoD focA focB guaD kbl lsrF mhpF purT rihC sdaA sdaB surE tdcB tdcD tdcG tnaA xdhC ydfG ygfQ yjcD,0.105968879067461,0.880258899676375,0.984,0.880258899676375
+dgsn_c,Deoxyguanosine,24,13,aceE ade deoA deoD dsdA eamA focA focB glpF lsrF metC pldB poxB rihC sdaA sdaB tdcB tdcG tesB tnaA xapA yicE yicO yieG,0.104120488394206,0.880258899676375,0.988,0.880258899676375
+dgsn_c,Deoxyguanosine,20,13,aceE amn deoC deoD dsdA eamA focA focB glpF metC pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ydeV,0.0941574990705122,0.880258899676375,0.97,0.880258899676375
+adn_c,Adenosine,31,13,aceE ackA acs deoC dsdA eamA focA focB glpF glpQ guaD lsrF metC pldB purT sdaA sdaB surE tdcB tdcD tdcG tnaA tsx ugpB xdhC ygfQ yicE yicM yicO yieG yjcD,0.0791681070613901,0.880258899676375,0.966,0.880258899676375
+dgsn_c,Deoxyguanosine,24,13,aceE deoC dsdA eamA focA focB glpF guaD lsrF metC pldA poxB sdaA sdaB surE tdcB tdcG tnaA xdhC ygfQ yicE yicO yieG yjcD,0.0691761358013473,0.880258899676375,0.922,0.880258899676375
+adn_e,Adenosine,27,13,aceE ackA acs ade amn deoA deoD dsdA eamA focA focB glpF lsrG metC pldB purT rbsK sdaA sdaB surE tdcB tdcD tdcG tesB tnaA xapA yicM,0.0780291220930945,0.878640776699029,0.97,0.878640776699029
+rhcys_c,S-Ribosyl-L-homocysteine,25,3,aas aceE acs amn deoA deoD dsdA eamA eutI focA focB fre glpF luxS metC pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB yicM,0.101105878260077,0.9185667752443,0.876,0.876
+dgsn_c,Deoxyguanosine,23,13,aceE ackA acs amn deoA deoD eamA focA focB glpF lsrG purT rbsK sdaA sdaB tdcB tdcD tdcG tesA tnaA ugpQ xapA ydfG,0.104210606209615,0.875404530744337,0.99,0.875404530744337
+adn_e,Adenosine,31,13,aceE acs adhE amn deoC deoD eamA eutI focA focB glpF glpT guaD metC mhpF mmuM pta rihC sdaA sdaB surE tdcB tdcG tnaA ugpB ugpQ xdhC ydfG ygfQ yicM yjcD,0.0875028219668698,0.875404530744337,0.978,0.875404530744337
+dgsn_c,Deoxyguanosine,23,13,aceE acs adhE amn deoD dsdA eamA eutI focA focB glpF mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tnaA udp xapA ygeD,0.0821081695196314,0.875404530744337,0.966,0.875404530744337
+dcamp_c,"N6-(1,2-Dicarboxyethyl)-AMP",26,2,aceE ackA acs amn deoC deoD dsdA eamA focA focB glpF metC mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tesA tnaA xapA xapB ygeD yicM,0.145349751459337,0.937406855439642,0.874,0.874
+ahcys_c,S-Adenosyl-L-homocysteine,30,2,aceE acs adhE amn aroP deoA deoD eamA eutI focA focB gcl kbl lldP luxS mhpF pta rbsK sdaA sdaB tdcB tdcG tesA tnaA xapA xapB ydfG ygeD yghK yicM,0.130642381532678,0.886056971514243,0.874,0.874
+dimp_c,DIMP C10H12N4O7P,21,7,aceE amn deoA deoD dsdA eamA focA focB glpF lsrG metC poxB rihC sdaA sdaB tdcB tdcG tesA tnaA ugpQ xapA,0.158381745389551,0.974242424242424,0.87,0.87
+urdglyc_c,(-)-Ureidoglycolate,24,6,aceE adhE aldB allA deoD fbp focA focB fsaA fsaB glpX mhpF poxB tdh xapA ybbO ybbW ybcF yggF yghA yiaY yidA yjgB yqhD,0.124775093002387,0.925705794947994,0.87,0.87
+atp_c,ATP C10H12N5O13P3,26,7,aceE acs amn deoC deoD eamA eutI focA focB glpF metC mmuM pta rbsK sdaA sdaB surE tdcB tdcG tesA tnaA tsx ugpQ xapA ydfG yicM,0.106670602690004,0.869291338582677,0.9,0.869291338582677
+rhcys_c,S-Ribosyl-L-homocysteine,39,3,aceE acs adhE amn aroP deoA deoD eamA eutI focA focB garR glxR gpt gsk guaD hpt hyi kbl lldP luxS mhpF pta rbsK sdaA sdaB surE tdcB tdcG tesA tnaA ugpQ xapB xdhC ydfG ygfQ yghK yicM yjcD,0.0862451024266448,0.863192182410424,0.89,0.863192182410424
+ins_e,Inosine,25,9,aceE acs amn deoA deoD eamA eutI focA focB glpF lsrG metC nuoE pldA pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB ydfG ylbA,0.107740880777148,0.862745098039216,0.952,0.862745098039216
+ins_c,Inosine,24,9,aceE acs amn deoA deoD dsdA eamA eutC eutI focA focB glpF metC mmuM pta rbsK sdaA sdaB tdcB tdcG tesB tnaA xapA xapB,0.100765744346857,0.862745098039216,0.95,0.862745098039216
+ins_e,Inosine,26,9,aas aceE ackA acs amn deoA deoD eamA focA focB glpF metC purT rbsK sdaA sdaB surE tdcB tdcD tdcG tnaA xapA ybbW ydeV ydfG ylbA,0.100104381878546,0.862745098039216,0.932,0.862745098039216
+ins_e,Inosine,25,9,aceE acs amn deoA deoD dsdA eamA eutI focA focB glpF lsrF metC pta rbsK sdaA sdaB surE tdcB tdcG tesB tnaA ugpQ xapA xdhC,0.081664370092113,0.862745098039216,0.91,0.862745098039216
+db4p_c,"3,4-dihydroxy-2-butanone 4-phosphate",15,1,acs eda eutI gabD gnd maeB mmuM pflB pflC pntB pta serC tdcE yneI yniC,0.127312314263533,0.861356932153392,0.968,0.861356932153392
+dgsn_c,Deoxyguanosine,33,13,aas aceE acs ahpF amn deoA deoD eamA eutI focA focB fre glcF kefF ldhA mdh ndh nuoE pntB pta rihC sdaA sdaB tdcB tdcG tnaA wrbA xapA ydeV ydfG ygaF yieF yniC,0.0979840303594023,0.86084142394822,0.994,0.86084142394822
+dha_e,Dihydroxyacetone,8,11,deoC dhaK gcd lsrG pfkA pfkB yliI zwf,0.0791463121466972,0.998468606431853,0.86,0.86
+accoa_c,Acetyl-CoA,42,1,aceE acs adhE amn aroP deoC deoD dsdA eamA eutC eutI focA focB gcl guaD kbl lldP mhpF mmuM mtr pta rbsK sdaA sdaB surE tdcB tdcG tdk tesB tnaA tnaB tolC xapB xdhC yddG yeaS ygfQ yghK ygiN yicM yjcD yjeH,0.0972518951189224,0.980769230769231,0.856,0.856
+dha_e,Dihydroxyacetone,9,11,deoA deoD dhaK eda mmuM pfkA pfkB xapA zwf,0.0862366259767656,0.963246554364472,0.856,0.856
+gtp_c,GTP C10H12N5O14P3,29,2,aceE acs amn deoC deoD dsdA eamA eutI focA focB fre glpF guaD metC mmuM pta rihC sdaA sdaB surE tdcB tdcG tesB tnaA tsx xdhC ygfQ yicM yjcD,0.113050822366846,0.935007385524372,0.852,0.852
+dgtp_c,DGTP C10H12N5O13P3,26,7,aceE deoA deoD dsdA eamA focA focB glpF lsrG metC pldB poxB rihC sdaA sdaB tdcB tdcG tesA tnaA xapA xdhC ygfQ yicE yicO yieG yjcD,0.0882805902103071,0.864566929133858,0.852,0.852
+rhcys_c,S-Ribosyl-L-homocysteine,24,3,aceE acs amn deoA deoD dsdA eamA eutI focA focB glpF luxS metC pldA pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB yicM,0.104418687147538,0.9185667752443,0.85,0.85
+btn_c,Biotin,34,3,aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB gcl gpt gsk guaD hpt kbl mhpF mmuM pldA pta rbsK sdaA sdaB surE tdcB tdcG tnaA xapB xdhC ygfQ yicM yjcD,0.0341013275166374,0.990867579908676,0.846,0.846
+btn_c,Biotin,33,3,aas aceE ackA acs adhE amn aroP deoC deoD eamA focA focB gcl guaD kbl mhpF mmuM purT rihC sdaA sdaB surE tdcB tdcD tdcG tdk tnaA xapB xdhC ydfG ygfQ yicM yjcD,0.0813784262733367,0.838660578386606,0.98,0.838660578386606
+btn_c,Biotin,28,3,aceE acs adhE amn aroP deoA deoD eamA eutI focA focB gcl mhpF mmuM pldA pta rihC sdaA sdaB tdcB tdcG tdh tnaA xapA xapB ydfG yiaY yicM,0.0801181651652042,0.838660578386606,0.974,0.838660578386606
+btn_c,Biotin,25,3,aceE acs amn deoA deoD dsdA eamA eutI focA focB glpF metC mmuM pldA pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB yfiK yicM,0.0799823560302881,0.838660578386606,0.98,0.838660578386606
+gua_c,Guanine,22,9,aas aceE ackA acs deoC dsdA eamA focA focB guaD mmuM purT sdaA sdaB surE tdcB tdcD tdcG tnaA xdhC ygfQ yjcD,0.08554315569975,0.838557993730408,1,0.838557993730408
+gua_e,Guanine,18,9,aceE deoC dsdA eamA focA focB guaD metC pldA poxB sdaA sdaB surE tdcB tdcG tnaA xdhC ydeV,0.0652959755621728,0.838557993730408,0.966,0.838557993730408
+gua_c,Guanine,21,9,aceE deoA deoD focA focB gpt gsk guaD hpt metC poxB sdaA sdaB tdcB tdcG tesB tnaA xdhC ydfG ygfQ yjcD,0.0445011299140432,0.838557993730408,0.948,0.838557993730408
+dha_e,Dihydroxyacetone,7,11,deoC dhaK edd lsrF pfkA pfkB zwf,0.081976669883867,0.998468606431853,0.836,0.836
+gua_p,Guanine,21,9,aas aceE ackA acs deoC dsdA eamA focA focB guaD mmuM purT sdaA sdaB surE tdcB tdcD tdcG tnaA tsx xdhC,0.0828179001393214,0.832288401253918,0.994,0.832288401253918
+gua_p,Guanine,20,9,aceE deoC dsdA eamA fadD focA focB guaD lsrF metC poxB sdaA sdaB surE tdcB tdcG tnaA tsx xdhC ydiD,0.0536995665902264,0.832288401253918,0.964,0.832288401253918
+gtp_c,GTP C10H12N5O14P3,27,2,aceE ackA acs ade amn deoA deoD dsdA eamA focA focB glpF lsrF metC purT rihC sdaA sdaB tdcB tdcD tdcG tesA tnaA xapA xapB ygeD yicM,0.0992694086594309,0.899556868537666,0.828,0.828
+glx_c,Glyoxylate,19,4,aceE ackA acs allD deoC focA focB garK glxK purT sdaA sdaB tdcB tdcD tdcG tesB tnaA ydeV ydfG,0.13246262548032,0.827941176470588,0.998,0.827941176470588
+ins_e,Inosine,24,9,aceE acs amn deoC deoD eamA eutI fadE focA focB glpF metC mmuM pta rihC sdaA sdaB tdcB tdcG tesB tnaA xapA xapB ydfG,0.107423884661564,0.826546003016591,0.972,0.826546003016591
+accoa_c,Acetyl-CoA,54,1,acs adhE adhP ahpF amn aroP deoA deoD dsdA eamA eutI fieF focA focB fre fucO garR glcF gldA glxR gpmI hyi kefF ldhA lldP mdh mhpF mmuM mtr ndh nuoE pgm pldA pntB pta rbsK sdaA sdaB serA speE tdcB tdcG tnaA tnaB tsx wrbA xapA xapB ycdK yddG yeaS yghK yieF yjeH,0.0685749976676739,0.982248520710059,0.822,0.822
+dha_e,Dihydroxyacetone,7,11,deoC dhaK edd gnd pfkA pfkB ydeV,0.074148880830697,0.98468606431853,0.82,0.82
+acald_e,Acetaldehyde,9,1,adhE aldB kbl mhpF serB ybbO yghA yjgB yqhD,0.0955766935937185,0.819259259259259,0.864,0.819259259259259
+ppgpp_c,"Guanosine 3',5'-bis(diphosphate)",30,4,aceE acs ade adhE aroP deoC deoD dsdA eamA eutI focA focB kbl lsrF mhpF pta rihC sdaA sdaB tdcB tdcG tdk tnaA ugpQ xapA xapB yicE yicM yicO yieG,0.0893377982473214,0.818045112781955,0.824,0.818045112781955
+urdglyc_c,(-)-Ureidoglycolate,19,6,aceE acs adhE deoC eutI fbp focA focB fsaA fsaB gcl glpX kbl mhpF pta ybbW ybcF yggF yidA,0.115184666158163,0.906389301634472,0.818,0.818
+adn_p,Adenosine,26,13,aceE acs amn deoC deoD dsdA eamA eutC eutI focA focB glpF metC mmuM pta rbsK sdaA sdaB surE tdcB tdcG tesA tnaA tsx xapA yicM,0.0802944493107759,0.817152103559871,0.944,0.817152103559871
+dgsn_c,Deoxyguanosine,25,13,aceE adhE aldB amn deoA deoD fbp focA focB fsaA fsaB glpX mhpF poxB rbsK tdh xapA ybbO ydeV yggF yghA yiaY yidA yjgB yqhD,0.0680928976221405,0.817152103559871,0.922,0.817152103559871
+btn_c,Biotin,28,3,aceE acs adhE amn aroP deoA deoD eamA eutI focA focB gcl mhpF mmuM pldA pta rbsK sdaA sdaB tdcB tdcG tdh tnaA xapA xapB ydfG yiaY yicM,0.0753067164799455,0.815829528158295,0.964,0.815829528158295
+gua_c,Guanine,22,9,aceE ackA acs deoC eamA focA focB guaD lsrG purT sdaA sdaB surE tdcB tdcD tdcG tesB tnaA xdhC ydfG ygfQ yjcD,0.0874356992693644,0.815047021943574,1,0.815047021943574
+gua_e,Guanine,19,9,aceE acs deoC dsdA eamA eutC eutI focA focB guaD lsrF pta sdaA sdaB surE tdcB tdcG tnaA xdhC,0.0766037161940349,0.815047021943574,0.992,0.815047021943574
+gua_c,Guanine,23,9,aceE acs adhE deoC eutI focA focB guaD lsrF mhpF pta sdaA sdaB surE tdcB tdcG tdh tnaA xdhC ydfG ygfQ yiaY yjcD,0.0749942617279624,0.815047021943574,1,0.815047021943574
+gua_e,Guanine,19,9,aceE acs deoC dsdA eamA eutI focA focB guaD pldA pta sdaA sdaB surE tdcB tdcG tnaA xdhC ydeV,0.0611781523914755,0.815047021943574,0.982,0.815047021943574
+gua_c,Guanine,21,9,aceE deoC dsdA eamA fadD focA focB guaD lsrG metC poxB sdaA sdaB surE tdcB tdcG tnaA xdhC ydiD ygfQ yjcD,0.0400268514024145,0.815047021943574,0.924,0.815047021943574
+imacp_c,3-(Imidazol-4-yl)-2-oxopropyl phosphate,34,1,aceE ade adhE aldB aroP deoA deoD dsdA eamA focA focB kbl metC mhpF poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB ybbO ydeV yeaS yghA yicE yicM yicO yieG yjeH yjgB yqhD,0.082827629836449,0.814432989690722,0.946,0.814432989690722
+imacp_c,3-(Imidazol-4-yl)-2-oxopropyl phosphate,30,1,aas aceE acs ade adhE aroP deoC deoD dsdA eamA eutI focA focB kbl lsrG mhpF pta rbsK sdaA sdaB tdcB tdcG tdk tnaA xapA xapB yicE yicM yicO yieG,0.0943832959402418,0.812960235640648,0.96,0.812960235640648
+btn_c,Biotin,28,3,aas aceE acs adhE amn aroP deoA deoD eamA eutI focA focB gcl mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdh tnaA xapA xapB ydfG yiaY yicM,0.0742357422275657,0.812785388127854,0.964,0.812785388127854
+btn_c,Biotin,26,3,aas aceE acs amn deoA deoD dsdA eamA eutI focA focB fre glpF metC mmuM pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB yfiK yicM,0.0597189771374153,0.812785388127854,0.912,0.812785388127854
+dgsn_c,Deoxyguanosine,25,13,aceE adhE aldB amn deoA deoD focA focB kbl metC mhpF poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ybbO ydeV ydfG yghA yjgB yqhD,0.0923433774698688,0.810679611650486,0.972,0.810679611650486
+dgtp_c,DGTP C10H12N5O13P3,23,7,aceE ade deoC deoD eamA focA focB glpF lsrG metC pldA poxB rihC sdaA sdaB tdcB tdcG tnaA xapA ydfG yicE yicO yieG,0.0914364389974123,0.809448818897638,0.878,0.809448818897638
+dgtp_c,DGTP C10H12N5O13P3,20,7,aceE amn deoA deoD eamA focA focB glpF metC pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ydeV ydfG,0.0726417951410256,0.809448818897638,0.828,0.809448818897638
+atp_c,ATP C10H12N5O13P3,29,7,aceE acs amn deoC deoD eamA eutI focA focB glpF glpQ guaD metC mmuM pta rbsK sdaA sdaB surE tdcB tdcG tnaA ugpQ xapB xdhC ydfG ygfQ yicM yjcD,0.0816610142785614,0.807874015748032,0.894,0.807874015748032
+accoa_c,Acetyl-CoA,40,1,aceE acs adhE amn aroP deoC deoD eamA entA eutI focA focB gcl guaD kbl lldP mhpF mmuM mtr pldA pta rbsK sdaA sdaB surE tdcB tdcG tdk tnaA tnaB xapB xdhC yddG ydfG yeaS ygfQ yghK yicM yjcD yjeH,0.0785574001626269,0.980769230769231,0.806,0.806
+btn_c,Biotin,30,3,aceE ackA acs adhE amn aroP deoA deoD eamA focA focB garR glxR hyi kbl mhpF mmuM pldA purT rihC sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB ydfG yicM,0.0793408797704541,0.802130898021309,0.982,0.802130898021309
+btn_c,Biotin,28,3,aceE ackA acs amn deoA deoD eamA eutC focA focB glpF metC mmuM purT rihC sdaA sdaB surE tdcB tdcD tdcG tesB tnaA tsx xapA ydfG yfiK yicM,0.0789725845575594,0.802130898021309,0.972,0.802130898021309
+btn_c,Biotin,27,3,aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB gcl kbl mhpF mmuM pldA pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB yicM,0.0627445581185088,0.802130898021309,0.934,0.802130898021309
+btn_c,Biotin,33,3,aceE adhE aldB amn aroP deoC deoD dsdA eamA focA focB kbl metC mhpF mmuM nuoE poxB rihC sdaA sdaB tdcB tdcG tdk tnaA xapA xapB ybbO yeaS yghA yicM yjeH yjgB yqhD,0.062724904579148,0.802130898021309,0.964,0.802130898021309
+btn_c,Biotin,33,3,aas aceE acs adhE amn aroP deoC deoD eamA eutI focA focB gcl guaD mhpF mmuM pta rbsK sdaA sdaB surE tdcB tdcG tdh tdk tnaA xapB xdhC ydfG ygfQ yiaY yicM yjcD,0.0574697314935971,0.802130898021309,0.948,0.802130898021309
+aps_c,Adenosine 5'-phosphosulfate,25,8,aceE acs amn deoA deoD dsdA eamA eutI focA focB glpF glpQ metC mmuM pta rihC sdaA sdaB tdcB tdcG tnaA ugpQ xapA xapB yicM,0.0644192783122807,0.803951367781155,0.802,0.802
+gua_c,Guanine,20,9,aas aceE deoC dsdA eamA focA focB guaD lsrG metC poxB sdaA sdaB surE tdcB tdcG tnaA xdhC ygfQ yjcD,0.0582378067735822,0.796238244514107,0.972,0.796238244514107
+datp_c,DATP C10H12N5O12P3,24,1,aceE acs amn deoC deoD dsdA eamA eutI focA focB glpF glpQ metC mmuM pta rbsK sdaA sdaB tdcB tdcG tnaA ugpB xapA ygeD,0.0840949989123836,0.794117647058824,0.914,0.794117647058824
+acald_e,Acetaldehyde,10,1,adhE aldB mhpF serA tdh ybbO yghA yiaY yjgB yqhD,0.0713845957479548,0.834074074074074,0.792,0.792
+hxan_c,Hypoxanthine,22,8,aceE acs cmk deoA deoD eutI focA focB gpt gsk guaD hpt pta sdaA sdaB tdcB tdcG tnaA xdhC ydfG ygfQ yjcD,0.0175365240089518,0.913821138211382,0.792,0.792
+datp_c,DATP C10H12N5O12P3,21,1,aceE amn deoA deoD dsdA eamA focA focB glpF glpQ lsrG metC poxB rihC sdaA sdaB tdcB tdcG tnaA ugpQ xapA,0.0597558655158144,0.791021671826625,0.814,0.791021671826625
+gua_c,Guanine,22,9,aceE ackA acs deoC eamA eutC focA focB guaD purT sdaA sdaB surE tdcB tdcD tdcG tnaA xdhC ydeV ydfG ygfQ yjcD,0.0805147733685173,0.789968652037618,1,0.789968652037618
+gua_c,Guanine,20,9,aceE deoC dsdA eamA eutC focA focB guaD metC mmuM poxB sdaA sdaB surE tdcB tdcG tnaA xdhC ygfQ yjcD,0.0627471670691033,0.789968652037618,0.974,0.789968652037618
+gua_p,Guanine,21,9,aceE acs deoA deoD eutI focA focB gpt gsk guaD hpt pldB pta sdaA sdaB tdcB tdcG tnaA tsx xdhC ydfG,0.0421861969805264,0.789968652037618,0.936,0.789968652037618
+ins_e,Inosine,24,9,aas aceE ackA acs amn deoA deoD dsdA eamA focA focB glpF metC mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB,0.0850532924155427,0.782805429864253,0.904,0.782805429864253
+6hmhpt_c,6-hydroxymethyl dihydropterin,22,3,aas aceE acs amn deoA deoD eamA eutI focA focB glpF metC mmuM pta rbsK sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.105549118844068,0.795918367346939,0.782,0.782
+dha_e,Dihydroxyacetone,8,11,deoC dhaK gcd mmuM pfkA pfkB yliI zwf,0.0592830575353072,0.998468606431853,0.78,0.78
+acald_e,Acetaldehyde,9,1,adhE aldB kbl mhpF serA ybbO yghA yjgB yqhD,0.131632399956546,0.779259259259259,0.926,0.779259259259259
+gsn_c,Guanosine,26,6,aas aceE ackA acs amn deoA deoD eamA focA focB glpF lsrG metC purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA tsx xapA xapB xdhC ydfG,0.0775336034818952,0.775112443778111,0.992,0.775112443778111
+gsn_e,Guanosine,26,6,aceE acs amn deoC deoD dsdA eamA eutI focA focB glpF guaD metC pldA pta rihC sdaA sdaB surE tdcB tdcG tnaA xdhC ydeV ygfQ yjcD,0.0499640962369266,0.775112443778111,0.922,0.775112443778111
+db4p_c,"3,4-dihydroxy-2-butanone 4-phosphate",18,1,aldB gabT gcd glpK lsrG maeB pflB pflC pntB puuE serC tdcE ybbO ybhE yghA yjgB yliI yqhD,0.0537338627096835,0.774336283185841,0.778,0.774336283185841
+dadp_c,DADP C10H12N5O9P2,23,3,aceE acs amn deoA deoD eamA eutI focA focB galP glpF mmuM pta rbsK sdaA sdaB tdcB tdcG tesA tnaA ugpQ xapA ydfG,0.105227677503351,0.77037037037037,0.896,0.77037037037037
+gua_p,Guanine,20,9,aceE acs deoC eamA eutI focA focB guaD lsrF pta sdaA sdaB surE tdcB tdcG tesB tnaA tsx xdhC ydfG,0.0790883874100031,0.769592476489028,0.994,0.769592476489028
+gua_e,Guanine,20,9,aceE acs adhE deoC eutI focA focB guaD kbl lsrF mhpF pta sdaA sdaB surE tdcB tdcG tnaA xdhC ydfG,0.0780890570641107,0.769592476489028,0.994,0.769592476489028
+gua_c,Guanine,20,9,aceE deoC eamA focA focB guaD lsrG metC pldA poxB sdaA sdaB surE tdcB tdcG tnaA xdhC ydfG ygfQ yjcD,0.068016395441916,0.769592476489028,0.988,0.769592476489028
+gua_p,Guanine,19,9,aas aceE deoC dsdA eamA focA focB guaD lsrG metC poxB sdaA sdaB surE tdcB tdcG tnaA tsx xdhC,0.0537885585790997,0.769592476489028,0.97,0.769592476489028
+gua_c,Guanine,19,9,aceE deoC dsdA eamA eutC focA focB guaD metC poxB sdaA sdaB surE tdcB tdcG tnaA tsx xdhC ydeV,0.0485886276111218,0.769592476489028,0.954,0.769592476489028
+gua_e,Guanine,19,9,aceE deoA deoD focA focB gpt gsk guaD hpt metC poxB sdaA sdaB tdcB tdcG tnaA xdhC ydfG ygeD,0.0318288077479352,0.769592476489028,0.89,0.769592476489028
+ins_c,Inosine,26,9,aceE ackA acs adhE amn deoC deoD dsdA eamA focA focB mhpF mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tdh tdk tnaA xapA xapB yiaY,0.0576534847435123,0.767722473604827,0.802,0.767722473604827
+dgtp_c,DGTP C10H12N5O13P3,20,7,aceE amn deoA deoD eamA focA focB glpF metC mmuM pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.0789777079122827,0.765354330708662,0.85,0.765354330708662
+dha_e,Dihydroxyacetone,10,11,deoC dhaK gntP gntT gntU idnT lsrG pfkA pfkB zwf,0.0544477596576288,0.98468606431853,0.764,0.764
+gsn_e,Guanosine,26,6,aceE acs adhE amn deoC deoD dsdA eamA eutI focA focB mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdh tdk tnaA tsx xapA xapB yiaY,0.0595829755712384,0.76311844077961,0.958,0.76311844077961
+gsn_e,Guanosine,28,6,aceE ackA acs ade adhE amn deoA deoD dsdA eamA focA focB glpF lsrG metC mhpF purT rbsK sdaA sdaB tdcB tdcD tdcG tesB tnaA tsx xapA xapB,0.0594162821185537,0.76311844077961,0.978,0.76311844077961
+datp_c,DATP C10H12N5O12P3,21,1,aceE amn deoA deoD eamA focA focB glpF metC poxB rbsK sdaA sdaB tdcB tdcG tesA tnaA ugpQ xapA ydeV ydfG,0.0902376449577114,0.755417956656347,0.906,0.755417956656347
+datp_c,DATP C10H12N5O12P3,31,1,aceE adhE amn deoA deoD eamA eutC eutI fbp focA focB fsaA fsaB glpX lsrG metC mhpF poxB pta rihC sdaA sdaB tdcB tdcG tdh tnaA xapA ydfG yggF yiaY yidA,0.0678125317547187,0.752321981424149,0.898,0.752321981424149
+fgam_c,N2-Formyl-N1-(5-phospho-D-ribosyl)glycinamide,29,7,aceE ackA acs adhE amn aroP deoA deoD eamA focA focB kbl mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tesA tnaA xapA xapB ydfG ygeD yicM ylbA,0.0910032403214246,0.751515151515152,0.914,0.751515151515152
+fgam_c,N2-Formyl-N1-(5-phospho-D-ribosyl)glycinamide,29,7,aceE ackA acs adhE allB amn aroP deoA deoD eamA focA focB kbl mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tesA tnaA xapA xapB ydfG ygeD yicM,0.0800297986939316,0.751515151515152,0.888,0.751515151515152
+fgam_c,N2-Formyl-N1-(5-phospho-D-ribosyl)glycinamide,25,7,aas aceE acs amn deoA deoD eamA eutI focA focB glpF metC mmuM pta rbsK sdaA sdaB surE tdcB tdcG tnaA tsx xapA ydfG yicM,0.0770291434656311,0.751515151515152,0.842,0.751515151515152
+urdglyc_c,(-)-Ureidoglycolate,20,6,aceE acs adhE deoC eutI focA focB gcl kbl lsrF mhpF pta sdaA sdaB tdcB tdcG tnaA ybbW ybcF ydfG,0.0850850466217969,0.75037147102526,0.788,0.75037147102526
+gua_c,Guanine,22,9,aceE ackA acs deoC eamA focA focB guaD purT sdaA sdaB surE tdcB tdcD tdcG tesA tnaA tsx ugpQ xdhC ydeV ydfG,0.0575331553178804,0.749216300940439,0.98,0.749216300940439
+paps_c,3'-Phosphoadenylyl sulfate,25,7,aas aceE acs amn deoA deoD dsdA eamA eutI focA focB glpF metC mmuM pta rihC sdaA sdaB surE tdcB tdcG tnaA tsx xapA yicM,0.0513233527282559,0.804724409448819,0.744,0.744
+gsn_e,Guanosine,26,6,aceE acs amn deoA deoD dsdA eamA eutI focA focB glpF lsrF metC pldB pta rihC sdaA sdaB surE tdcB tdcG tesB tnaA tsx xapA xdhC,0.0597231739764815,0.743628185907047,0.958,0.743628185907047
+gsn_c,Guanosine,25,6,aas aceE ackA acs amn deoA deoD eamA focA focB glpF metC mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tnaA tsx xapA xapB ydfG,0.0847336680249239,0.742128935532234,0.998,0.742128935532234
+ppgpp_c,"Guanosine 3',5'-bis(diphosphate)",30,4,aceE acs deoA deoD dsdA eamA eutC eutI focA focB glpF glpQ lsrF metC pta sdaA sdaB surE tdcB tdcG tnaA xapA xapB xdhC ygfQ yicE yicM yicO yieG yjcD,0.0667926125569382,0.828571428571429,0.742,0.742
+btn_c,Biotin,26,3,aas aceE acs amn deoA deoD dsdA eamA eutI focA focB glpF metC mmuM pta rihC sdaA sdaB tdcB tdcG tesA tnaA xapA xapB yfiK yicM,0.0538579217626892,0.735159817351598,0.896,0.735159817351598
+gua_c,Guanine,19,9,aceE deoC eamA focA focB guaD lsrG metC poxB sdaA sdaB surE tdcB tdcG tesB tnaA tsx xdhC ydfG,0.0641320756872929,0.735109717868339,0.984,0.735109717868339
+adn_c,Adenosine,28,13,aceE acs ade deoA deoD eamA eutI focA focB glpF lsrG metC pta rbsK sdaA sdaB tdcB tdcG tesA tnaA xapA xapB ydfG ygeD yicE yicM yicO yieG,0.0952806532800295,0.733009708737864,0.988,0.733009708737864
+dha_e,Dihydroxyacetone,7,11,deoC dhaK edd mmuM pfkA pfkB ybhE,0.0472187108258572,0.987748851454824,0.73,0.73
+aps_c,Adenosine 5'-phosphosulfate,24,8,aas aceE acs amn deoA deoD dsdA eamA eutI focA focB glpF metC mmuM pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB yicM,0.0612755477326672,0.724924012158055,0.788,0.724924012158055
+chor_c,Chorismate,7,6,aroP gcd talA talB tyrP ybhE yliI,0.133134988167182,0.724702380952381,0.864,0.724702380952381
+btn_c,Biotin,29,3,aceE acs adhE amn aroP deoC deoD eamA eutI focA focB gcl kbl mhpF mmuM pldB pta rbsK sdaA sdaB tdcB tdcG tdk tesA tnaA xapA xapB ydfG yicM,0.0625716782288542,0.721461187214612,0.94,0.721461187214612
+atp_c,ATP C10H12N5O13P3,26,7,aceE acs amn deoC deoD eamA eutC eutI focA focB glpF glpT metC mmuM pta rbsK sdaA sdaB tdcB tdcG tnaA ugpB xapA xapB ydfG yicM,0.0794033331097366,0.721259842519685,0.832,0.721259842519685
+dgtp_c,DGTP C10H12N5O13P3,24,7,aas aceE deoC eamA focA focB glpF guaD lsrF metC poxB sdaA sdaB surE tdcB tdcG tnaA xdhC ydfG ygfQ yicE yicO yieG yjcD,0.0586598510427409,0.721259842519685,0.766,0.721259842519685
+aps_c,Adenosine 5'-phosphosulfate,26,8,aceE ackA acs amn deoC deoD eamA focA focB glpF metC mmuM pldB purT rihC sdaA sdaB tdcB tdcD tdcG tesA tnaA xapA xapB ydfG yicM,0.0629906959571129,0.720364741641337,0.798,0.720364741641337
+chor_c,Chorismate,5,6,aroP gnd talA talB tyrP,0.196301379966137,0.720238095238095,0.906,0.720238095238095
+dgtp_c,DGTP C10H12N5O13P3,21,7,aceE amn deoA deoD dsdA eamA focA focB glpF metC pldB poxB rbsK sdaA sdaB tdcB tdcG tesA tnaA xapA ydeV,0.0507164110962849,0.765354330708662,0.72,0.72
+dgtp_c,DGTP C10H12N5O13P3,21,7,aceE amn deoA deoD eamA focA focB glpF lsrF metC pldB poxB rihC sdaA sdaB tdcB tdcG tesA tnaA xapA ydfG,0.0653188183614854,0.719685039370079,0.762,0.719685039370079
+datp_c,DATP C10H12N5O12P3,32,1,aceE acs deoA deoD eamA eutI focA focB glpF gpt gsk guaD hpt lsrG metC pldB pta sdaA sdaB surE tdcB tdcG tesA tnaA xdhC ydfG ygfQ yicE yicM yicO yieG yjcD,0.0308783459291494,0.755417956656347,0.716,0.716
+gmp_c,GMP C10H12N5O8P,25,5,aas aceE acs ade amn deoA deoD dsdA eamA eutI focA focB glpF metC pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB ydeV yicM,0.0313702692826807,0.710879284649777,0.842,0.710879284649777
+chor_c,Chorismate,9,6,aroP gntP gntT gntU idnT talA talB tyrP ybhE,0.142561638902913,0.709821428571429,0.924,0.709821428571429
+datp_c,DATP C10H12N5O12P3,20,1,aceE amn deoA deoD eamA focA focB glpF metC mmuM pldA poxB rihC sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.0733614866558583,0.708978328173375,0.89,0.708978328173375
+datp_c,DATP C10H12N5O12P3,23,1,aceE ade deoC deoD dsdA eamA focA focB glpF metC mmuM pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA yicE yicO yieG,0.0675577428263123,0.708978328173375,0.878,0.708978328173375
+datp_c,DATP C10H12N5O12P3,20,1,aceE amn deoA deoD eamA focA focB glpF lsrF metC pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.0673169087057054,0.707430340557275,0.876,0.707430340557275
+23ddhb_c,"2,3-Dihydro-2,3-dihydroxybenzoate",7,6,gntP gntT gntU idnT talA talB ybhE,0.0993111770785116,0.705621301775148,0.834,0.705621301775148
+gmp_c,GMP C10H12N5O8P,29,5,aceE acs adhE amn deoC deoD eamA eutI focA focB guaD kbl lsrF mhpF pta rihC sdaA sdaB surE tdcB tdcG tdk tnaA xapB xdhC ydfG ygfQ yicM yjcD,0.0398435038376268,0.704918032786885,0.928,0.704918032786885
+dgtp_c,DGTP C10H12N5O13P3,22,7,aceE acs adhE amn deoC deoD eutI focA focB mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tdh tnaA xapA ydfG yiaY,0.0558676962313217,0.700787401574803,0.714,0.700787401574803
+ade_e,Adenine,20,14,aceE ade deoC deoD dsdA eamA fadD focA focB lsrF metC poxB rihC sdaA sdaB tdcB tdcG tnaA xapA ydiD,0.0348299799474769,0.699346405228758,0.852,0.699346405228758
+dha_e,Dihydroxyacetone,7,11,deoC dhaK eda lsrG pfkA pfkB ybhE,0.0571872176953888,0.695252679938744,0.772,0.695252679938744
+ade_c,Adenine,24,14,aceE ackA acs ade deoC deoD dsdA eamA focA focB lsrF pldA purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA yicE yicO yieG,0.0427113392830646,0.694444444444445,0.886,0.694444444444445
+ade_e,Adenine,21,14,aceE acs deoC dsdA eamA eutI focA focB guaD pldA pta sdaA sdaB surE tdcB tdcG tnaA xdhC ydeV ygfQ yjcD,0.0226312279714152,0.691176470588235,0.72,0.691176470588235
+damp_c,DAMP C10H12N5O6P,21,3,aceE amn deoA deoD eamA focA focB glpF glpQ metC poxB rihC sdaA sdaB tdcB tdcG tnaA ugpQ xapA ydeV ydfG,0.0598709394764556,0.690966719492869,0.72,0.690966719492869
+ahcys_c,S-Adenosyl-L-homocysteine,32,2,aceE adhE aldB amn aroP deoA deoD dsdA eamA focA focB kbl luxS metC mhpF poxB rbsK sdaA sdaB tdcB tdcG tesB tnaA xapA xapB ybbO yeaS yghA yicM yjeH yjgB yqhD,0.0623182340870713,0.724137931034483,0.69,0.69
+23ddhb_c,"2,3-Dihydro-2,3-dihydroxybenzoate",5,6,gcd talA talB ybhE yliI,0.0887149497857256,0.689349112426036,0.806,0.689349112426036
+urdglyc_c,(-)-Ureidoglycolate,21,6,aceE ackA acs adhE deoC focA focB gcl kbl mhpF mmuM purT sdaA sdaB tdcB tdcD tdcG tnaA ybbW ybcF ydfG,0.0595967122221741,0.738484398216939,0.688,0.688
+2ohph_c,2-Octaprenyl-6-hydroxyphenol,11,1,abgT aroP entE gcd pheP talA talB tyrP yddG yliI zwf,0.0796242869569332,0.773333333333333,0.684,0.684
+ahcys_c,S-Adenosyl-L-homocysteine,29,2,aas aceE acs ade adhE aroP deoA deoD dsdA eamA eutI focA focB kbl mhpF pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB ydeV yicE yicM yicO yieG,0.0576924392584781,0.712143928035982,0.684,0.684
+for_c,Formate,19,3,ackA ahpF focA focB fre glcF glpK katE katG kefF ldhA mdh ndh nuoE pntB purT tdcD wrbA yieF,0.0330131669981795,0.679127725856698,0.782,0.679127725856698
+for_e,Formate,17,3,ackA adhE adhP fdnG fdoH glcF kefF ldhA mdh ndh nuoE pntB purT tdcD wrbA ygaF yieF,0.0310049501173852,0.679127725856698,0.74,0.679127725856698
+ade_e,Adenine,21,14,aas aceE ackA acs ade deoC deoD dsdA eamA focA focB mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA,0.0480177922326538,0.678104575163399,0.9,0.678104575163399
+ade_e,Adenine,20,14,aas aceE deoC dsdA eamA focA focB guaD metC mmuM poxB sdaA sdaB surE tdcB tdcG tnaA xdhC ygfQ yjcD,0.0288000039257767,0.678104575163399,0.814,0.678104575163399
+csn_c,Cytosine,7,9,cmk codA rihA rihB rihC udk udp,0.0676546920999361,0.782032400589102,0.672,0.672
+gdptp_c,Guanosine 3'-diphosphate 5'-triphosphate,31,3,aas aceE acs adhE amn aroP deoA deoC deoD dsdA eamA eutI focA focB guaD kbl mhpF mmuM pta rbsK sdaA sdaB surE tdcB tdcG tnaA xapB xdhC ygfQ yicM yjcD,0.0467658402672299,0.717037037037037,0.672,0.672
+damp_c,DAMP C10H12N5O6P,25,3,aceE deoC dsdA eamA focA focB glpF guaD lsrG metC poxB sdaA sdaB surE tdcB tdcG tesB tnaA xdhC ygeD ygfQ yicE yicO yieG yjcD,0.0417886525170147,0.694136291600634,0.672,0.672
+dha_e,Dihydroxyacetone,8,11,deoC dhaK gcd pfkA pfkB ybhE ydeV yliI,0.0338713706927517,0.883614088820827,0.664,0.664
+cmp_c,CMP C9H12N3O8P,8,11,cmk codA rihA rihB rihC udk udp xapB,0.0265682625964739,0.663608562691132,0.724,0.663608562691132
+histd_c,L-Histidinol,27,4,aceE ackA acs adhE amn aroP deoA deoD eamA focA focB kbl mhpF mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tesB tnaA xapA xapB ydfG yicM,0.0558397438868872,0.662739322533137,0.94,0.662739322533137
+histd_c,L-Histidinol,34,4,aceE acs adhE amn aroP cdh cmk deoC deoD eamA eutI focA focB gldA glpK kbl mazG mhpF mmuM nudG pta rbsK sdaA sdaB tdcB tdcG tesB tnaA udp xapA xapB ydfG yibQ yicM,0.0396128286255998,0.662739322533137,0.888,0.662739322533137
+acald_e,Acetaldehyde,10,1,adhE aldB mhpF serB tdh ybbO yghA yiaY yjgB yqhD,0.0389344600214099,0.931851851851852,0.662,0.662
+acald_e,Acetaldehyde,9,1,adhE aldB kbl mhpF serC ybbO yghA yjgB yqhD,0.0469129352408177,0.706666666666667,0.658,0.658
+for_e,Formate,16,3,adhE adhP eutI fdnG fdoH glcF kefF ldhA mdh ndh nuoE pntB pta wrbA ygaF yieF,0.0440852720033951,0.654205607476636,0.852,0.654205607476636
+for_c,Formate,7,3,aceE deoD eutI focA focB pta xapA,0.0329160467678461,0.646417445482866,0.652,0.646417445482866
+for_c,Formate,19,3,adhE ahpF focA focB fre glcF glpK katE katG kefF ldhA mhpF mqo ndh nuoE pntB poxB wrbA yieF,0.0531054265012935,0.644859813084112,0.884,0.644859813084112
+urdglyc_c,(-)-Ureidoglycolate,21,6,aceE acs adhE allA deoC dsdA eutI focA focB lsrG mhpF pta sdaA sdaB tdcB tdcG tdh tnaA ybbW ybcF yiaY,0.0415136726073004,0.741456166419019,0.642,0.642
+for_e,Formate,16,3,ackA fdnG fdoH glcF glpK kefF ldhA mdh ndh nuoE pntB purT tdcD wrbA ygaF yieF,0.0243650679433018,0.641744548286604,0.7,0.641744548286604
+dgtp_c,DGTP C10H12N5O13P3,20,7,aceE amn deoA deoD dsdA eamA eutC focA focB glpF lsrF metC poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA,0.0438711235247568,0.639370078740158,0.714,0.639370078740158
+gua_p,Guanine,20,9,aceE acs deoC eamA eutC eutI focA focB guaD mmuM pta sdaA sdaB surE tdcB tdcG tnaA tsx xdhC ydfG,0.0621146148930428,0.636363636363636,0.974,0.636363636363636
+gua_c,Guanine,20,9,aas aceE acs deoC eamA eutI focA focB guaD lsrG pta sdaA sdaB surE tdcB tdcG tnaA tsx xdhC ydfG,0.0576052545975217,0.636363636363636,0.972,0.636363636363636
+hxan_c,Hypoxanthine,19,8,aceE deoC dsdA eamA focA focB lsrF metC poxB sdaA sdaB surE tdcB tdcG tesB tnaA xdhC ygfQ yjcD,0.0180639505809287,0.634146341463415,0.77,0.634146341463415
+chor_c,Chorismate,9,6,aroP gntP gntT gntU idnT talA talB tyrP zwf,0.0564585367709129,0.630952380952381,0.688,0.630952380952381
+for_e,Formate,7,3,aceA fdnG fdoH gabD nuoE sucA yneI,0.0617883297865648,0.630841121495327,0.788,0.630841121495327
+for_c,Formate,8,3,aceE adhE deoD focA focB gsk mhpF poxB,0.0393438086057381,0.629283489096573,0.702,0.629283489096573
+for_c,Formate,6,3,aceE deoD focA focB poxB xapA,0.0498021796853433,0.615264797507788,0.73,0.615264797507788
+hxan_c,Hypoxanthine,21,8,aceE deoA deoD focA focB gpt gsk guaD hpt metC pldA poxB sdaA sdaB tdcB tdcG tnaA xdhC ydfG ygfQ yjcD,0.00889828469234542,0.611382113821138,0.64,0.611382113821138
+for_c,Formate,5,3,aceE deoC focA focB poxB,0.0260160214216644,0.601246105919003,0.618,0.601246105919003
+ahcys_c,S-Adenosyl-L-homocysteine,30,2,aceE acs ade deoA deoD dsdA eamA eutI fadD focA focB ggt glpF lsrG metC pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB ydiD yfiK yicE yicM yicO yieG,0.039571886827936,0.646176911544228,0.6,0.6
+ade_e,Adenine,19,14,aas aceE ade deoC deoD dsdA eamA focA focB metC mmuM poxB rihC sdaA sdaB tdcB tdcG tnaA xapA,0.0512343084763187,0.599673202614379,0.926,0.599673202614379
+ade_e,Adenine,19,14,aceE ade deoA deoD dsdA eamA focA focB metC poxB rihC sdaA sdaB tdcB tdcG tesB tnaA xapA ydeV,0.0372464803339604,0.599673202614379,0.832,0.599673202614379
+for_e,Formate,6,3,aceE deoD fdnG fdoH poxB xapA,0.0262404885785796,0.646417445482866,0.598,0.598
+gmp_c,GMP C10H12N5O8P,27,5,aceE acs ade amn deoA deoD eamA eutI focA focB glpF glpQ lsrF metC pta rbsK sdaA sdaB tdcB tdcG tnaA ugpB xapA xapB ydfG ygeD yicM,0.0544103184200561,0.597615499254844,0.958,0.597615499254844
+dha_e,Dihydroxyacetone,12,11,ackA acs adhE dhaK edd mhpF pfkA pfkB purT tdcD ydeV zwf,0.0267189217968435,0.924961715160796,0.596,0.596
+for_e,Formate,9,3,aceE eutI fdnG fdoH gadA gadB nuoE pta sucA,0.016921777266709,0.646417445482866,0.596,0.596
+ade_e,Adenine,19,14,aas aceE ade apt deoC deoD dsdA eamA focA focB metC poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA,0.0498689842673345,0.593137254901961,0.918,0.593137254901961
+ade_e,Adenine,20,14,aceE acs ade deoC deoD dsdA eamA eutI focA focB pldA pta rbsK sdaA sdaB tdcB tdcG tnaA xapA ydeV,0.0463387312570362,0.593137254901961,0.916,0.593137254901961
+ade_e,Adenine,20,14,aceE acs ade deoA deoD dsdA eamA eutI focA focB mmuM pta rihC sdaA sdaB tdcB tdcG tesB tnaA xapA,0.0458859363089302,0.593137254901961,0.91,0.593137254901961
+hpyr_c,Hydroxypyruvate,28,6,aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB garK glxK kbl mhpF mmuM pldA pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB yicM,0.047675208956091,0.589364844903988,0.792,0.589364844903988
+3ophb_c,3-Octaprenyl-4-hydroxybenzoate,11,5,abgA aroP entE gcd pheP talA talB tyrP ybhE yddG yliI,0.0944694664895583,0.578171091445428,0.912,0.578171091445428
+dgtp_c,DGTP C10H12N5O13P3,20,7,aas aceE amn deoC deoD dsdA eamA focA focB glpF metC poxB rihC sdaA sdaB tdcB tdcG tnaA xapA ydeV,0.0349968044879009,0.574803149606299,0.68,0.574803149606299
+dgtp_c,DGTP C10H12N5O13P3,26,7,aceE acs adhE deoC dsdA eutI focA focB guaD lsrG mhpF pta sdaA sdaB surE tdcB tdcG tdh tnaA xdhC ygfQ yiaY yicE yicO yieG yjcD,0.0219737536817399,0.574803149606299,0.614,0.574803149606299
+for_c,Formate,8,3,aceE focA focB gabD nuoE poxB sucA yneI,0.0155272172228581,0.585669781931464,0.57,0.57
+ppgpp_c,"Guanosine 3',5'-bis(diphosphate)",25,4,aas aceE ackA acs amn deoC deoD eamA focA focB glpF metC mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB ydfG yicM,0.044444308161831,0.569924812030075,0.66,0.569924812030075
+ade_c,Adenine,25,14,aceE acs deoA deoD dsdA eamA eutC eutI focA focB mmuM pta sdaA sdaB surE tdcB tdcG tnaA xapA xdhC ygfQ yicE yicO yieG yjcD,0.0406069223121201,0.568627450980392,0.894,0.568627450980392
+datp_c,DATP C10H12N5O12P3,24,1,aceE ackA acs amn deoC deoD dsdA eamA focA focB fre glpF metC purT rihC sdaA sdaB tdcB tdcD tdcG tesB tnaA xapA ydeV,0.0213619056367489,0.568111455108359,0.626,0.568111455108359
+dha_e,Dihydroxyacetone,12,11,ackA acs adhE dhaK edd lsrG mhpF pfkA pfkB purT tdcD zwf,0.0214638939731643,0.924961715160796,0.568,0.568
+2ohph_c,2-Octaprenyl-6-hydroxyphenol,13,1,abgT aroP entA gntP gntT gntU idnT pheP talA talB tyrP ybhE yddG,0.0269618979776364,0.623703703703704,0.564,0.564
+frdp_c,Farnesyl diphosphate,28,2,aceE deoC deoD dsdA eamA eutC fbp focA focB fsaA fsaB glpX gpmI metC nuoE pgm poxB rihC sdaA sdaB serA tdcB tdcG tnaA xapA xdhC yggF yidA,0.00905927872361514,0.688235294117647,0.562,0.562
+pnto__R_c,(R)-Pantothenate,32,7,aceE ackA acs ade adhE deoC deoD eamA fbp focA focB fsaA fsaB glpX kbl lsrF mhpF nuoE poxB purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB ydfG yggF yidA,0.0397410326506548,0.561933534743202,0.976,0.561933534743202
+ade_e,Adenine,21,14,aceE acs ade deoA deoD eamA eutC eutI focA focB glpF nuoE pta rbsK sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.0651263807104748,0.560457516339869,0.958,0.560457516339869
+chor_c,Chorismate,7,6,aroP gcd talA talB tyrP yliI zwf,0.0224309997117538,0.697916666666667,0.56,0.56
+dgtp_c,DGTP C10H12N5O13P3,23,7,aceE ackA acs amn deoA deoD dsdA eamA eutC focA focB galP glpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA,0.0293531547206764,0.559055118110236,0.676,0.559055118110236
+xan_e,Xanthine,20,9,aceE ackA acs allB deoA deoD focA focB gpt gsk hpt purT sdaA sdaB tdcB tdcD tdcG tnaA ybbW ydfG,0.00435158087082649,0.5568,0.694,0.5568
+ade_c,Adenine,22,14,aceE ade apt deoA deoD eamA eutC focA focB metC poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ydfG yicE yicO yieG,0.066105499871573,0.555555555555556,0.97,0.555555555555556
+ade_c,Adenine,25,14,aceE acs adhE deoC eutI focA focB guaD kbl lsrG mhpF pta sdaA sdaB surE tdcB tdcG tnaA xdhC ydfG ygfQ yicE yicO yieG yjcD,0.0477979351277794,0.555555555555556,0.928,0.555555555555556
+ppgpp_c,"Guanosine 3',5'-bis(diphosphate)",29,4,aceE acs adhE amn deoC deoD eamA eutI focA focB kbl lsrF mdh mhpF mqo pldA pta rbsK sdaA sdaB tdcB tdcG tdk tnaA xapA xapB xdhC ydfG yicM,0.0290894975352396,0.554887218045113,0.606,0.554887218045113
+camp_c,CAMP C10H11N5O6P,25,18,aceE ackA acs adhE amn deoA deoD dsdA eamA focA focB kbl mhpF mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB yicM,0.0179121814839408,0.553627760252366,0.956,0.553627760252366
+ade_e,Adenine,20,14,aceE acs ade deoA deoD eamA eutI focA focB lsrF pldA pta rihC sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.0584927291333138,0.552287581699346,0.956,0.552287581699346
+ade_e,Adenine,20,14,aceE ade deoC deoD dsdA eamA focA focB lsrG metC pldB poxB rihC sdaA sdaB tdcB tdcG tesA tnaA xapA,0.0475897288465318,0.552287581699346,0.92,0.552287581699346
+ade_e,Adenine,22,14,aceE acs deoA deoD dsdA eamA eutI focA focB lsrF pldA pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xdhC ygfQ yjcD,0.0470239133440455,0.552287581699346,0.898,0.552287581699346
+ade_c,Adenine,23,14,aceE acs ade deoA deoD dsdA eamA eutI focA focB lsrF pta rbsK sdaA sdaB tdcB tdcG tesB tnaA xapA yicE yicO yieG,0.0463724995701868,0.552287581699346,0.942,0.552287581699346
+ade_c,Adenine,22,14,aceE ade apt deoC deoD dsdA eamA focA focB metC poxB rihC sdaA sdaB tdcB tdcG tesB tnaA xapA yicE yicO yieG,0.0459380224346605,0.552287581699346,0.894,0.552287581699346
+ade_c,Adenine,23,14,aceE ade deoC deoD dsdA eamA focA focB glpF metC nuoE poxB rihC sdaA sdaB tdcB tdcG tesB tnaA xapA yicE yicO yieG,0.0438328335323686,0.552287581699346,0.93,0.552287581699346
+ade_e,Adenine,22,14,aceE acs deoC dsdA eamA eutI focA focB guaD lsrG pta sdaA sdaB surE tdcB tdcG tesA tnaA xdhC ygeD ygfQ yjcD,0.0349019662878059,0.552287581699346,0.816,0.552287581699346
+ade_e,Adenine,20,14,aas aceE acs ade deoC deoD eamA eutI focA focB mmuM pta rihC sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.0709884657544517,0.550653594771242,0.98,0.550653594771242
+ade_e,Adenine,19,14,aceE ade deoC deoD eamA focA focB lsrG metC pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.0669182562910783,0.550653594771242,0.968,0.550653594771242
+ade_e,Adenine,19,14,aceE ade deoC deoD eamA focA focB lsrG metC poxB rihC sdaA sdaB tdcB tdcG tesB tnaA xapA ydfG,0.0649885752173161,0.550653594771242,0.964,0.550653594771242
+ade_e,Adenine,23,14,aceE deoA deoD eamA focA focB glpQ lsrF metC pldB poxB rihC sdaA sdaB tdcB tdcG tnaA ugpB xapA xdhC ydfG ygfQ yjcD,0.06216478342406,0.550653594771242,0.968,0.550653594771242
+ade_e,Adenine,19,14,aceE ade deoA deoD eamA focA focB metC pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ydeV ydfG,0.0577356455271707,0.550653594771242,0.956,0.550653594771242
+ade_e,Adenine,21,14,aceE acs ade deoC deoD dsdA eamA eutI focA focB lsrF pta rbsK sdaA sdaB tdcB tdcG tesA tnaA ugpQ xapA,0.0525661316963937,0.550653594771242,0.924,0.550653594771242
+ade_e,Adenine,20,14,aceE acs ade deoA deoD dsdA eamA eutC eutI focA focB mmuM pta rihC sdaA sdaB tdcB tdcG tnaA xapA,0.0521723139469605,0.550653594771242,0.934,0.550653594771242
+ade_e,Adenine,21,14,aceE acs ade adhE deoA deoD dsdA eutI focA focB kbl mhpF pta rihC sdaA sdaB tdcB tdcG tnaA xapA ydeV,0.042258448678057,0.550653594771242,0.878,0.550653594771242
+phe__L_c,L-Phenylalanine,9,18,aroP gcd pheP talA talB tyrP yddG yliI zwf,0.0151817661505694,0.707575757575758,0.546,0.546
+for_e,Formate,7,3,aceE deoD eutI fdnG fdoH pta xapA,0.0127203115334771,0.601246105919003,0.546,0.546
+ade_c,Adenine,23,14,aceE acs ade deoA deoD dsdA eamA eutI focA focB lsrG pldA pta rihC sdaA sdaB tdcB tdcG tnaA xapA yicE yicO yieG,0.0455465002132813,0.545751633986928,0.932,0.545751633986928
+ade_c,Adenine,22,14,aceE ade apt deoA deoD dsdA eamA focA focB metC pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA yicE yicO yieG,0.0435709150608856,0.545751633986928,0.882,0.545751633986928
+ade_c,Adenine,23,14,aceE acs ade adhE deoD dsdA eamA eutI focA focB mhpF pta rihC sdaA sdaB tdcB tdcG tnaA xapA ydeV yicE yicO yieG,0.0415930528753038,0.545751633986928,0.916,0.545751633986928
+ade_c,Adenine,28,14,aceE deoC dsdA eamA fbp focA focB fsaA fsaB glpX guaD metC pldA poxB sdaA sdaB surE tdcB tdcG tnaA xdhC ygfQ yggF yicE yicO yidA yieG yjcD,0.03748755370424,0.545751633986928,0.9,0.545751633986928
+camp_c,CAMP C10H11N5O6P,26,18,aceE ackA acs adhE amn deoA deoD eamA focA focB mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tdh tnaA xapA xapB ydfG yiaY yicM,0.0202770343164613,0.541009463722397,0.968,0.541009463722397
+dgdp_c,DGDP C10H12N5O10P2,23,13,aceE ackA acs amn deoC deoD dsdA eamA focA focB galP glpF pldA purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA ydeV,0.0163960188122639,0.541009463722397,0.71,0.541009463722397
+dgdp_c,DGDP C10H12N5O10P2,22,13,aceE ackA acs adhE amn deoA deoD dsdA focA focB kbl mhpF purT rihC sdaA sdaB tdcB tdcD tdcG tnaA xapA ydeV,0.0154989785491439,0.541009463722397,0.65,0.541009463722397
+adp_c,ADP C10H12N5O10P2,31,13,aceE ackA acs adhE amn deoC deoD eamA focA focB guaD mhpF purT rbsK sdaA sdaB surE tdcB tdcD tdcG tdh tdk tnaA xapB xdhC ydeV ydfG ygfQ yiaY yicM yjcD,0.0120851868332136,0.541009463722397,0.644,0.541009463722397
+ade_c,Adenine,22,14,aceE ade deoC deoD eamA focA focB lsrG metC pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ydfG yicE yicO yieG,0.0658781729652971,0.535947712418301,0.97,0.535947712418301
+ade_e,Adenine,20,14,aas aceE acs ade deoA deoD eamA eutI focA focB pta rihC sdaA sdaB tdcB tdcG tnaA xapA ydeV ydfG,0.0607340334200306,0.535947712418301,0.964,0.535947712418301
+dgtp_c,DGTP C10H12N5O13P3,20,7,aas aceE amn deoC deoD dsdA eamA focA focB glpF lsrF metC poxB rihC sdaA sdaB tdcB tdcG tnaA xapA,0.0211511145899388,0.535433070866142,0.626,0.535433070866142
+dgtp_c,DGTP C10H12N5O13P3,21,7,aceE amn deoA deoD dsdA eamA focA focB glpF metC mmuM nuoE poxB rihC sdaA sdaB tdcB tdcG tesB tnaA xapA,0.020411141458924,0.535433070866142,0.608,0.535433070866142
+dgtp_c,DGTP C10H12N5O13P3,20,7,aceE amn deoC deoD dsdA eamA focA focB glpF lsrF metC pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA,0.017926738432219,0.535433070866142,0.62,0.535433070866142
+dgtp_c,DGTP C10H12N5O13P3,22,7,aceE ackA acs adhE amn deoC deoD dsdA focA focB kbl mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA,0.0167943322385212,0.535433070866142,0.552,0.535433070866142
+dgtp_c,DGTP C10H12N5O13P3,23,7,aceE ackA acs adhE amn deoA deoD focA focB mhpF purT rbsK sdaA sdaB tdcB tdcD tdcG tdh tnaA xapA ydeV ydfG yiaY,0.0160198147017334,0.535433070866142,0.612,0.535433070866142
+dgtp_c,DGTP C10H12N5O13P3,22,7,aceE acs adhE amn deoC deoD dsdA eutI focA focB mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdh tnaA xapA yiaY,0.0131441076391107,0.535433070866142,0.542,0.535433070866142
+dgtp_c,DGTP C10H12N5O13P3,26,7,aceE acs adhE amn deoC deoD dsdA eutI focA focB guaD lsrF mhpF pta rbsK sdaA sdaB surE tdcB tdcG tdh tnaA xdhC ygfQ yiaY yjcD,0.0104085997215213,0.535433070866142,0.552,0.535433070866142
+ade_c,Adenine,24,14,aceE deoC eamA focA focB guaD metC poxB sdaA sdaB surE tdcB tdcG tesA tnaA xdhC ydeV ydfG ygeD ygfQ yicE yicO yieG yjcD,0.0466220764436714,0.532679738562092,0.91,0.532679738562092
+ade_c,Adenine,22,14,aceE ade apt deoC deoD eamA eutC focA focB metC poxB rihC sdaA sdaB tdcB tdcG tnaA xapA ydfG yicE yicO yieG,0.0676815565723933,0.527777777777778,0.974,0.527777777777778
+ade_c,Adenine,26,14,aceE acs adhE deoC deoD eutI focA focB kbl lsrF mhpF pta rihC sdaA sdaB tdcB tdcG tnaA xapA xdhC ydfG ygfQ yicE yicO yieG yjcD,0.0655062549958499,0.527777777777778,0.96,0.527777777777778
+ade_c,Adenine,23,14,aceE acs ade deoC deoD dsdA eamA eutC eutI focA focB lsrG pta rbsK sdaA sdaB tdcB tdcG tnaA xapA yicE yicO yieG,0.0579785882740042,0.527777777777778,0.96,0.527777777777778
+ade_e,Adenine,22,14,aceE acs deoC eamA eutC eutI focA focB guaD lsrG pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xdhC ydfG ygfQ yjcD,0.0681989141495874,0.526143790849673,0.974,0.526143790849673
+pnto__R_c,(R)-Pantothenate,28,7,aas aceE ackA acs adhE amn aroP deoC deoD dsdA eamA focA focB kbl mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tdk tnaA xapA xapB yicM,0.03325446667974,0.52416918429003,0.936,0.52416918429003
+btn_c,Biotin,28,3,aas aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB garK glxK kbl mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB yicM,0.0465439609229842,0.523592085235921,0.892,0.523592085235921
+pnto__R_c,(R)-Pantothenate,30,7,aceE ackA acs ade adhE aroP deoA deoD dsdA eamA focA focB kbl mhpF mmuM nuoE purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB yicE yicM yicO yieG,0.0311277040880335,0.522658610271903,0.932,0.522658610271903
+for_c,Formate,8,3,aceE ackA deoD focA focB purT tdcD xapA,0.00651651591451873,0.568535825545171,0.522,0.522
+accoa_c,Acetyl-CoA,55,1,aceB aceE acs adhE amn aroP deoC deoD dsdA eamA eutI focA focB fucO gcl glcB gldA glpF gpmI guaC hyi idnD idnO kduD ldhA lldD lldP mdh mhpF mmuM mtr pgm pldA pta putA rihC sdaA sdaB serA sfcA sthA tdcB tdcG tdh tdk tnaA tnaB tolC xapA xapB yddG yghK yiaY yicM ykgE,-0.0152695590436641,0.525147928994083,0.52,0.52
+2h3oppan_c,2-Hydroxy-3-oxopropanoate,16,6,aceE allD deoC eutC focA focB garK glxK metC poxB sdaA sdaB tdcB tdcG tnaA ydfG,0.0633361018811749,0.515509601181684,0.784,0.515509601181684
+for_c,Formate,6,3,aceE deoC eutI focA focB pta,0.0102798927285308,0.585669781931464,0.514,0.514
+xan_e,Xanthine,19,9,aceE ackA acs allB deoC dsdA eamA focA focB mmuM purT sdaA sdaB tdcB tdcD tdcG tesB tnaA ybbW,0.011259574237758,0.5136,0.848,0.5136
+urdglyc_c,(-)-Ureidoglycolate,21,6,aceE ackA acs adhE allA deoC dsdA focA focB kbl lsrF mhpF purT sdaA sdaB tdcB tdcD tdcG tnaA ybbW ybcF,0.0131963550900788,0.506686478454681,0.552,0.506686478454681
+6hmhpt_c,6-hydroxymethyl dihydropterin,24,3,aceE ackA acs amn deoC deoD dsdA eamA focA focB glpF metC mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tesA tnaA ugpQ xapA,0.0129908690452485,0.500784929356358,0.528,0.500784929356358
+dgdp_c,DGDP C10H12N5O10P2,23,13,aceE ade deoC deoD eamA focA focB glpF lsrF metC pldA poxB rihC sdaA sdaB tdcB tdcG tnaA xapA ydfG yicE yicO yieG,0.0464051948944154,0.5,0.908,0.5
+for_c,Formate,7,3,aceE adhE eutI focA focB mhpF pta,0.00566239509586877,0.585669781931464,0.5,0.5
+camp_c,CAMP C10H11N5O6P,26,18,aceE ackA acs adhE amn deoC deoD eamA focA focB kbl mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tdk tnaA xapA xapB ydfG yicM,0.0240846393711812,0.495268138801262,0.992,0.495268138801262
+dgdp_c,DGDP C10H12N5O10P2,20,13,aas aceE amn deoA deoD dsdA eamA focA focB glpF lsrF metC poxB rihC sdaA sdaB tdcB tdcG tnaA xapA,0.0234290952797369,0.495268138801262,0.744,0.495268138801262
+dadp_c,DADP C10H12N5O9P2,21,3,aceE acs adhE amn deoC deoD dsdA eutI focA focB kbl lsrG mhpF pta rihC sdaA sdaB tdcB tdcG tnaA xapA,0.033398338596596,0.494814814814815,0.642,0.494814814814815
+xan_e,Xanthine,18,9,aas aceE acs allC deoC dsdA eamA eutI focA focB lsrF pta sdaA sdaB tdcB tdcG tnaA ybbW,0.0109215886388747,0.4944,0.87,0.4944
+dgdp_c,DGDP C10H12N5O10P2,20,13,aceE amn deoC deoD dsdA eamA eutC focA focB glpF lsrF metC poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA,0.0326327327019799,0.493690851735016,0.828,0.493690851735016
+camp_c,CAMP C10H11N5O6P,25,18,aas aceE ackA acs amn deoA deoD eamA focA focB glpF metC mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB ydfG yicM,0.0242262595937889,0.493690851735016,0.992,0.493690851735016
+adp_c,ADP C10H12N5O10P2,26,13,aceE acs amn deoC deoD dsdA eamA eutI fadE focA focB glpF metC mmuM pta rihC sdaA sdaB surE tdcB tdcG tesB tnaA tsx xapA yicM,0.0217175080087907,0.493690851735016,0.728,0.493690851735016
+dgdp_c,DGDP C10H12N5O10P2,21,13,aceE amn cmk deoC deoD eamA focA focB glpF lsrF metC poxB rihC sdaA sdaB tdcB tdcG tesB tnaA xapA ydfG,0.00792898152881181,0.49211356466877,0.588,0.49211356466877
+adp_c,ADP C10H12N5O10P2,27,13,aceE ackA acs ade adhE amn deoC deoD dsdA eamA focA focB kbl mhpF purT rbsK sdaA sdaB tdcB tdcD tdcG tdk tnaA xapA xapB ydeV yicM,0.00610997556377076,0.49211356466877,0.588,0.49211356466877
+2h3oppan_c,2-Hydroxy-3-oxopropanoate,16,6,aceE allD deoC focA focB garK glxK metC pldA poxB sdaA sdaB tdcB tdcG tnaA ydfG,0.0383575593129741,0.491875923190547,0.678,0.491875923190547
+pnto__R_c,(R)-Pantothenate,31,7,aceE acs adhE deoA deoD dsdA eamA eutI fbp focA focB fsaA fsaB glpX kbl mhpF mmuM nuoE poxB pta sdaA sdaB surE tdcB tdcG tnaA xapA xapB xdhC yggF yidA,0.0277216069667349,0.490936555891239,0.902,0.490936555891239
+2h3oppan_c,2-Hydroxy-3-oxopropanoate,30,6,aceE ackA acs adhE amn aroP deoC deoD dsdA eamA focA focB garK glxK kbl mhpF mmuM pldA purT rihC sdaA sdaB tdcB tdcD tdcG tdk tnaA xapA xapB yicM,0.0146163064523439,0.490398818316101,0.598,0.490398818316101
+for_c,Formate,7,3,aceE adhE focA focB mhpF poxB sucA,0.00456415829036512,0.568535825545171,0.49,0.49
+for_c,Formate,7,3,aceE adhE focA focB mhpF nuoE poxB,0.0039007002016791,0.590342679127726,0.49,0.49
+hxan_c,Hypoxanthine,21,8,aceE ackA acs deoC eamA focA focB lsrG purT sdaA sdaB surE tdcB tdcD tdcG tesB tnaA xdhC ydfG ygfQ yjcD,0.0105470146341064,0.484552845528455,0.664,0.484552845528455
+hxan_e,Hypoxanthine,18,8,aceE acs deoC dsdA eamA eutC eutI focA focB lsrF pta sdaA sdaB surE tdcB tdcG tnaA xdhC,0.00922652576982934,0.484552845528455,0.616,0.484552845528455
+xan_e,Xanthine,17,9,aceE acs adhE allB apt deoA deoD eutI focA focB gpt gsk hpt kbl mhpF pta ybbW,-8.35483344402109e-05,0.8176,0.484,0.484
+pnto__R_c,(R)-Pantothenate,29,7,aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB glpT mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdh tnaA ugpB ugpQ xapA xapB yiaY yicM,0.0277084994756616,0.483383685800604,0.904,0.483383685800604
+hxan_c,Hypoxanthine,20,8,aceE deoC dsdA eamA focA focB lsrF metC pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA xdhC ygfQ yjcD,0.0108812834370794,0.482926829268293,0.692,0.482926829268293
+dgdp_c,DGDP C10H12N5O10P2,21,13,aceE acs adhE amn deoA deoD eutI focA focB kbl mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.0527829040764497,0.481072555205047,0.904,0.481072555205047
+dgdp_c,DGDP C10H12N5O10P2,23,13,aceE ade deoC deoD dsdA eamA eutC focA focB glpF metC mmuM poxB rihC sdaA sdaB tdcB tdcG tnaA xapA yicE yicO yieG,0.0449945888453358,0.481072555205047,0.904,0.481072555205047
+4r5au_c,4-(1-D-Ribitylamino)-5-aminouracil,32,8,aceE ackA acs amn deoC deoD dsdA eamA entF focA focB glpF gshB metC mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tdk tesA tnaA xapA xapB yeaS yfiK ygeD yicM yjeH,0.0108090212835148,0.480882352941176,0.546,0.480882352941176
+xan_e,Xanthine,17,9,aas aceE allC deoC dsdA eamA focA focB lsrG metC poxB sdaA sdaB tdcB tdcG tnaA ybbW,0.0105908766830546,0.4784,0.82,0.4784
+fgam_c,N2-Formyl-N1-(5-phospho-D-ribosyl)glycinamide,28,7,aceE acs adhE allB amn aroP deoC deoD dsdA eamA eutI focA focB kbl mhpF mmuM pldA pta rihC sdaA sdaB tdcB tdcG tdk tnaA xapA xapB yicM,0.0317468563351489,0.477272727272727,0.648,0.477272727272727
+dgdp_c,DGDP C10H12N5O10P2,27,13,aceE deoA deoD eamA fadB focA focB glpF metC mmuM poxB sdaA sdaB surE tdcB tdcG tesB tnaA xapA xdhC ydfG yfcX ygfQ yicE yicO yieG yjcD,0.0397556192543422,0.476340694006309,0.898,0.476340694006309
+q8_c,Ubiquinone-8,23,3,aceE acs amn deoC deoD eamA eutI focA focB glpF metC mmuM nuoE pta rbsK sdaA sdaB tdcB tdcG tesB tnaA xapA ydfG,0.0369925106486887,0.474226804123711,0.696,0.474226804123711
+dgtp_c,DGTP C10H12N5O13P3,28,7,aas aceE ackA acs ade deoA deoD eamA focA focB glpF gpmI lsrF pgm purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA ydfG yeaB yicE yicO yieG,0.0080340189446794,0.474015748031496,0.544,0.474015748031496
+atp_c,ATP C10H12N5O13P3,30,7,aceE ackA acs adhE amn deoC deoD dsdA eamA focA focB guaD kbl mhpF mmuM purT rbsK sdaA sdaB surE tdcB tdcD tdcG tdk tnaA xapB xdhC ygfQ yicM yjcD,0.00446627139854288,0.474015748031496,0.536,0.474015748031496
+pnto__R_c,(R)-Pantothenate,31,7,aceE acs adhE aroP deoA deoD eamA eutI focA focB kbl lsrG mhpF nuoE pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB xdhC ydfG ygfQ yicE yicM yicO yieG yjcD,0.0435865776974766,0.471299093655589,0.98,0.471299093655589
+fgam_c,N2-Formyl-N1-(5-phospho-D-ribosyl)glycinamide,30,7,aceE ackA acs adhE amn aroP deoC deoD dsdA eamA focA focB kbl mhpF mmuM pldB purT rihC sdaA sdaB tdcB tdcD tdcG tdk tesA tnaA xapA xapB xdhC yicM,0.0185360478480985,0.471212121212121,0.592,0.471212121212121
+xan_e,Xanthine,17,9,aas aceE allC deoC eamA focA focB lsrF metC poxB sdaA sdaB tdcB tdcG tnaA ybbW ydfG,0.0157556169005678,0.4704,0.924,0.4704
+hxan_c,Hypoxanthine,20,8,aceE deoC dsdA eamA focA focB metC mmuM poxB rihC sdaA sdaB tdcB tdcG tesB tnaA xapA xdhC ygfQ yjcD,0.00606963659039935,0.468292682926829,0.606,0.468292682926829
+for_e,Formate,5,3,aceE deoC fdnG fdoH poxB,-0.00225800790645216,0.568535825545171,0.468,0.468
+for_c,Formate,9,3,aceE focA focB gsk nuoE poxB surE yfbR yfdR,-0.00778402381438958,0.58411214953271,0.468,0.468
+xan_e,Xanthine,20,9,aceE acs adhE allC deoC eutI focA focB mhpF pta sdaA sdaB tdcB tdcG tdh tnaA ybbW ydeV ydfG yiaY,0.0113158691193312,0.4624,0.884,0.4624
+for_e,Formate,8,3,aceE deoD eutI fdnG fdoH gsk pta sucA,-0.00167851772572821,0.568535825545171,0.462,0.462
+for_e,Formate,8,3,aceE fdnG fdoH gabD nuoE poxB sucA yneI,-0.00214405110721471,0.568535825545171,0.462,0.462
+dadp_c,DADP C10H12N5O9P2,20,3,aas aceE amn deoC deoD dsdA eamA focA focB glpF lsrF metC poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA,0.00721972229665396,0.460740740740741,0.56,0.460740740740741
+hxan_e,Hypoxanthine,21,8,aceE acs deoC dsdA eamA eutI focA focB glpT mmuM pldB pta rihC sdaA sdaB tdcB tdcG tnaA ugpB xapA xdhC,0.00555031535488034,0.460162601626016,0.596,0.460162601626016
+for_e,Formate,8,3,aceE deoD eutI fdnG fdoH gsk nuoE pta,-0.00225904355332846,0.568535825545171,0.46,0.46
+dgmp_c,DGMP C10H12N5O7P,22,18,aceE acs amn deoA deoD eamA eutI fadD focA focB glpF lsrF pta rbsK sdaA sdaB tdcB tdcG tnaA xapA ydfG ydiD,0.0166353674304436,0.458961474036851,0.65,0.458961474036851
+amp_c,AMP C10H12N5O7P,26,18,aceE acs amn deoC deoD eamA eutI fadD focA focB glpF lsrG metC pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB xdhC ydfG ydiD yicM,0.0164612522578932,0.458961474036851,0.668,0.458961474036851
+3ophb_c,3-Octaprenyl-4-hydroxybenzoate,13,5,abgA aroP gntP gntT gntU idnT pheP talA talB tolC tyrP yddG zwf,-0.00342212503549691,0.679941002949852,0.458,0.458
+gmp_c,GMP C10H12N5O8P,32,5,aceE acs adhE amn deoA deoD dsdA eamA eutI focA focB gpt gsk guaD hpt mhpF pta rbsK sdaA sdaB surE tdcB tdcG tdh tnaA xapB xdhC ydeV ygfQ yiaY yicM yjcD,-0.00877091308756169,0.769001490312966,0.456,0.456
+hxan_e,Hypoxanthine,18,8,aceE deoC dsdA eamA focA focB metC mmuM poxB rbsK sdaA sdaB tdcB tdcG tesB tnaA xapA xdhC,0.00459329700764755,0.455284552845528,0.544,0.455284552845528
+xan_e,Xanthine,18,9,aceE acs deoC eamA eutC eutI focA focB lsrF pta sdaA sdaB tdcB tdcG tnaA ybbW ydfG ylbA,0.0197409067389013,0.4544,0.976,0.4544
+hxan_e,Hypoxanthine,17,8,aceE deoC eamA focA focB metC mmuM pldA poxB sdaA sdaB surE tdcB tdcG tnaA xdhC ydfG,0.00341446710651694,0.452032520325203,0.59,0.452032520325203
+hxan_e,Hypoxanthine,18,8,aceE deoC dsdA eamA focA focB lsrG metC pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA xdhC,0.00297880040030068,0.452032520325203,0.51,0.452032520325203
+dgtp_c,DGTP C10H12N5O13P3,23,7,aceE ackA acs adhE amn deoC deoD dsdA focA focB mhpF mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tdh tnaA xapA yiaY,-0.0217561148653033,0.47244094488189,0.452,0.452
+ahcys_c,S-Adenosyl-L-homocysteine,29,2,aas aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB gcl kbl lldP luxS mhpF pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB yghK yicM,0.0370407529110128,0.451274362818591,0.626,0.451274362818591
+acald_e,Acetaldehyde,10,1,adhE aldB mhpF serC tdh ybbO yghA yiaY yjgB yqhD,-0.00486292249620089,0.768888888888889,0.448,0.448
+dgmp_c,DGMP C10H12N5O7P,20,18,aas aceE amn deoC deoD eamA focA focB glpF lsrF metC poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.00938513692229438,0.443886097152429,0.626,0.443886097152429
+dgmp_c,DGMP C10H12N5O7P,20,18,aas aceE amn deoC deoD dsdA eamA focA focB glpF lsrG metC poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA,0.0081612973811251,0.443886097152429,0.61,0.443886097152429
+dgmp_c,DGMP C10H12N5O7P,22,18,aceE ackA acs amn deoA deoD eamA eutC focA focB glpF mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tnaA xapA ydfG,0.007657298457843,0.443886097152429,0.556,0.443886097152429
+dgmp_c,DGMP C10H12N5O7P,21,18,aceE amn deoA deoD dsdA eamA focA focB fre glpF lsrG metC poxB rihC sdaA sdaB tdcB tdcG tesB tnaA xapA,0.00267386805231009,0.443886097152429,0.538,0.443886097152429
+dgmp_c,DGMP C10H12N5O7P,21,18,aceE amn deoA deoD eamA focA focB glpF metC poxB rihC sdaA sdaB tdcB tdcG tesA tnaA ugpQ xapA ydeV ydfG,0.0342875943343167,0.442211055276382,0.8,0.442211055276382
+damp_c,DAMP C10H12N5O6P,23,3,aceE ackA acs amn deoA deoD eamA focA focB glpF lsrG purT rihC sdaA sdaB tdcB tdcD tdcG tesA tnaA ugpQ xapA ydfG,0.0318755381939432,0.44215530903328,0.648,0.44215530903328
+for_e,Formate,16,3,ackA fdnG fdoH glcF kefF ldhA mdh ndh nuoE pntB purT serA tdcD wrbA yieF yniC,-0.0119312715711644,0.657320872274143,0.442,0.442
+dgdp_c,DGDP C10H12N5O10P2,21,13,aceE amn deoC deoD eamA focA focB glpF glpQ metC poxB rbsK sdaA sdaB tdcB tdcG tnaA ugpQ xapA ydeV ydfG,0.0529039644297248,0.44006309148265,0.906,0.44006309148265
+dgmp_c,DGMP C10H12N5O7P,20,18,aceE amn deoC deoD eamA focA focB glpF metC pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ydeV ydfG,0.0138089544180475,0.437185929648241,0.68,0.437185929648241
+dgmp_c,DGMP C10H12N5O7P,21,18,aceE amn deoA deoD eamA focA focB glpF metC nuoE poxB rbsK sdaA sdaB tdcB tdcG tesB tnaA xapA ydeV ydfG,0.0118812732385735,0.437185929648241,0.626,0.437185929648241
+phe__L_e,L-Phenylalanine,10,18,aroP gntP gntT gntU idnT talA talB tyrP yddG zwf,0.0181937172770354,0.434848484848485,0.618,0.434848484848485
+ahcys_c,S-Adenosyl-L-homocysteine,32,2,aceE ackA acs ade adhE aroP deoA deoD eamA focA focB lsrG mhpF purT rihC sdaA sdaB tdcB tdcD tdcG tdh tesA tnaA ugpQ xapA xapB ydfG yiaY yicE yicM yicO yieG,0.0323192701118124,0.434782608695652,0.57,0.434782608695652
+ahcys_c,S-Adenosyl-L-homocysteine,30,2,aceE ackA acs ade adhE aroP deoA deoD eamA focA focB kbl luxS mhpF pldA purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB ydfG yicE yicM yicO yieG,0.0307944446135983,0.43328335832084,0.58,0.43328335832084
+dgdp_c,DGDP C10H12N5O10P2,21,13,aceE acs adhE amn deoA deoD eutI focA focB kbl lsrG mhpF pta rbsK sdaA sdaB tdcB tdcG tnaA xapA ydfG,0.0528141567082351,0.43217665615142,0.904,0.43217665615142
+dgmp_c,DGMP C10H12N5O7P,25,18,aceE acs ade deoC deoD dsdA eamA eutI focA focB glpF lsrG pta rihC sdaA sdaB tdcB tdcG tesB tnaA xapA ygeD yicE yicO yieG,0.027985731820254,0.430485762144054,0.78,0.430485762144054
+dgmp_c,DGMP C10H12N5O7P,21,18,aceE acs amn deoA deoD dsdA eamA eutC eutI focA focB glpF lsrG pta rbsK sdaA sdaB tdcB tdcG tnaA xapA,0.0225613339003357,0.430485762144054,0.714,0.430485762144054
+amp_c,AMP C10H12N5O7P,35,18,aas aceE acs ahpF amn deoC deoD dsdA eamA eutI focA focB fre glcF glpF kefF ldhA lsrG mdh ndh nuoE pntB pta rihC sdaA sdaB serA tdcB tdcG tnaA tsx wrbA xapA yieF yniC,0.016288010392149,0.430485762144054,0.728,0.430485762144054
+adp_c,ADP C10H12N5O10P2,27,13,aceE acs amn deoC deoD dsdA eamA eutI focA focB glpF lsrG metC pldB pta rihC sdaA sdaB surE tdcB tdcG tesA tnaA tsx xapA xdhC yicM,0.034130553490144,0.427444794952681,0.864,0.427444794952681
+pnto__R_c,(R)-Pantothenate,28,7,aceE ackA acs adhE amn aroP deoA deoD eamA focA focB kbl mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tesA tnaA ugpQ xapA xapB ydfG yicM,0.0416150377428512,0.424471299093656,0.97,0.424471299093656
+dctp_c,DCTP C9H12N3O13P3,26,6,aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB kbl mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tesB tnaA xapA xapB yicM,0.0187338531430756,0.422556390977444,0.54,0.422556390977444
+pnto__R_c,(R)-Pantothenate,35,7,aceE ade adhE deoA deoD eamA fbp focA focB fsaA fsaB glpF glpX kbl metC mhpF nuoE poxB rihC sdaA sdaB tdcB tdcG tesB tnaA xapA xapB ydfG yfiK yggF yicE yicM yicO yidA yieG,0.0394066342691139,0.421450151057402,0.986,0.421450151057402
+pnto__R_c,(R)-Pantothenate,32,7,aceE ade adhE aldB deoA deoD eamA fbp focA focB fsaA fsaB glpX kbl mhpF nuoE poxB rihC sdaA sdaB tdcB tdcG tnaA xapA xapB ybbO ydfG yggF yghA yidA yjgB yqhD,0.0387439836983168,0.419939577039275,0.976,0.419939577039275
+pnto__R_c,(R)-Pantothenate,39,7,aas aceE acs amn aroP deoA deoD eamA entE eutI fadB focA focB gcl glpF gshB lldP metC mmuM mtr nuoE pta rbsK sdaA sdaB tdcB tdcG tnaA tnaB xapA xapB yddG ydfG yeaS yfcX yfiK yghK yicM yjeH,0.0346474721598411,0.419939577039275,0.97,0.419939577039275
+amp_c,AMP C10H12N5O7P,32,18,aceE acs amn deoA deoD eamA eutI fadD focA focB glpF gpt gsk guaD hpt metC pta rbsK sdaA sdaB surE tdcB tdcG tnaA xapB xdhC ydeV ydfG ydiD ygfQ yicM yjcD,-0.00179287560949621,0.418760469011725,0.46,0.418760469011725
+dgmp_c,DGMP C10H12N5O7P,25,18,aceE acs ade deoC deoD dsdA eamA eutI focA focB glpF lsrF pta rbsK sdaA sdaB tdcB tdcG tesA tnaA xapA ygeD yicE yicO yieG,0.0305015465917065,0.417085427135678,0.812,0.417085427135678
+for_e,Formate,8,3,aceE ackA deoD fdnG fdoH purT tdcD xapA,-0.0111547524155541,0.58411214953271,0.416,0.416
+oxur_c,Oxalureate,17,3,aceE adhE aldB allA deoC focA focB galP kbl mhpF mmuM poxB ybbO ybcF yghA yjgB yqhD,0.0283687084076907,0.413075780089153,0.588,0.413075780089153
+damp_c,DAMP C10H12N5O6P,20,3,aas aceE amn deoA deoD dsdA eamA focA focB glpF lsrG metC poxB rihC sdaA sdaB tdcB tdcG tnaA xapA,0.00553626575976843,0.412044374009509,0.542,0.412044374009509
+dgmp_c,DGMP C10H12N5O7P,22,18,aas aceE ackA acs amn deoA deoD eamA focA focB glpF purT rihC sdaA sdaB tdcB tdcD tdcG tnaA xapA ydeV ydfG,0.00189672920649512,0.410385259631491,0.48,0.410385259631491
+amp_c,AMP C10H12N5O7P,24,18,aceE acs amn deoA deoD dsdA eamA eutI focA focB glpF metC mmuM pldA pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB yicM,0.00125170053805238,0.410385259631491,0.498,0.410385259631491
+amp_c,AMP C10H12N5O7P,25,18,aceE acs adhE amn deoC deoD dsdA eamA eutI focA focB kbl mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tdk tnaA xapA xapB yicM,-0.0020239356160307,0.410385259631491,0.458,0.410385259631491
+hxan_c,Hypoxanthine,20,8,aceE deoC dsdA eamA focA focB lsrG metC poxB rbsK sdaA sdaB tdcB tdcG tesB tnaA xapA xdhC ygfQ yjcD,0.00141360693674506,0.408130081300813,0.502,0.408130081300813
+hxan_e,Hypoxanthine,19,8,aceE acs adhE deoC dsdA eutI focA focB kbl lsrG mhpF pta sdaA sdaB surE tdcB tdcG tnaA xdhC,-5.55814816994994e-05,0.408130081300813,0.502,0.408130081300813
+ade_c,Adenine,20,14,aceE ade adhE aldB apt deoC deoD focA focB kbl mhpF poxB xdhC ybbO yghA yicE yicO yieG yjgB yqhD,0.0449366016084809,0.400326797385621,0.908,0.400326797385621
+hxan_e,Hypoxanthine,19,8,aceE acs deoC dsdA eamA eutI focA focB lsrG pta rbsK sdaA sdaB tdcB tdcG tesB tnaA xapA xdhC,-0.00118349342308475,0.4,0.488,0.4
+for_e,Formate,6,3,aceE deoC eutI fdnG fdoH pta,-0.013281798378233,0.615264797507788,0.4,0.4
+xan_e,Xanthine,18,9,aas aceE allB deoA deoD eamA focA focB metC poxB sdaA sdaB tdcB tdcG tnaA xapA ybbW ydfG,0.018258305279382,0.3968,0.964,0.3968
+dhpmp_c,Dihydroneopterin monophosphate,34,7,aas aceE ackA acs ade deoC deoD dsdA eamA fadB focA focB glpF gshA lsrF metC purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA tolC udp xapA xapB yfcX yfiK yicE yicM yicO yieG,-0.010256405263545,0.507598784194529,0.392,0.392
+for_e,Formate,7,3,aceE adhE eutI fdnG fdoH mhpF pta,-0.0145333401385002,0.669781931464175,0.39,0.39
+for_c,Formate,8,3,aceE ackA adhE focA focB mhpF purT tdcD,-0.0173304292984614,0.605919003115265,0.388,0.388
+hxan_c,Hypoxanthine,21,8,aceE deoC dsdA eamA focA focB metC pldB poxB rbsK sdaA sdaB tdcB tdcG tesA tnaA xapA xdhC ydeV ygfQ yjcD,-0.00203168219669191,0.382113821138211,0.46,0.382113821138211
+hxan_c,Hypoxanthine,20,8,aceE deoC eamA focA focB metC pldA poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA xdhC ydeV ydfG ygfQ yjcD,-0.00453653755967696,0.382113821138211,0.398,0.382113821138211
+cmp_c,CMP C9H12N3O8P,6,11,cmk codA rbsK udk udp xapB,-0.0134194427383289,0.821100917431193,0.38,0.38
+for_e,Formate,7,3,aceE adhE fdnG fdoH mhpF poxB sucA,-0.0156315769440038,0.665109034267913,0.376,0.376
+for_e,Formate,10,3,aceE ackA fdnG fdoH gabD nuoE purT sucA tdcD yneI,-0.0263833359653628,0.666666666666667,0.376,0.376
+for_c,Formate,7,3,aceE ackA deoC focA focB purT tdcD,-0.0166572633839412,0.58411214953271,0.372,0.372
+damp_c,DAMP C10H12N5O6P,20,3,aas aceE amn deoC deoD dsdA eamA focA focB glpF metC poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA ydeV,-0.00692886660118359,0.370839936608558,0.496,0.370839936608558
+damp_c,DAMP C10H12N5O6P,22,3,aas aceE ackA acs amn deoA deoD eamA focA focB glpF lsrG purT rihC sdaA sdaB tdcB tdcD tdcG tnaA xapA ydfG,-0.00852425861957085,0.369255150554675,0.432,0.369255150554675
+damp_c,DAMP C10H12N5O6P,20,3,aceE amn deoC deoD eamA focA focB glpF lsrF metC pldA poxB rihC sdaA sdaB tdcB tdcG tnaA xapA ydfG,-0.0283949874501308,0.369255150554675,0.372,0.369255150554675
+xan_e,Xanthine,18,9,aceE acs deoC deoD eamA eutI focA focB pldA pta sdaA sdaB tdcB tdcG tnaA ybbW ydfG ylbA,0.0203368821851042,0.368,0.978,0.368
+xan_e,Xanthine,18,9,aas aceE acs deoC eamA eutI focA focB lsrG pta sdaA sdaB tdcB tdcG tnaA ybbW ydfG ylbA,0.0192891238481758,0.368,0.976,0.368
+xan_e,Xanthine,21,9,aceE ackA acs allC deoA deoD eamA focA focB purT sdaA sdaB tdcB tdcD tdcG tesA tnaA ugpQ xapA ybbW ydfG,0.0146664007653258,0.368,0.924,0.368
+ametam_c,S-Adenosylmethioninamine,33,2,aceE acs adhE amn aroP deoC deoD eamA eutI focA focB guaD mhpF mmuM pta rbsK sdaA sdaB surE tdcB tdcG tdh tdk tesA tnaA xapB xdhC ydfG ygeD ygfQ yiaY yicM yjcD,0.0279031529517955,0.367781155015198,0.616,0.367781155015198
+duri_c,Deoxyuridine,27,6,aceE ackA acs adhE amn aroP deoA deoD dsdA eamA focA focB kbl mhpF mmuM pldA purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB yicM,-0.00881487796215661,0.366176470588235,0.432,0.366176470588235
+hxan_c,Hypoxanthine,19,8,aceE deoC eamA eutC focA focB metC mmuM poxB sdaA sdaB surE tdcB tdcG tnaA xdhC ydfG ygfQ yjcD,-0.00493049531931204,0.359349593495935,0.42,0.359349593495935
+hxan_c,Hypoxanthine,31,8,aas aceE allC deoC eamA eutI focA focB glcF glpK kefF ldhA mdh metC mmuM ndh nuoE pntB poxB pta sdaA sdaB tdcB tdcG tnaA wrbA ydfG ygaF ygfQ yieF yjcD,-0.00494065209023979,0.354471544715447,0.426,0.354471544715447
+dhpt_c,Dihydropteroate,37,2,aceE acs ade adhE amn aroP deoA deoD eamA eutI focA focB gcl lldP mhpF mmuM mtr pldA pta rbsK sdaA sdaB tdcB tdcG tdh tnaA tnaB tolC xapA xapB yddG ydfG yeaS yghK yiaY yicM yjeH,-0.0189926062380562,0.352941176470588,0.368,0.352941176470588
+for_c,Formate,19,3,aldB focA focB glcF glpK kefF ldhA mdh ndh nuoE pntB poxB serA wrbA ybbO yghA yieF yjgB yqhD,0.0196827720541921,0.348909657320872,0.678,0.348909657320872
+for_c,Formate,15,3,eutI focA focB glcF kefF ldhA mdh ndh nuoE pntB pta serA wrbA yieF yniC,0.00858333343738167,0.348909657320872,0.574,0.348909657320872
+urate_c,Urate C5H4N4O3,18,4,aceE deoA deoD eamA focA focB metC poxB sdaA sdaB tdcB tdcG tesB tnaA xapA ybbW ydfG ylbA,0.00239446421289992,0.3486646884273,0.544,0.3486646884273
+3ophb_c,3-Octaprenyl-4-hydroxybenzoate,11,5,abgT aroP gcd pheP talA talB tolC tyrP yddG yliI zwf,-0.0252648667628572,0.68141592920354,0.348,0.348
+oxur_c,Oxalureate,19,3,aceE acs adhE allA deoC eutI focA focB kbl lsrG mhpF pta sdaA sdaB tdcB tdcG tnaA ybcF ydfG,0.0135959908568633,0.347696879643388,0.536,0.347696879643388
+5apru_c,5-Amino-6-(5'-phosphoribosylamino)uracil,30,5,aas aceE ackA acs adhE amn aroP deoA deoD dsdA eamA focA focB gcl kbl lldP mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB yghK yicM,-0.0189717502516842,0.345588235294118,0.4,0.345588235294118
+q8_c,Ubiquinone-8,38,3,aas aceE ackA acs ade aroP deoA deoD eamA entB fadE focA focB ggt glpF metC mtr purT rihC sdaA sdaB sucC tdcB tdcD tdcG tnaA tnaB xapA xapB yddG ydeV ydfG yfiK ygfH yicE yicM yicO yieG,-0.0230188126289154,0.344624447717231,0.424,0.344624447717231
+for_c,Formate,10,3,aceE focA focB katE katG mdh mqo nuoE poxB serC,-0.0336983867018629,0.669781931464175,0.342,0.342
+urate_c,Urate C5H4N4O3,19,4,aceE acs adhE allC deoC dsdA eutI focA focB kbl mhpF pta sdaA sdaB tdcB tdcG tnaA ybbW ydeV,-0.0126695673044059,0.338278931750742,0.39,0.338278931750742
+itp_c,ITP C10H11N4O14P3,26,8,aceE acs amn deoA deoD dsdA eamA eutI fadD focA focB glpF metC mmuM pta rihC sdaA sdaB surE tdcB tdcG tnaA tsx xapA ydiD yicM,0.00186638554377273,0.336890243902439,0.486,0.336890243902439
+xan_e,Xanthine,23,9,aceE adhE aldB allC deoC dsdA focA focB kbl lsrG metC mhpF poxB sdaA sdaB tdcB tdcG tnaA ybbO ybbW yghA yjgB yqhD,0.0110355339408525,0.3344,0.912,0.3344
+db4p_c,"3,4-dihydroxy-2-butanone 4-phosphate",15,1,acs edd eutI gabT glpK gnd maeB pflB pflC pntB pta puuE serB tdcE ydeV,-0.0330109669926211,0.393805309734513,0.334,0.334
+xan_e,Xanthine,18,9,aceE allC deoA deoD eamA eutC focA focB metC poxB sdaA sdaB tdcB tdcG tnaA xapA ybbW ydfG,0.0172125673823637,0.3328,0.962,0.3328
+itp_c,ITP C10H11N4O14P3,26,8,aceE acs amn deoC deoD eamA eutI focA focB glpF glpQ metC mmuM pta rihC sdaA sdaB tdcB tdcG tnaA ugpB xapA xapB ydfG ygeD yicM,-0.00625693672123382,0.332317073170732,0.45,0.332317073170732
+hxan_c,Hypoxanthine,20,8,aas aceE deoC eamA focA focB metC poxB rbsK sdaA sdaB tdcB tdcG tnaA xapA xdhC ydeV ydfG ygfQ yjcD,-0.00805922319612721,0.341463414634146,0.332,0.332
+ahcys_c,S-Adenosyl-L-homocysteine,30,2,aceE ackA acs ade adhE aroP deoA deoD dsdA eamA focA focB kbl luxS mhpF pldA purT rihC sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB yicE yicM yicO yieG,-0.0105731503763232,0.331334332833583,0.428,0.331334332833583
+urate_c,Urate C5H4N4O3,18,4,aceE deoC eamA focA focB katE katG lsrG metC pldA poxB sdaA sdaB tdcB tdcG tnaA ydfG ylbA,-0.0254104303234173,0.338278931750742,0.328,0.328
+hxan_c,Hypoxanthine,24,8,aas aceE deoA deoD dsdA eamA focA focB metC mmuM poxB sdaA sdaB surE tdcB tdcG tnaA xapA xdhC ygfQ yicE yicO yieG yjcD,-0.00570065545864816,0.326829268292683,0.428,0.326829268292683
+ahcys_c,S-Adenosyl-L-homocysteine,31,2,aas aceE ackA acs adhE amn aroP deoC deoD eamA focA focB gcl kbl lldP luxS mhpF purT rbsK sdaA sdaB tdcB tdcD tdcG tdk tnaA xapA xapB ydfG yghK yicM,-0.0196635151767599,0.320839580209895,0.388,0.320839580209895
+amp_c,AMP C10H12N5O7P,25,18,aceE acs ade adhE amn deoA deoD dsdA eamA eutI focA focB kbl lsrF mhpF pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB yicM,-0.0137926754988298,0.433835845896147,0.32,0.32
+gdptp_c,Guanosine 3'-diphosphate 5'-triphosphate,32,3,aceE acs ade amn deoC deoD dsdA eamA eutI fadD focA focB glpF katE katG lsrG maeB mdh metC mqo pta rihC sdaA sdaB sfcA tdcB tdcG tnaA xapA xapB ydiD yicM,-0.0308939739519725,0.327407407407407,0.32,0.32
+for_e,Formate,8,3,aceE ackA adhE fdnG fdoH mhpF purT tdcD,-0.0350016976285343,0.669781931464175,0.318,0.318
+gdptp_c,Guanosine 3'-diphosphate 5'-triphosphate,26,3,aceE ackA acs amn deoA deoD eamA focA focB fre glpF metC mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tesB tnaA xapA xapB ydfG yicM,-0.0409715301491497,0.314074074074074,0.32,0.314074074074074
+for_c,Formate,7,3,aceE focA focB mdh mqo nuoE sucA,-0.0288234057192778,0.665109034267913,0.312,0.312
+4ppan_c,D-4'-Phosphopantothenate,26,4,aceE acs adhE amn aroP deoA deoD eamA eutI focA focB kbl mhpF mmuM pldA pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB ydfG yicM,-0.00521000003492532,0.306060606060606,0.39,0.306060606060606
+hxan_e,Hypoxanthine,18,8,aceE deoC eamA eutC focA focB metC poxB rihC sdaA sdaB tdcB tdcG tnaA xapA xdhC ydeV ydfG,-0.00890004524679126,0.341463414634146,0.302,0.302
+urate_c,Urate C5H4N4O3,18,4,aceE allB deoA deoD dsdA eamA focA focB metC poxB sdaA sdaB tdcB tdcG tesB tnaA xapA ybbW,-0.0284032483717508,0.326409495548961,0.302,0.302
+oxur_c,Oxalureate,18,3,aceE adhE aldB deoC focA focB gcl glk kbl lsrF mak mhpF poxB ybbO ybcF yghA yjgB yqhD,-0.0090620902865794,0.298662704309064,0.476,0.298662704309064
+damp_c,DAMP C10H12N5O6P,20,3,aceE amn deoA deoD dsdA eamA focA focB glpF lsrF metC pldA poxB rihC sdaA sdaB tdcB tdcG tnaA xapA,-0.0495452251772133,0.335974643423138,0.298,0.298
+urdglyc_c,(-)-Ureidoglycolate,26,6,aceE ackA acs adhE deoA deoD focA focB gcl gpt gsk hpt lsrF mhpF purT sdaA sdaB tdcB tdcD tdcG tdh tnaA ybbW ybcF ydfG yiaY,-0.0693176753945333,0.36998514115899,0.298,0.298
+amp_c,AMP C10H12N5O7P,27,18,aceE acs ade amn cmk deoC deoD dsdA eamA eutC eutI focA focB glpF lsrG metC nuoE pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB yicM,-0.0198677378658501,0.435510887772194,0.294,0.294
+urate_c,Urate C5H4N4O3,19,4,aceE deoA deoD dsdA eamA focA focB katE katG metC pldA poxB sdaA sdaB tdcB tdcG tnaA xapA ylbA,-0.0244686478949949,0.338278931750742,0.294,0.294
+dgmp_c,DGMP C10H12N5O7P,23,18,aceE ackA acs amn deoA deoD dsdA eamA focA focB glpF lsrF pldB purT rihC sdaA sdaB tdcB tdcD tdcG tesB tnaA xapA,-0.0278502911083733,0.440536013400335,0.292,0.292
+hxan_c,Hypoxanthine,25,8,aceE deoA deoD dsdA eamA focA focB metC mmuM pldB poxB sdaA sdaB surE tdcB tdcG tesA tnaA xapA xdhC ygfQ yicE yicO yieG yjcD,-0.00760735969894803,0.289430894308943,0.36,0.289430894308943
+ahcys_c,S-Adenosyl-L-homocysteine,30,2,aas aceE ackA acs ade adhE aroP deoA deoD dsdA eamA focA focB kbl lsrF mhpF purT rihC sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB yicE yicM yicO yieG,-0.0405083618868247,0.287856071964018,0.332,0.287856071964018
+ametam_c,S-Adenosylmethioninamine,28,2,aceE acs adhE amn aroP deoA deoD eamA eutI focA focB mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tdh tesA tnaA ugpQ xapA xapB ydfG yiaY yicM,0.0137629711758871,0.287234042553192,0.54,0.287234042553192
+3psme_c,5-O-(1-Carboxyvinyl)-3-phosphoshikimate,10,2,aroP gntP gntT gntU idnT talA talB tyrP ybhE yddG,0.0561140166405386,0.287202380952381,0.876,0.287202380952381
+3psme_c,5-O-(1-Carboxyvinyl)-3-phosphoshikimate,8,2,aroP gcd talA talB tyrP ybhE yddG yliI,0.0479341084512118,0.287202380952381,0.79,0.287202380952381
+for_e,Formate,7,3,aceE ackA deoC fdnG fdoH purT tdcD,-0.0368529986183101,0.666666666666667,0.286,0.286
+6hmhpt_c,6-hydroxymethyl dihydropterin,54,3,aceE ade adhE aldB amn aroP astE deoC deoD dsdA eamA focA focB gpmI guaC hyi idnD idnO ldhA lldD lldP mdh metC mhpF mmuM nagD pgm pgpB pldA poxB putA rihC sdaA sdaB serA sfcA sthA tdcB tdcG tdh tdk tnaA xapA xapB yahK ybbO ybiV yghA yghK yiaY yicM yjgB ykgE yqhD,-0.0441037844906434,0.285714285714286,0.294,0.285714285714286
+dgmp_c,DGMP C10H12N5O7P,22,18,aceE ackA acs amn deoC deoD dsdA eamA eutC focA focB glpF lsrF purT rihC sdaA sdaB tdcB tdcD tdcG tnaA xapA,-0.0203663163510217,0.433835845896147,0.284,0.284
+ahcys_c,S-Adenosyl-L-homocysteine,32,2,aceE ackA acs ade adhE aroP deoA deoD dsdA eamA focA focB lsrF mhpF purT rbsK sdaA sdaB tdcB tdcD tdcG tdh tesB tnaA xapA xapB ygeD yiaY yicE yicM yicO yieG,-0.0416196089830202,0.28335832083958,0.31,0.28335832083958
+ahcys_c,S-Adenosyl-L-homocysteine,30,2,aceE ackA acs ade adhE aroP deoA deoD dsdA eamA focA focB kbl lsrF mhpF pldA purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB yicE yicM yicO yieG,-0.0438488173077599,0.28335832083958,0.322,0.28335832083958
+4ppan_c,D-4'-Phosphopantothenate,27,4,aceE acs adhE amn aroP deoC deoD eamA eutI focA focB kbl mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdk tesB tnaA xapA xapB ydfG yicM,-0.0135112419965799,0.283333333333333,0.3,0.283333333333333
+dctp_c,DCTP C9H12N3O13P3,28,6,aceE acs adhE amn aroP deoC deoD dsdA eamA eutI focA focB mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdh tdk tesB tnaA xapA xapB yiaY yicM,-0.0569278308057984,0.282706766917293,0.282,0.282
+damp_c,DAMP C10H12N5O6P,22,3,aas aceE ackA acs amn deoC deoD eamA focA focB glpF lsrF purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA ydfG,-0.0479189795136322,0.356576862123613,0.28,0.28
+23ddhb_c,"2,3-Dihydro-2,3-dihydroxybenzoate",5,6,gcd talA talB yliI zwf,-0.0659842774952238,0.294378698224852,0.28,0.28
+3psme_c,5-O-(1-Carboxyvinyl)-3-phosphoshikimate,8,2,aroP gcd talA talB tyrP yddG yliI zwf,-0.0162852482682033,0.27827380952381,0.386,0.27827380952381
+oxur_c,Oxalureate,19,3,aceE adhE aldB apt deoD focA focB gcl gpt gsk hpt kbl mhpF poxB ybbO ybcF yghA yjgB yqhD,-0.0141031201085821,0.277860326894502,0.41,0.277860326894502
+hxan_c,Hypoxanthine,21,8,aceE acs deoC eamA eutC eutI focA focB mmuM pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xdhC ydfG ygfQ yjcD,-0.014065408838429,0.292682926829268,0.276,0.276
+fum_c,Fumarate,15,10,ahpF bcp bisC btuE fre katE katG maeB mdh mqo msrA sfcA ychM yeaA yebR,-0.0254476264843524,0.4032,0.27,0.27
+urate_c,Urate C5H4N4O3,19,4,aas aceE acs deoC dsdA eamA eutI focA focB katE katG pta sdaA sdaB tdcB tdcG tnaA ydeV ylbA,-0.0291792189792321,0.326409495548961,0.27,0.27
+4ppan_c,D-4'-Phosphopantothenate,31,4,aceE acs ade adhE aroP deoC deoD dsdA eamA eutI focA focB kbl mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tdk tesA tnaA ugpQ xapA xapB yicE yicM yicO yieG,0.00913663567126417,0.26969696969697,0.546,0.26969696969697
+4ppan_c,D-4'-Phosphopantothenate,26,4,aas aceE acs adhE amn aroP deoA deoD eamA eutI focA focB kbl mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB ydfG yicM,0.00245018122385117,0.26969696969697,0.492,0.26969696969697
+oxur_c,Oxalureate,19,3,aceE acs adhE allA deoC dsdA eutI focA focB kbl mhpF pta sdaA sdaB tdcB tdcG tnaA ybcF ydeV,-0.022720444225683,0.268945022288262,0.39,0.268945022288262
+3psme_c,5-O-(1-Carboxyvinyl)-3-phosphoshikimate,6,2,aroP gnd talA talB tyrP yddG,0.0609977778463795,0.251488095238095,0.822,0.251488095238095
+4ppan_c,D-4'-Phosphopantothenate,27,4,aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tdh tesB tnaA xapA xapB yiaY yicM,-0.0198476770567849,0.328787878787879,0.238,0.238
+ametam_c,S-Adenosylmethioninamine,27,2,aas aceE acs adhE amn aroP deoC deoD eamA eutI focA focB kbl mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tdk tnaA xapA xapB ydfG yicM,-0.0211565738860109,0.235562310030395,0.37,0.235562310030395
+ametam_c,S-Adenosylmethioninamine,25,2,aas aceE acs amn deoA deoD eamA eutC eutI focA focB glpF metC mmuM pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB ydfG yicM,-0.024184535690837,0.235562310030395,0.308,0.235562310030395
+ametam_c,S-Adenosylmethioninamine,29,2,aceE ackA acs adhE amn aroP deoC deoD eamA eutC focA focB kbl mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tdk tesA tnaA xapA xapB ydfG yicM,-0.0365682091198673,0.223404255319149,0.28,0.223404255319149
+ametam_c,S-Adenosylmethioninamine,34,2,aceE adhE aldB amn aroP deoA deoD eamA focA focB metC mhpF mmuM pldA poxB rihC sdaA sdaB sucC tdcB tdcG tdh tnaA xapA xapB ybbO ydfG yfiK ygfH yghA yiaY yicM yjgB yqhD,-0.0298832822577455,0.221884498480243,0.314,0.221884498480243
+ametam_c,S-Adenosylmethioninamine,27,2,aas aceE acs adhE amn aroP deoA deoD eamA eutI focA focB mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdh tnaA xapA xapB ydfG yiaY yicM,-0.0374839739419985,0.221884498480243,0.3,0.221884498480243
+oxur_c,Oxalureate,22,3,aceE ackA acs adhE deoA deoD focA focB gcl kbl lsrG mhpF purT sdaA sdaB tdcB tdcD tdcG tnaA xapA ybcF ydfG,-0.0552370929225204,0.294205052005944,0.216,0.216
+ametam_c,S-Adenosylmethioninamine,34,2,aceE adhE aldB amn aroP cmk deoA deoD eamA focA focB kbl metC mhpF mmuM pldB poxB rbsK sdaA sdaB sucC tdcB tdcG tnaA xapA xapB ybbO ydfG yfiK ygfH yghA yicM yjgB yqhD,-0.0266455850811283,0.214285714285714,0.326,0.214285714285714
+ametam_c,S-Adenosylmethioninamine,29,2,aceE acs adhE amn aroP deoC deoD eamA eutI focA focB mhpF mmuM pldB pta rbsK sdaA sdaB tdcB tdcG tdh tdk tesA tnaA xapA xapB ydfG yiaY yicM,-0.0391644044398891,0.214285714285714,0.268,0.214285714285714
+ametam_c,S-Adenosylmethioninamine,27,2,aceE acs adhE amn aroP deoA deoD eamA eutI focA focB mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdh tesB tnaA xapA xapB ydfG yiaY yicM,-0.0473535614801654,0.214285714285714,0.262,0.214285714285714
+urate_c,Urate C5H4N4O3,17,4,aceE deoC dsdA eamA focA focB lsrG metC pldA poxB sdaA sdaB tdcB tdcG tnaA ybbW ylbA,-0.0358077106192767,0.327893175074184,0.212,0.212
+imp_c,IMP C10H11N4O8P,25,5,aceE acs adhE amn deoC deoD dsdA eamA eutI focA focB kbl mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tdk tnaA tsx xapA xapB,-0.0584042445050603,0.209439528023599,0.212,0.209439528023599
+ametam_c,S-Adenosylmethioninamine,24,2,aceE acs amn deoA deoD eamA eutI focA focB glpF metC mmuM pldA pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB ydfG yicM,-0.0526071292412968,0.206686930091185,0.228,0.206686930091185
+pyr_e,Pyruvate,14,5,aceE fbp focA focB fsaA fsaB gadA gadB glpX poxB sucA ydcW yggF yidA,-0.0234901588446125,0.201820940819423,0.322,0.201820940819423
+ametam_c,S-Adenosylmethioninamine,26,2,aceE ackA acs amn deoA deoD eamA eutC focA focB glpF metC mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tesA tnaA xapA xapB ydfG yicM,-0.0556646700015238,0.206686930091185,0.2,0.2
+itp_c,ITP C10H11N4O14P3,27,8,aceE ackA acs amn deoA deoD dsdA eamA focA focB glpF glpQ metC mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tnaA ugpB xapA xapB ygeD yicM,-0.0661033464269188,0.216463414634146,0.196,0.196
+eig3p_c,D-erythro-1-(Imidazol-4-yl)glycerol 3-phosphate,37,3,aceE ackA acs amn aroP deoA deoD dsdA eamA entB fadD focA focB gcl ggt glpF metC mmuM mtr purT rihC sdaA sdaB tdcB tdcD tdcG tnaA tnaB xapA xapB xdhC yddG ydiD yeaS yfiK yicM yjeH,-0.0413387733587134,0.263235294117647,0.192,0.192
+pyr_e,Pyruvate,15,5,aceE allC deoC fbp focA focB fsaA fsaB gadA gadB glpX poxB sucA yggF yidA,-0.031932022557407,0.186646433990895,0.27,0.186646433990895
+pyr_e,Pyruvate,15,5,aceE deoC fbp focA focB fsaA fsaB gadA gadB glpX poxB sucA xdhC yggF yidA,-0.0351236278855617,0.186646433990895,0.246,0.186646433990895
+ametam_c,S-Adenosylmethioninamine,27,2,aas aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdh tnaA xapA xapB yiaY yicM,-0.0552550760908974,0.180851063829787,0.23,0.180851063829787
+ametam_c,S-Adenosylmethioninamine,28,2,aceE ackA acs adhE amn aroP deoA deoD dsdA eamA eutC focA focB glpQ kbl mhpF mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB yicM,-0.0555656006650938,0.180851063829787,0.194,0.180851063829787
+ametam_c,S-Adenosylmethioninamine,27,2,aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB mhpF mmuM pldA pta rbsK sdaA sdaB tdcB tdcG tdh tnaA xapA xapB yiaY yicM,-0.0577168755912358,0.180851063829787,0.222,0.180851063829787
+ametam_c,S-Adenosylmethioninamine,27,2,aas aceE ackA acs adhE amn aroP deoA deoD eamA focA focB kbl mhpF mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB ydfG yicM,-0.064877036048343,0.180851063829787,0.2,0.180851063829787
+dgmp_c,DGMP C10H12N5O7P,27,18,aceE acs adhE deoC dsdA eamA eutI focA focB mdh mhpF mmuM mqo nuoE pta sdaA sdaB surE tdcB tdcG tdh tnaA xapB xdhC ygfQ yiaY yjcD,-0.0338231847363131,0.490787269681742,0.178,0.178
+oxur_c,Oxalureate,20,3,aceE ackA acs adhE deoD fbp focA focB fsaA fsaB glpX mhpF purT tdcD tdh xapA ybcF yggF yiaY yidA,-0.0733514382139332,0.283803863298663,0.178,0.178
+hxan_e,Hypoxanthine,22,8,aas aceE deoA deoD eamA focA focB metC poxB sdaA sdaB surE tdcB tdcG tnaA xapA xdhC ydeV ydfG yicE yicO yieG,-0.0132740997204809,0.172357723577236,0.294,0.172357723577236
+23ddhb_c,"2,3-Dihydro-2,3-dihydroxybenzoate",7,6,gntP gntT gntU idnT talA talB zwf,-0.0111882709793094,0.168639053254438,0.42,0.168639053254438
+4ppan_c,D-4'-Phosphopantothenate,32,4,aceE ackA acs adhE amn aroP deoA deoC deoD dsdA eamA focA focB guaD kbl mhpF mmuM pldA purT rbsK sdaA sdaB surE tdcB tdcD tdcG tnaA xapB xdhC ygfQ yicM yjcD,-0.0209478393220199,0.316666666666667,0.168,0.168
+dctp_c,DCTP C9H12N3O13P3,42,6,aceE acs ade adhE ahpF amn bcp bisC btuE deoA deoD dsdA eamA eutI focA focB fre katE katG kbl maeB mdh mhpF mqo msrA nuoE pta rbsK sdaA sdaB sfcA tdcB tdcG tesB tnaA xapA xapB ychM ydeV yeaA yebR yicM,-0.0793317617078265,0.221052631578947,0.166,0.166
+4ppan_c,D-4'-Phosphopantothenate,27,4,aceE ackA acs adhE amn aroP deoA deoD eamA focA focB kbl mhpF mmuM pldA purT rihC sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB ydfG yicM,-0.0268207405495919,0.325757575757576,0.162,0.162
+ametam_c,S-Adenosylmethioninamine,24,2,aceE acs amn deoC deoD eamA eutI focA focB glpF metC mmuM pldA pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB ydfG yicM,-0.0751949724897566,0.180851063829787,0.156,0.156
+xmp_c,Xanthosine 5'-phosphate,26,8,aceE ackA acs allB amn deoC deoD eamA eutC focA focB glpF lsrF metC purT rihC sdaA sdaB surE tdcB tdcD tdcG tesA tnaA xapA ydfG,-0.0708005457834675,0.25,0.148,0.148
+phe__L_c,L-Phenylalanine,7,18,aroP gnd pheP talA talB tyrP yddG,0.00909486411544106,0.136363636363636,0.55,0.136363636363636
+4ppan_c,D-4'-Phosphopantothenate,37,4,aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB gcd hyi idnD idnO mdh mhpF nagD pta rihC sdaA sdaB sthA tdcB tdcG tdh tnaA xapA xapB xdhC yahK ybiV ydeV yiaY yicM yliI,-0.0237432183393559,0.354545454545455,0.136,0.136
+lald__D_c,D-Lactaldehyde,26,9,acs adhE adhP ahpF eutI focA focB fre gcl glcF gpmI kefF ldhA mdh mqo ndh nuoE pgm pntB pta ssuE wrbA ycdK ydjG ygaF yieF,-0.0459686128577439,0.325443786982249,0.136,0.136
+itp_c,ITP C10H11N4O14P3,26,8,aceE ackA acs amn deoC deoD dsdA eamA focA focB glpF metC mmuM pldA purT rbsK sdaA sdaB surE tdcB tdcD tdcG tnaA tsx xapA yicM,-0.0878201462916731,0.195121951219512,0.13,0.13
+glyc__R_e,(R)-Glycerate,29,4,aceE acs adhE amn aroP deoA deoD eamA eutI focA focB garK glpQ glxK kbl mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tnaA ugpQ xapA xapB ydfG yicM,-0.0124966726353881,0.128983308042489,0.272,0.128983308042489
+xmp_c,Xanthosine 5'-phosphate,26,8,aas aceE ackA amn deoA deoD eamA focA focB ggt glpF metC mmuM poxB purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB ydfG yfiK,-0.0774870734571074,0.217455621301775,0.122,0.122
+glyc__R_e,(R)-Glycerate,28,4,aas aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB garK glxK kbl mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB yicM,-0.0262356909385581,0.119878603945372,0.142,0.119878603945372
+4ppan_c,D-4'-Phosphopantothenate,29,4,aceE ackA acs adhE amn aroP deoA deoD dsdA eamA focA focB glpQ kbl mhpF mmuM pldB purT rihC sdaA sdaB tdcB tdcD tdcG tnaA ugpB xapA xapB yicM,-0.0302612670034936,0.316666666666667,0.118,0.118
+xmp_c,Xanthosine 5'-phosphate,25,8,aceE ackA acs ade adhE amn deoA deoD eamA focA focB kbl lsrG mhpF purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB ydfG,-0.0776489461724728,0.215976331360947,0.118,0.118
+ser__D_c,D-Serine,18,4,aceE acs deoA deoD dsdA eamA eutC eutI focA focB pta sdaA sdaB tdcB tdcG tnaA xapA xdhC,-0.0470748672254757,0.116169544740973,0.318,0.116169544740973
+5aprbu_c,5-Amino-6-(5'-phosphoribitylamino)uracil,37,3,aceE ackA acs amn deoC deoD eamA focA focB gadC glpF gltP gltS gpmI guaD metC mmuM pgm purT rbsK sdaA sdaB surE tdcB tdcD tdcG tesA tnaA ugpQ xapB xdhC ydfG yeaB yfiK ygfQ yicM yjcD,-0.0614182244576425,0.112426035502959,0.234,0.112426035502959
+cytd_e,Cytidine,8,9,cmk codA rihA rihB rihC tsx udk udp,0.000756939690354543,0.107424960505529,0.54,0.107424960505529
+dmpp_c,Dimethylallyl diphosphate,26,13,aas aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB kbl mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB yicM,-0.0409975069547803,0.107352941176471,0.194,0.107352941176471
+ametam_c,S-Adenosylmethioninamine,32,2,aas aceE acs amn deoA deoD dsdA eamA eutI focA focB glpF gpt gsk guaD hpt metC mmuM pta rbsK sdaA sdaB surE tdcB tdcG tnaA xapB xdhC ygfQ ygiN yicM yjcD,-0.0520582311157335,0.106382978723404,0.178,0.106382978723404
+glyc__R_e,(R)-Glycerate,29,4,aceE acs adhE amn aroP deoA deoD eamA eutI focA focB garK glxK kbl mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tesA tnaA ugpQ xapA xapB ydfG yicM,-0.00446727434405663,0.106221547799697,0.366,0.106221547799697
+xmp_c,Xanthosine 5'-phosphate,24,8,aceE ackA acs adhE amn deoA deoD eamA focA focB kbl mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB ydfG,-0.0807781039999032,0.217455621301775,0.102,0.102
+amet_c,S-Adenosyl-L-methionine,27,4,aas aceE ackA acs amn deoA deoD eamA focA focB fre glpF metC mmuM purT rbsK sdaA sdaB surE tdcB tdcD tdcG tnaA tsx xapA ydfG yicM,-0.062276121030139,0.136363636363636,0.094,0.094
+phe__L_c,L-Phenylalanine,11,18,aroP gntP gntT gntU idnT pheP talA talB tyrP ybhE yddG,0.00186917669188788,0.0939393939393939,0.466,0.0939393939393939
+phe__L_c,L-Phenylalanine,9,18,aroP gcd pheP talA talB tyrP ybhE yddG yliI,0.00123828954307019,0.0939393939393939,0.42,0.0939393939393939
+glyclt_c,Glycolate C2H3O3,34,4,aceE acs adhE amn aroP deoC deoD dsdA eamA eutI focA focB garK garP glxK gudP kbl lldP mhpF mmuM pldB pta rbsK sdaA sdaB tdcB tdcG tdk tesA tnaA xapA xapB yghK yicM,-0.0329483614896165,0.250368188512518,0.09,0.09
+ahcys_c,S-Adenosyl-L-homocysteine,61,2,aceE adhE aldB allB amn aroP astC cls cmk deoA deoD eamA fadE focA focB garK garP gpmI guaC gudP hyi idnD idnO idnT ldhA lldD lldP luxS mdh metC mhpF nagD pgm pldB poxB putA rbsK sdaA sdaB serA sfcA sthA tdcB tdcG tdh tnaA xapA xapB yahK ybbO ybbW ybhO ybiV ydfG yghA yghK yiaY yicM yjgB ykgE yqhD,-0.0653992709652571,0.0899550224887556,0.184,0.0899550224887556
+ahcys_c,S-Adenosyl-L-homocysteine,31,2,aceE acs adhE amn aroP deoA deoD dsdA eamA entB eutI focA focB gcl kbl lldP luxS mhpF nuoE pta rihC sdaA sdaB tdcB tdcG tesB tnaA xapA xapB yghK yicM,-0.0726169299998701,0.0899550224887556,0.236,0.0899550224887556
+csn_c,Cytosine,5,9,cmk codA rbsK udk udp,-0.0594416064829617,0.0898379970544919,0.332,0.0898379970544919
+amet_c,S-Adenosyl-L-methionine,33,4,aas aceE adhE aldB amn aroP deoA deoD eamA focA focB kbl metC mhpF mmuM poxB rihC sdaA sdaB sucC tdcB tdcG tnaA xapA xapB ybbO ydfG yfiK ygfH yghA yicM yjgB yqhD,-0.0276434985790846,0.0863636363636364,0.214,0.0863636363636364
+glyc__R_e,(R)-Glycerate,30,4,aceE acs adhE amn aroP deoC deoD dsdA eamA eutC eutI focA focB garK glpQ glxK kbl mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdk tnaA xapA xapB yicM,-0.0313903131046919,0.119878603945372,0.084,0.084
+oxur_c,Oxalureate,20,3,aceE ackA acs adhE deoC dsdA focA focB gcl kbl lsrG mhpF purT sdaA sdaB tdcB tdcD tdcG tnaA ybcF,-0.117659924659347,0.230312035661218,0.084,0.084
+amet_c,S-Adenosyl-L-methionine,28,4,aceE acs adhE amn aroP deoA deoD dsdA eamA eutC eutI focA focB mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdh tesA tnaA xapA xapB yiaY yicM,-0.0367919305038889,0.0787878787878788,0.186,0.0787878787878788
+amet_c,S-Adenosyl-L-methionine,25,4,aceE acs amn deoA deoD dsdA eamA eutC eutI focA focB glpF metC mmuM pta rbsK sdaA sdaB tdcB tdcG tesA tnaA xapA xapB yicM,-0.0387037779000738,0.0787878787878788,0.172,0.0787878787878788
+hxan_e,Hypoxanthine,18,8,aceE deoC eamA focA focB lsrG metC poxB sdaA sdaB surE tdcB tdcG tesA tnaA xdhC ydfG ygeD,-0.0193254731663679,0.0747967479674797,0.188,0.0747967479674797
+xmp_c,Xanthosine 5'-phosphate,26,8,aceE ackA acs ade amn deoA deoD dsdA eamA eutC focA focB glpF glpQ lsrF metC purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB,-0.102202200897122,0.22189349112426,0.074,0.074
+ser__D_c,D-Serine,17,4,aceE acs adhE deoD dsdA eamA eutI focA focB mhpF pta sdaA sdaB tdcB tdcG tnaA xdhC,-0.0618104680334842,0.0722135007849294,0.246,0.0722135007849294
+glyc__R_e,(R)-Glycerate,39,4,aas aceE ackA acs amn aroP deoA deoD dsdA eamA entA fadE focA focB gabP garK glpF gltK gltP gltS glxK metC mmuM mtr purT rihC sdaA sdaB tdcB tdcD tdcG tnaA tnaB xapA xapB yeaS yfiK yicM yjeH,-0.0344537093347134,0.216995447647951,0.072,0.072
+ametam_c,S-Adenosylmethioninamine,26,2,aas aceE ackA acs amn deoA deoD eamA fadE focA focB glpF metC mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB ydfG yicM,-0.112686461653,0.151975683890578,0.072,0.072
+ser__D_c,D-Serine,17,4,aceE allC deoC dsdA eamA focA focB metC mmuM poxB sdaA sdaB tdcB tdcG tesA tnaA ugpQ,-0.0648929820719636,0.0706436420722135,0.238,0.0706436420722135
+amet_c,S-Adenosyl-L-methionine,25,4,aceE acs amn deoA deoD dsdA eamA eutC eutI focA focB glpF metC mmuM pta rihC sdaA sdaB tdcB tdcG tesA tnaA xapA xapB yicM,-0.0452646161621946,0.0696969696969697,0.146,0.0696969696969697
+amet_c,S-Adenosyl-L-methionine,26,4,aceE acs amn deoA deoD dsdA eamA eutI focA focB glpF glpQ metC mmuM pta rihC sdaA sdaB tdcB tdcG tnaA ugpB xapA xapB ygeD yicM,-0.0485369249544409,0.0696969696969697,0.166,0.0696969696969697
+amet_c,S-Adenosyl-L-methionine,25,4,aceE acs amn deoC deoD eamA eutI focA focB glpF metC mmuM pta rihC sdaA sdaB tdcB tdcG tesA tnaA ugpQ xapA xapB ydfG yicM,-0.0559036466647619,0.0696969696969697,0.108,0.0696969696969697
+amet_c,S-Adenosyl-L-methionine,26,4,aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB kbl mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tesB tnaA xapA xapB yicM,-0.0569117621502895,0.0696969696969697,0.128,0.0696969696969697
+amet_c,S-Adenosyl-L-methionine,27,4,aceE acs amn deoA deoD eamA eutI focA focB glpF glpT metC mmuM pta rihC sdaA sdaB tdcB tdcG tesB tnaA ugpB xapA xapB ydfG ygeD yicM,-0.0603494519234834,0.0696969696969697,0.1,0.0696969696969697
+amet_c,S-Adenosyl-L-methionine,27,4,aceE acs adhE amn aroP deoC deoD eamA eutI focA focB kbl mhpF mmuM pldA pta rbsK sdaA sdaB tdcB tdcG tdk tnaA xapA xapB ydfG yicM,-0.0657038302742906,0.0696969696969697,0.084,0.0696969696969697
+glyc__R_c,(R)-Glycerate,37,4,aceE acs adhE amn aroP deoC deoD dsdA eamA eutI fadD focA focB garK garP glxK guaD gudP mhpF mmuM pta rbsK sdaA sdaB surE tdcB tdcG tdh tdk tnaA xapB xdhC ydiD ygfQ yiaY yicM yjcD,-0.0342792038533899,0.230652503793627,0.068,0.068
+amet_c,S-Adenosyl-L-methionine,25,4,aas aceE acs amn deoA deoD eamA eutI focA focB glpF metC mmuM pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB ydfG ygiN yicM,-0.071372376020906,0.0696969696969697,0.068,0.068
+pyr_e,Pyruvate,18,5,aceA aceE eutI fbp fdnG fdoH fsaA fsaB gabD glpX nuoE poxB pta serC sucA yggF yidA yneI,-0.0815120207754208,0.267071320182094,0.068,0.068
+for_c,Formate,7,3,aceE focA focB gpmI nuoE pgm sucA,-0.132325030833292,0.651090342679128,0.062,0.062
+amet_c,S-Adenosyl-L-methionine,26,4,aceE acs amn cmk deoC deoD dsdA eamA eutI focA focB glpF metC mmuM pta rbsK sdaA sdaB tdcB tdcG tesB tnaA xapA xapB ygeD yicM,-0.085963831466587,0.106060606060606,0.058,0.058
+trp__L_c,L-Tryptophan,52,8,aas ackA acs adhE adhP ahpF amn aroP deoA deoD dsdA eamA fieF focA focB fre fucO glcF gldA glxK gpmI kefF ldhA lldP mdh mhpF mmuM mtr ndh nuoE pgm pntB purT rbsK sdaA sdaB serA tdcB tdcD tdcG tnaA tnaB tsx wrbA xapA xapB ycdL yddG yeaS yghK yieF yjeH,-0.0192377095355386,0.0568862275449102,0.166,0.0568862275449102
+amet_c,S-Adenosyl-L-methionine,25,4,aceE acs amn deoC deoD eamA eutI focA focB glpF metC mmuM pldB pta rbsK sdaA sdaB tdcB tdcG tesA tnaA xapA xapB ydfG yicM,-0.0761711472315382,0.0696969696969697,0.052,0.052
+2ohph_c,2-Octaprenyl-6-hydroxyphenol,11,1,abgA aroP entF gcd pheP talA talB tyrP yddG yliI zwf,-0.0433044389597916,0.0503703703703704,0.424,0.0503703703703704
+ser__D_c,D-Serine,21,4,aceE add deoA deoD dsdA eamA focA focB gpt gsk guaD hpt metC nuoE poxB sdaA sdaB tdcB tdcG tnaA yggV,-0.0998496754541997,0.0502354788069074,0.122,0.0502354788069074
+ser__D_c,D-Serine,30,4,aceE adhE aldB allC dsdA eamA fbp focA focB fsaA fsaB glpX gpmI mdh mhpF mqo pgm poxB sdaA sdaB serA tdcB tdcG tnaA ybbO yggF yghA yidA yjgB yqhD,-0.104730709618272,0.0502354788069074,0.058,0.0502354788069074
+ametam_c,S-Adenosylmethioninamine,26,2,aas aceE ackA acs amn deoC deoD dsdA eamA eutC focA focB glpF metC mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB yicM,-0.124724809810774,0.151975683890578,0.05,0.05
+glyc__R_c,(R)-Glycerate,30,4,aas aceE acs adhE amn aroP deoA deoD eamA eutI focA focB garK garP glxK gudP kbl mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB ydfG yicM,-0.0395299423420519,0.186646433990895,0.048,0.048
+glyc__R_c,(R)-Glycerate,30,4,aceE acs adhE amn aroP deoA deoD eamA eutI focA focB garK garP glxK gudP kbl mhpF mmuM pldA pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB ydfG yicM,-0.0432707213165737,0.179059180576631,0.042,0.042
+ac_c,Acetate,5,16,ackA acs purT tdcD yaaH,-0.162427074368607,0.326470588235294,0.042,0.042
+glyc__R_e,(R)-Glycerate,29,4,aceE acs adhE amn aroP deoC deoD dsdA eamA eutI focA focB garK glxK kbl mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdk tesB tnaA xapA xapB yicM,-0.0452104096964043,0.179059180576631,0.04,0.04
+trp__L_e,L-Tryptophan,32,8,aceE acs ade amn deoA deoD eamA entA eutI focA focB glpF glpQ gshB metC mmuM pta rbsK sdaA sdaB tdcB tdcG tesB tnaA ugpQ xapA xapB ydfG yeaS yfiK yicM yjeH,-0.0607550438470043,0.101796407185629,0.04,0.04
+ametam_c,S-Adenosylmethioninamine,25,2,aceE ackA acs amn deoA deoD dsdA eamA focA focB glpF metC mmuM pldA purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB yicM,-0.134347781065492,0.106382978723404,0.038,0.038
+ser__D_c,D-Serine,20,4,aceE adhE aldB dsdA eamA focA focB metC mhpF nuoE poxB sdaA sdaB tdcB tdcG tnaA ybbO yghA yjgB yqhD,-0.0675010168227891,0.0376766091051805,0.198,0.0376766091051805
+ser__D_c,D-Serine,17,4,aceE acs adhE allC dsdA eamA eutI focA focB lsrG mhpF pta sdaA sdaB tdcB tdcG tnaA,-0.0768673835751768,0.0376766091051805,0.206,0.0376766091051805
+ser__D_c,D-Serine,18,4,aceE acs deoA deoD dsdA eamA eutI focA focB pldA pta sdaA sdaB tdcB tdcG tnaA xapA xdhC,-0.0844262253278335,0.0376766091051805,0.206,0.0376766091051805
+ser__D_c,D-Serine,19,4,aceE acs allC deoC dsdA eamA eutI focA focB glpT lsrG pta sdaA sdaB tdcB tdcG tnaA ugpB ugpQ,-0.0877032081719187,0.0376766091051805,0.176,0.0376766091051805
+ser__D_c,D-Serine,16,4,aceE allC deoC dsdA eamA eutC focA focB lsrG metC poxB sdaA sdaB tdcB tdcG tnaA,-0.109977782927213,0.0376766091051805,0.13,0.0376766091051805
+ser__D_c,D-Serine,16,4,aceE deoC dsdA eamA eutC focA focB lsrG metC poxB sdaA sdaB tdcB tdcG tnaA ylbA,-0.121662420591473,0.0376766091051805,0.112,0.0376766091051805
+ser__D_c,D-Serine,16,4,aceE deoC dsdA eamA eutC focA focB metC poxB sdaA sdaB tdcB tdcG tnaA ydeV ylbA,-0.128618125896553,0.0376766091051805,0.1,0.0376766091051805
+ser__D_c,D-Serine,17,4,aceE deoC deoD dsdA eamA eutC focA focB mdh metC poxB sdaA sdaB tdcB tdcG tnaA ylbA,-0.144962793217809,0.0376766091051805,0.076,0.0376766091051805
+glyc__R_c,(R)-Glycerate,30,4,aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB garK garP glxK gudP kbl mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tesB tnaA xapA xapB yicM,-0.0447164103398731,0.216995447647951,0.036,0.036
+trp__L_e,L-Tryptophan,33,8,aceE acs adhE amn aroP deoA deoD dsdA eamA entE eutI focA focB gcl kbl lldP mhpF mmuM pldB pta rbsK sdaA sdaB tdcB tdcG tesB tnaA xapA xapB yeaS yghK yicM yjeH,-0.0624080692611226,0.0568862275449102,0.036,0.036
+amet_c,S-Adenosyl-L-methionine,26,4,aceE ackA acs amn deoC deoD eamA focA focB glpF metC mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tesA tnaA ugpQ xapA xapB ydfG yicM,-0.096549780930595,0.134848484848485,0.036,0.036
+2dhp_c,2-Dehydropantoate,17,7,aceE deoC fbp focA focB fsaA fsaB gabD glk glpX poxB sucA xylA yggF yidA ylbA yneI,-0.0943402940699273,0.0342771982116244,0.064,0.0342771982116244
+2dhp_c,2-Dehydropantoate,15,7,aceE acs adhE deoC eutI focA focB galP gcd kbl mhpF nuoE pta ydeV yliI,-0.141677796850391,0.0879284649776453,0.03,0.03
+trp__L_e,L-Tryptophan,38,8,aas aceE ackA acs amn deoA deoD eamA entB eutC fbp focA focB fsaA fsaB garK ggt glpF glpX glxK metC mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB xdhC ydfG yfiK yggF yicM yidA,-0.0621399474674998,0.101796407185629,0.028,0.028
+ametam_c,S-Adenosylmethioninamine,27,2,aas aceE ackA acs amn deoC deoD dsdA eamA focA focB glpF metC mmuM nuoE purT rihC sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB yfiK yicM,-0.148418852552296,0.106382978723404,0.028,0.028
+2dhp_c,2-Dehydropantoate,21,7,aceE acs adhE allC eutI fbp focA focB fsaA fsaB gadA gadB glk glpX mhpF poxB pta sucA xylA yggF yidA,-0.036900334494039,0.0268256333830104,0.216,0.0268256333830104
+glyc__R_c,(R)-Glycerate,30,4,aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB garK garP glxK gudP kbl mhpF mmuM pldA pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB yicM,-0.0480962290191701,0.216995447647951,0.024,0.024
+ametam_c,S-Adenosylmethioninamine,29,2,aceE ackA acs adhE amn aroP deoC deoD eamA focA focB mhpF mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tdh tdk tesB tnaA xapA xapB ydfG yiaY yicM,-0.12306112689757,0.151975683890578,0.024,0.024
+ser__D_c,D-Serine,23,4,aas aceE acs deoA deoD dsdA eamA eutI focA focB gpt gsk guaD hpt pta sdaA sdaB tdcB tdcG tnaA xdhC ygfQ yjcD,-0.0755654488954405,0.0235478806907378,0.194,0.0235478806907378
+ser__D_c,D-Serine,17,4,aceE acs adhE allC dsdA eamA eutI focA focB mhpF pta sdaA sdaB tdcB tdcG tnaA ydeV,-0.0834139297446639,0.0235478806907378,0.186,0.0235478806907378
+ser__D_c,D-Serine,25,4,aceE deoA deoD dsdA eamA fbp focA focB fsaA fsaB glpX gpt gsk hpt nuoE poxB sdaA sdaB sucA tdcB tdcG tnaA xdhC yggF yidA,-0.119205980565124,0.0235478806907378,0.07,0.0235478806907378
+ser__D_c,D-Serine,17,4,aceE acs deoA deoD dsdA eamA eutI focA focB nuoE pta sdaA sdaB tdcB tdcG tnaA xapA,-0.122271772419807,0.0235478806907378,0.094,0.0235478806907378
+ser__D_c,D-Serine,17,4,aceE deoC dsdA eamA fadD focA focB metC mmuM poxB sdaA sdaB tdcB tdcG tnaA xdhC ydiD,-0.123277143332766,0.0235478806907378,0.092,0.0235478806907378
+ser__D_c,D-Serine,17,4,aceE acs allC deoC dsdA eamA eutI focA focB pta sdaA sdaB tdcB tdcG tesB tnaA ydeV,-0.131889105196359,0.0235478806907378,0.09,0.0235478806907378
+ser__D_c,D-Serine,17,4,aceE acs allC deoC dsdA eamA eutI focA focB pldA pta sdaA sdaB tdcB tdcG tnaA ydeV,-0.134198603231841,0.0235478806907378,0.086,0.0235478806907378
+ser__D_c,D-Serine,17,4,aceE acs deoC dsdA eamA eutI focA focB pldA pta sdaA sdaB tdcB tdcG tnaA xdhC ydeV,-0.138817494421888,0.0235478806907378,0.082,0.0235478806907378
+ser__D_c,D-Serine,16,4,aceE acs adhE dsdA eamA eutI focA focB mhpF nuoE pta sdaA sdaB tdcB tdcG tnaA,-0.141893098409519,0.0235478806907378,0.086,0.0235478806907378
+ser__D_c,D-Serine,16,4,aas aceE deoC dsdA eamA focA focB metC poxB sdaA sdaB tdcB tdcG tnaA xdhC ydeV,-0.142934640582219,0.0235478806907378,0.082,0.0235478806907378
+ser__D_c,D-Serine,18,4,aceE deoC dsdA eamA focA focB glpT lsrF metC poxB sdaA sdaB tdcB tdcG tnaA ugpB xdhC ygeD,-0.149033716094824,0.0235478806907378,0.072,0.0235478806907378
+ser__D_c,D-Serine,16,4,aceE allC deoC dsdA eamA focA focB lsrG metC pldA poxB sdaA sdaB tdcB tdcG tnaA,-0.151998060792365,0.0235478806907378,0.068,0.0235478806907378
+ser__D_c,D-Serine,16,4,aceE allC deoC dsdA eamA focA focB metC poxB sdaA sdaB tdcB tdcG tesB tnaA ydeV,-0.156499924434746,0.0235478806907378,0.066,0.0235478806907378
+ser__D_c,D-Serine,16,4,aas aceE deoC dsdA eamA focA focB metC mmuM poxB sdaA sdaB tdcB tdcG tnaA xdhC,-0.158415241734203,0.0235478806907378,0.064,0.0235478806907378
+ser__D_c,D-Serine,19,4,aceE ackA acs deoC dsdA eamA focA focB glpQ purT sdaA sdaB tdcB tdcD tdcG tnaA ugpQ xdhC ydeV,-0.162592483690241,0.0235478806907378,0.046,0.0235478806907378
+ser__D_c,D-Serine,17,4,aceE cmk deoC dsdA eamA focA focB metC mmuM poxB sdaA sdaB tdcB tdcG tnaA ugpQ xdhC,-0.169350775985777,0.0235478806907378,0.052,0.0235478806907378
+ser__D_c,D-Serine,19,4,aceE ackA acs deoC dsdA eamA focA focB lsrF purT sdaA sdaB tdcB tdcD tdcG tesA tnaA ygeD ylbA,-0.169692012369609,0.0235478806907378,0.036,0.0235478806907378
+ser__D_c,D-Serine,17,4,aceE acs allB deoC dsdA eamA eutI focA focB lsrG pldA pta sdaA sdaB tdcB tdcG tnaA,-0.171588599490345,0.0235478806907378,0.05,0.0235478806907378
+ser__D_c,D-Serine,20,4,aceE ackA acs allB deoA deoD dsdA eamA eutC focA focB purT sdaA sdaB tdcB tdcD tdcG tnaA xapA ydeV,-0.175095649555715,0.0235478806907378,0.028,0.0235478806907378
+ser__D_c,D-Serine,15,4,aceE acs deoC dsdA eamA eutI focA focB nuoE pta sdaA sdaB tdcB tdcG tnaA,-0.187447842127151,0.0235478806907378,0.068,0.0235478806907378
+ser__D_c,D-Serine,16,4,aceE deoC dsdA eamA eutC focA focB lsrF metC poxB sdaA sdaB tdcB tdcG tnaA ylbA,-0.195255977706478,0.0235478806907378,0.034,0.0235478806907378
+ser__D_c,D-Serine,16,4,aceE allB deoC dsdA eamA focA focB lsrG metC poxB sdaA sdaB tdcB tdcG tesB tnaA,-0.196226795459406,0.0235478806907378,0.032,0.0235478806907378
+ser__D_c,D-Serine,18,4,aceE ackA acs deoC dsdA eamA eutC focA focB lsrG purT sdaA sdaB tdcB tdcD tdcG tnaA ylbA,-0.197986232686438,0.0235478806907378,0.042,0.0235478806907378
+ser__D_c,D-Serine,16,4,aceE allB deoC dsdA eamA focA focB metC mmuM poxB sdaA sdaB tdcB tdcG tesB tnaA,-0.218663101916471,0.0235478806907378,0.028,0.0235478806907378
+ser__D_c,D-Serine,14,4,aceE deoC dsdA eamA focA focB metC nuoE poxB sdaA sdaB tdcB tdcG tnaA,-0.219542973894649,0.0235478806907378,0.026,0.0235478806907378
+ser__D_c,D-Serine,16,4,aceE allB deoC dsdA eamA focA focB metC mmuM pldA poxB sdaA sdaB tdcB tdcG tnaA,-0.22111694357917,0.0235478806907378,0.028,0.0235478806907378
+ser__D_c,D-Serine,16,4,aceE deoC dsdA eamA focA focB lsrF metC pldA poxB sdaA sdaB tdcB tdcG tnaA xdhC,-0.230499189796795,0.0235478806907378,0.026,0.0235478806907378
+pant__R_c,(R)-Pantoate,28,9,aceE acs ade adhE deoA deoD eamA eutI focA focB fucO hyi idnD idnO kbl mdh mhpF pta rbsK sdaA sdaB sthA tdcB tdcG tnaA xapA ydeV ydfG,-0.0169422617217527,0.25,0.022,0.022
+amet_c,S-Adenosyl-L-methionine,28,4,aas aceE ackA acs adhE amn aroP deoC deoD dsdA eamA focA focB kbl mhpF mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tdk tnaA xapA xapB yicM,-0.113744963114579,0.116666666666667,0.022,0.022
+amet_c,S-Adenosyl-L-methionine,28,4,aceE ackA acs adhE amn aroP deoA deoD eamA focA focB mhpF mmuM pldA purT rihC sdaA sdaB tdcB tdcD tdcG tdh tnaA xapA xapB ydfG yiaY yicM,-0.114036542318192,0.116666666666667,0.022,0.022
+ser__D_c,D-Serine,18,4,aceE ackA acs deoA deoD dsdA eamA focA focB nuoE purT sdaA sdaB tdcB tdcD tdcG tnaA xapA,-0.219869866258159,0.0235478806907378,0.022,0.022
+2dhp_c,2-Dehydropantoate,17,7,aceE deoC fbp focA focB fsaA fsaB gabT glk glpX poxB puuE sucA xylA yggF yidA ylbA,-0.0992652944839192,0.0208643815201192,0.058,0.0208643815201192
+2dhp_c,2-Dehydropantoate,19,7,aceE acs adhE deoC dsdA eutI focA focB kbl lsrG mhpF nuoE pta sdaA sdaB tdcB tdcG tnaA xdhC,-0.109873346926145,0.0208643815201192,0.022,0.0208643815201192
+2dhp_c,2-Dehydropantoate,15,7,aceE deoC fbp focA focB fsaA fsaB gadA gadB glpX nuoE poxB sucA yggF yidA,-0.132713869039,0.0208643815201192,0.036,0.0208643815201192
+pant__R_c,(R)-Pantoate,22,9,aceE acs adhE amn deoA deoD eutI fbp focA focB fsaA fsaB galP glpX kbl lsrG mhpF pta rihC xapA yggF yidA,-0.020114242590984,0.212574850299401,0.02,0.02
+trp__L_c,L-Tryptophan,39,8,aceE ackA acs adhE amn aroP deoA deoD dsdA eamA entA focA focB garR glxR hyi kbl lldP mhpF mmuM mtr pldB purT rihC sdaA sdaB tdcB tdcD tdcG tesB tnaA tnaB xapA xapB yddG yeaS yghK yicM yjeH,-0.0663798311089229,0.172155688622754,0.02,0.02
+amet_c,S-Adenosyl-L-methionine,26,4,aas aceE ackA acs amn deoA deoD dsdA eamA focA focB fre glpF metC mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB yicM,-0.108800115588146,0.106060606060606,0.02,0.02
+pant__R_c,(R)-Pantoate,29,9,aceE ackA acs amn deoA deoD dsdA eamA entB fadE focA focB ggt glpF metC mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tesB tnaA xapA xapB yfiK yicM,-0.0179323603259362,0.546407185628743,0.018,0.018
+glyc__R_c,(R)-Glycerate,35,4,aceE acs adhE adhP deoC eutI focA focB garK garP glcF glxK gudP kefF ldhA lldP mdh mhpF mmuM ndh nuoE pntB pta sdaA sdaB tdcB tdcG tdh tnaA wrbA ydfG ygaF yghK yiaY yieF,-0.0485699294676602,0.215477996965099,0.014,0.014
+glyc__R_e,(R)-Glycerate,36,4,aceE ackA acs amn aroP deoC deoD eamA entA focA focB garK glpF glxK gshB metC mmuM mtr pldA purT rbsK sdaA sdaB tdcB tdcD tdcG tdk tnaA tnaB xapA xapB ydfG yeaS yfiK yicM yjeH,-0.0527137369114394,0.216995447647951,0.014,0.014
+amet_c,S-Adenosyl-L-methionine,30,4,aceE acs adhE amn aroP deoC deoD dsdA eamA eutI focA focB glpT mhpF mmuM pldB pta rbsK sdaA sdaB tdcB tdcG tdh tdk tnaA ugpB xapA xapB yiaY yicM,-0.0972699945951119,0.116666666666667,0.014,0.014
+amet_c,S-Adenosyl-L-methionine,27,4,aceE acs amn deoC deoD eamA eutI focA focB glpF metC mmuM pldB pta rihC sdaA sdaB sodA sodB tdcB tdcG tesB tnaA xapA xapB ydfG yicM,-0.109968168436442,0.136363636363636,0.014,0.014
+amet_c,S-Adenosyl-L-methionine,26,4,aceE ackA acs amn deoC deoD dsdA eamA eutC focA focB glpF metC mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tesA tnaA xapA xapB yicM,-0.112222724887291,0.116666666666667,0.014,0.014
+6hmhptpp_c,6-hydroxymethyl-dihydropterin pyrophosphate,33,5,aceE ackA acs adhE amn aroP deoA deoD eamA entA focA focB gcl kbl lldP mhpF mmuM pldA purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB ydfG yeaS yghK yicM yjeH,-0.139597222987237,0.0133136094674556,0.024,0.0133136094674556
+6hmhptpp_c,6-hydroxymethyl-dihydropterin pyrophosphate,25,5,aceE ackA acs amn deoA deoD dsdA eamA eutC focA focB glpF metC mmuM purT rihC sdaA sdaB tdcB tdcD tdcG tesA tnaA xapA xapB,-0.149410402505908,0.0133136094674556,0.024,0.0133136094674556
+6hmhptpp_c,6-hydroxymethyl-dihydropterin pyrophosphate,23,5,aas aceE acs amn deoC deoD dsdA eamA eutI focA focB glpF metC mmuM pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB,-0.168208112175919,0.0133136094674556,0.038,0.0133136094674556
+6hmhptpp_c,6-hydroxymethyl-dihydropterin pyrophosphate,23,5,aceE acs amn deoC deoD eamA eutI focA focB glpF metC mmuM pldA pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB ydfG,-0.16936629790102,0.0133136094674556,0.038,0.0133136094674556
+6hmhptpp_c,6-hydroxymethyl-dihydropterin pyrophosphate,23,5,aceE acs amn deoC deoD dsdA eamA eutI focA focB glpF metC mmuM pldA pta rbsK sdaA sdaB tdcB tdcG tnaA xapA xapB,-0.17099801268942,0.0133136094674556,0.036,0.0133136094674556
+glyclt_e,Glycolate C2H3O3,20,4,aas aceE allD deoC dsdA eamA focA focB garR glxR hyi lsrF metC poxB sdaA sdaB tdcB tdcG tnaA ybbW,-0.0706371024331822,0.293078055964654,0.012,0.012
+ser__D_c,D-Serine,17,4,aceE ackA acs adhE dsdA eamA focA focB mhpF nuoE purT sdaA sdaB tdcB tdcD tdcG tnaA,-0.24407806094485,0.0235478806907378,0.012,0.012
+dhnpt_c,Dihydroneopterin,33,5,aceE acs adhE aroP deoC dsdA eamA eutC eutI focA focB guaD lsrG mhpF pta sdaA sdaB surE tdcB tdcG tdh tdk tesB tnaA xapB xdhC ygfQ yiaY yicE yicM yicO yieG yjcD,-0.0680365081009593,0.0108024691358025,0.156,0.0108024691358025
+dhnpt_c,Dihydroneopterin,31,5,aceE acs adhE amn aroP deoC deoD eamA eutI focA focB fre gcl kbl lldP mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tdk tesB tnaA xapA xapB ydfG yghK yicM,-0.0909561807310827,0.0108024691358025,0.092,0.0108024691358025
+pyr_e,Pyruvate,23,5,aceA ackA adhE atoD citX fbp fsaA fsaB gabT glpX gltP kgtP mhpF nuoE poxB purT puuE serC sucA tdcD ydfG yggF yidA,-0.104674541078343,0.24886191198786,0.01,0.01
+2ohph_c,2-Octaprenyl-6-hydroxyphenol,13,1,abgA aroP entA gntP gntT gntU idnT pheP talA talB tyrP yddG zwf,-0.145559021556057,0.00888888888888889,0.266,0.00888888888888889
+2ohph_c,2-Octaprenyl-6-hydroxyphenol,11,1,abgT aroP entB gcd pheP talA talB tyrP yddG yliI zwf,-0.320037116425181,0.00888888888888889,0.102,0.00888888888888889
+dhgly_c,Dehydroglycine,28,3,aceE acs adhE amn aroP deoA deoD dsdA eamA eutI focA focB gcl mhpF mmuM pta rbsK sdaA sdaB tdcB tdcG tdh tesB tnaA xapA xapB yiaY yicM,-0.179577225777268,0.00882352941176471,0.042,0.00882352941176471
+trp__L_e,L-Tryptophan,32,8,aceE acs amn deoC deoD dsdA eamA entC eutI focA focB gcl ggt glpF menF metC mmuM pldA pta rbsK sdaA sdaB tdcB tdcG tdk tnaA xapA xapB yeaS yfiK yicM yjeH,-0.0966073435970083,0.103293413173653,0.006,0.006
+2dhp_c,2-Dehydropantoate,24,7,aceE acs adhE amn deoC deoD eamA eutI focA focB galP kbl lsrF mhpF pta rbsK sdaA sdaB tdcB tdcG tnaA udp xapA ydfG,-0.126262392585434,0.0208643815201192,0.006,0.006
+amet_c,S-Adenosyl-L-methionine,26,4,aceE ackA acs amn deoC deoD dsdA eamA focA focB glpF metC mmuM pldB purT rihC sdaA sdaB tdcB tdcD tdcG tesA tnaA xapA xapB yicM,-0.13535476884647,0.140909090909091,0.006,0.006
+ser__D_c,D-Serine,16,4,aceE ackA acs deoC dsdA eamA focA focB nuoE purT sdaA sdaB tdcB tdcD tdcG tnaA,-0.293172193338588,0.0235478806907378,0.006,0.006
+xtp_c,XTP,27,2,aceE ackA acs amn deoC deoD eamA fadD focA focB glpF metC mmuM purT rbsK sdaA sdaB surE tdcB tdcD tdcG tnaA tsx xapA ydfG ydiD yicM,-0.223418871945041,0.00589101620029455,0.046,0.00589101620029455
+xtp_c,XTP,25,2,aceE acs amn deoC deoD eamA eutI focA focB fre glpF metC mmuM pta rihC sdaA sdaB tdcB tdcG tesB tnaA xapA xapB ydfG yicM,-0.259299429766493,0.00589101620029455,0.016,0.00589101620029455
+glyc__R_c,(R)-Glycerate,31,4,aceE ackA acs adhE amn aroP deoA deoD dsdA eamA focA focB garK garP glxK gudP kbl mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tesB tnaA xapA xapB yicM,-0.0677211788173449,0.254931714719272,0.004,0.004
+trp__L_e,L-Tryptophan,30,8,aceE acs ade amn deoA deoD dsdA eamA entF eutI focA focB glpF gshA metC mmuM pldA pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB yeaS yfiK yicM yjeH,-0.0981358408241288,0.172155688622754,0.004,0.004
+ser__D_c,D-Serine,22,4,aas aceE ackA acs deoA deoD dsdA eamA focA focB lsrF mdh mqo purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA,-0.261666294782461,0.0235478806907378,0.004,0.004
+dcmp_c,DCMP C9H12N3O7P,29,1,aceE acs adhE amn aroP deoC deoD eamA eutI focA focB mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdh tdk tesA tnaA xapA xapB ydfG ygeD yiaY yicM,-0.121219385405778,0.00294550810014728,0.156,0.00294550810014728
+dcmp_c,DCMP C9H12N3O7P,27,1,aceE ackA acs adhE amn aroP deoA deoD dsdA eamA focA focB kbl mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tesB tnaA xapA xapB yicM,-0.281271352516791,0.00294550810014728,0.02,0.00294550810014728
+pant__R_c,(R)-Pantoate,24,9,aceE acs adhE allB amn deoA deoD dsdA eamA eutI focA focB kbl lsrF mhpF pta rihC sdaA sdaB tdcB tdcG tnaA xapA xapB,-0.0267120188423855,0.353293413173653,0.002,0.002
+glyc__R_c,(R)-Glycerate,35,4,aceE acs amn deoC deoD eamA entF eutC eutI focA focB garK garP glpF glxK gshA gudP metC mmuM pta rbsK sdaA sdaB tdcB tdcG tdk tesB tnaA xapA xapB ydfG yeaS yfiK yicM yjeH,-0.0675360566962188,0.230652503793627,0.002,0.002
+2dhp_c,2-Dehydropantoate,31,7,aceE ackA acs amn aspA deoC deoD eamA focA focB fucO glpF hyi idnD idnO metC mmuM pldA purT rihC sdaA sdaB sthA tdcB tdcD tdcG tnaA xapA xapB ydfG yicM,-0.138908831800394,0.0879284649776453,0.002,0.002
+2dhp_c,2-Dehydropantoate,22,7,aceE ackA acs adhE deoA deoD focA focB kbl mhpF mmuM nuoE purT sdaA sdaB tdcB tdcD tdcG tnaA xapA ydfG ylbA,-0.153129650969644,0.0208643815201192,0.002,0.002
+cytd_e,Cytidine,6,9,cmk codA rbsK tsx udk udp,-0.0507227489783413,0.00157977883096367,0.266,0.00157977883096367
+pant__R_c,(R)-Pantoate,24,9,aceE ackA acs adhE amn deoA deoD eamA focA focB kbl mhpF nuoE purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA ydeV ydfG,-0.0270411969998571,0.333832335329341,0,0
+pant__R_c,(R)-Pantoate,24,9,aceE acs adhE amn deoC deoD eamA eutI focA focB kbl mhpF mmuM pta rihC sdaA sdaB tdcB tdcG tdk tnaA xapA xapB ydfG,-0.0285871300868929,0.305389221556886,0,0
+pant__R_c,(R)-Pantoate,25,9,aceE acs adhE deoC dsdA eutI focA focB galP gcd katE katG kbl mdh mhpF mqo nuoE pta sdaA sdaB tdcB tdcG tnaA ydeV yliI,-0.031520784539954,0.384730538922156,0,0
+pant__R_c,(R)-Pantoate,24,9,aceE ackA acs ade adhE deoA deoD eamA focA focB kbl lsrF mhpF nuoE purT rihC sdaA sdaB tdcB tdcD tdcG tnaA xapA ydfG,-0.0347182847385251,0.353293413173653,0,0
+glyc__R_c,(R)-Glycerate,32,4,aceE ackA acs adhE amn aroP deoA deoD eamA focA focB garK garP glxK gudP mhpF mmuM pldA purT rihC sdaA sdaB tdcB tdcD tdcG tdh tnaA xapA xapB ydfG yiaY yicM,-0.0772740232892546,0.267071320182094,0,0
+glyc__R_c,(R)-Glycerate,25,4,aceE deoC dsdA eamA fbp focA focB fsaA fsaB garK garP glpX gpmI gudP metC nuoE pgm poxB sdaA sdaB tdcB tdcG tnaA yggF yidA,-0.0953117334853068,0.311077389984825,0,0
+trp__L_e,L-Tryptophan,32,8,aceE ackA acs amn deoC deoD dsdA eamA focA focB ggt glpF metC mmuM pldA purT rbsK sdaA sdaB tdcB tdcD tdcG tdk tnaA tolC xapA xapB xdhC yeaS yfiK yicM yjeH,-0.120027942142897,0.197604790419162,0,0
+2dhp_c,2-Dehydropantoate,24,7,aceE ackA acs adhE amn deoC deoD dsdA focA focB lsrG mhpF nuoE purT rbsK sdaA sdaB tdcB tdcD tdcG tdh tnaA xapA yiaY,-0.176756169241599,0.0894187779433681,0,0
+2omph_c,2-Octaprenyl-6-methoxyphenol,34,2,aceE ackA acs adhE deoC eamA focA focB guaD lsrF mhpF nuoE purT pyrD rihC sdaA sdaB sdhA tdcB tdcD tdcG tdh tnaA xapA xapB xdhC ydfG ygfQ yiaY yicE yicM yicO yieG yjcD,-0.370505617116966,0,0.002,0
+2omph_c,2-Octaprenyl-6-methoxyphenol,24,2,aceE ackA acs adhE amn deoA deoD dsdA eamA focA focB kbl mhpF mmuM purT rbsK sdaA sdaB tdcB tdcD tdcG tnaA xapA xapB,-0.378514136755549,0,0.01,0

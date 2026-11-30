@@ -1,0 +1,8 @@
+Warning message:
+package ‘jsonlite’ was built under R version 4.6.1 
+標的 443 件
+取得 443 / 失敗 0
+Error in setkeyv(ans, key) : 
+  some columns are not in the data.table: b0114
+Calls: data.table -> setkeyv
+Execution halted

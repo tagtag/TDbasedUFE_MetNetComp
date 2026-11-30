@@ -1,0 +1,40 @@
+after setup_env: TMPDIR=/scratch/pbs_tmpdir/pbs.5193837.fe3-adm
+Filesystem                                                                                Size  Used Avail Use% Mounted on
+172.16.130.152@o2ib,172.16.130.153@o2ib:172.16.130.154@o2ib,172.16.130.155@o2ib:/lustre1  9.1P  7.0P  2.1P  78% /lustre
+using TMPDIR=/user1/scl9/tag/tmp/5193837.fe3-adm
+skip   build_raw_tensor.R   (fuhrer_raw_neg.rds あり)
+skip   build_tensor.R   (tensor_neg.rds あり)
+===== assemble_tensor.R =====
+pos を読み込み中...
+  4365 イオン x 4 x 3784 株
+neg の形だけ先に確認...
+  3169 イオン x 4 x 3784 株
+
+連結先を確保: 7534 x 4 x 3784 (870 MB)
+            used   (Mb) gc trigger   (Mb)  max used   (Mb)
+Ncells    321148   17.2     660862   35.3    660862   35.3
+Vcells 162588047 1240.5  276516932 2109.7 228693622 1744.8
+            used  (Mb) gc trigger   (Mb)  max used   (Mb)
+Ncells    321134  17.2     660862   35.3    660862   35.3
+Vcells 114587989 874.3  276516932 2109.7 228693622 1744.8
+
+----- 反復モード -----
+  第1 (寄与 0.9926): +0.500 +0.500 +0.500 +0.500 ← コンスタント
+  第2 (寄与 0.0060): +0.488 +0.511 -0.483 -0.517 
+  第3 (寄与 0.0009): -0.539 +0.542 -0.458 +0.455 
+  第4 (寄与 0.0005): +0.470 -0.442 -0.554 +0.526 
+
+コンスタント方向は第1。分解後はこれに射影する成分を選ぶ。
+
+tensor_all.rds を書きました (632 MB)
+
+----- 分解のときの目安 -----
+  イオンモードの展開: 7534 x 15136
+  その Gram 行列    : 7534^2 = 433 MB
+  ここが一番重いので qsub 推奨。株モードの Gram は 3784^2 = 109 MB。
+
+  選んだイオンが pos か neg かは ion_mode で引けます:
+    sel <- which(abs(u1) > threshold)
+    table(res$ion_mode[sel])
+  元のイオン番号(各モード内)は ion_index、
+  そこから pos_ionMz / neg_ionMz と kegg の表に戻れます。

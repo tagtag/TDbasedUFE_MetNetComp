@@ -1,0 +1,73 @@
+Warning message:
+package ‘jsonlite’ was built under R version 4.6.1 
+GPR を持つ反応 2266
+構文解析の健全性: 2221 / 2266 件で整合
+整合しない例:
+  AOBUTDs : s0001
+  G5SADs : s0001
+  H2Otex : b3875 or s0001 or b1319 or b0957 or b2215 or b0241 or b1377 or b0929
+alternativeGenes の相異なる群 22
+
+========== 群ごとの判定 ==========
+   verdict  N
+1:     AND 19
+2:   mixed  3
+
+判定 反応数 大きさ 標的数  遺伝子
+AND        1      2    160  aceE aceF
+AND        2      4    159  frdC frdB frdA frdD
+AND        1      5    130  ccmE ccmD ccmA ccmB ccmC
+AND        3     13     22  nuoE nuoC nuoA nuoG nuoK nuoL nuoN nuoF nuoH nuoI nu
+AND        1      4     14  sdhA sdhD sdhB sdhC
+AND        2      2     13  cydC cydD
+AND        2      3     13  xdhC xdhB xdhA
+AND        1      2     12  eutC eutB
+AND        1      2     11  sucA sucB
+AND        1      2     10  ahpF ahpC
+AND        3      3      8  glcF glcE glcD
+AND        1      2      8  pntB pntA
+AND        1      2      3  abgA abgB
+AND        1      3      3  dhaK dhaL dhaM
+AND        1      2      2  mdtJ mdtI
+AND        1      2      1  carB carA
+AND        1      2      1  sucC sucD
+AND        5      3      1  fhuB fhuD fhuC
+AND        1      2      1  rutF rutA
+mixed       1      2      9  pflC pflD
+mixed       2      3      2  fdoH fdoG fdoI
+mixed       2      3      2  fdnG fdnH fdnI
+
+========== 同一群から 2 つ以上を含む戦略 ==========
+アイソザイム(OR)なら全員を消さないと反応が止まらないので、
+戦略には必ず揃って載るはずである。
+
+合計 0 / 全 26,792 戦略
+
+========== 対照: アイソザイム対は揃って載るか ==========
+GPR が純粋な OR である反応を取り、その全遺伝子が揃って載る戦略を数える。
+
+純粋な OR の反応 644
+反応     遺伝子                    全員載る 一部載る
+HXPRT      gpt hpt                           453        0
+NDPK5      adk ndk                          5356      121
+SHK3Dr     aroE ydiB                           0        0
+NDPK6      adk ndk                          5356      121
+NDPK8      adk ndk                          5356      121
+ALATA_L2   ltaE glyA                           0        0
+DURIPP     deoA deoD                        6861     4505
+ACALD      mhpF adhE                        8439     1459
+CYSDS      metC tnaA                        3112     2614
+PPA        umpG ppx ppa                        2    13049
+ALAR       dadX alr                            0        0
+ALATA_L    alaA alaC                          11        0
+
+========== 読み方 ==========
+判定が AND ばかりで、同一群から 2 つ以上を含む戦略が 0 件なら、
+alternativeGenes は複合体のサブユニットであり、各群から一つを選ぶ、
+という読みが正しい。OR が混じるなら私の読みが誤りなので、
+展開倍率(11.03 倍)と代表差し替えの検証をやり直す必要がある。
+
+対照の表で、アイソザイム対が『全員載る』側に偏っていれば、
+アイソザイムは入れ替え候補ではなく共欠損として扱われていることになる。
+
+alt_semantics.csv を書きました。
