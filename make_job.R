@@ -61,6 +61,11 @@ if (nzchar(oldR) && oldR != x[i[1]]) x <- gsub(oldR, RS, x, fixed = TRUE)
 x[i] <- sub("(pbs/runR\\.sh|Rscript)[[:space:]]+[^[:space:]]+\\.R",
             paste(runner, RS), x[i])
 if (length(i) > 1) { x <- x[-i[-1]]; }   # 複数あったら最初の一行だけ残す
+## 雛形の前提条件は雛形のスクリプト固有である。写すと誤った条件で止まる
+## （例：00_download.R は aux/iML1515.json を作る側なのに、存在を要求してしまう）。
+x <- x[!grepl("^\\[ (-s|-f|-d|true) ", x)]
+## 雛形に残る失敗メッセージのスクリプト名を直す
+x <- sub('echo "FAILED: [^"]*"', sprintf('echo "FAILED: %s"', RS), x)
 x <- gsub(TPL, newb, x, fixed = TRUE)
 ## ジョブ名を個別に付ける(雛形のままだと qstat で区別できない)
 jn <- substr(paste0("mnc_", stem), 1, 15)

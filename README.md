@@ -1,52 +1,107 @@
-# MetNetComp x Fuhrer 2017 検証コード一式
 
-最終更新: 2026-11-02
+# MetNetComp をメタボロームで検証する
 
-田村健之先生の MetNetComp(成長共役生産のための最小遺伝子欠損戦略データベース)を、
-Fuhrer ら 2017 の大腸菌代謝物データ(EBI BioStudies S-BSST5)で検証する。
-公開データのみで完結させる。
+田村健之先生の [MetNetComp](https://metnetcomp.github.io/database1/indexFiles/index.html)
+（成長共役生産のための最小遺伝子欠損戦略のデータベース）を、
+Fuhrer ら 2017 の大腸菌単一欠損メタボロームで検証した一式である。
+テンソル分解にもとづく教師なし特徴抽出（TD-UFE）を用いる。
 
-実行はすべて `pbs/runR.sh` 経由でログを残す。ログは
-`logs/<名前>_<時刻>_<ジョブ番号>.log` と `logs/<名前>_latest.log`(最新への symlink)。
-新しいジョブは `Rscript make_job.R <script.R>` で一式を作る。
+**公開データのみで完結する。** 取得から図表まで、手元で再実行できる。
 
-## 1. データ取得と整形
+---
 
-- **`download_fuhrer_metnetcomp.R`** — Fuhrer et al. 2017 (Mol Syst Biol) メタボローム × MetNetComp 戦略
+## データの入手
+
+四つの公開資源を用いる。`00_download.R` がすべて取得し、件数を検証する。
+
+| 資源 | 内容 | 出典 |
+| --- | --- | --- |
+| EBI BioStudies S-BSST5 | 大腸菌 Keio 単一欠損株のメタボローム。生強度 540 MB、z 値 215 MB | Fuhrer T, Zampieri M, Sevin DC, Sauer U, Zamboni N (2017) *Mol Syst Biol* 13:907 |
+| MetNetComp | iML1515 の最小遺伝子欠損戦略 26,792 件・443 標的、および等価遺伝子 | Tamura T (2023) *IEEE/ACM TCBB* 20(6):3748-3758 |
+| BiGG | iML1515 モデル（GPR 規則と subsystem 注釈） | King ZA et al. (2016) *Nucleic Acids Res* 44:D515-D522 |
+| PRECISE-1K | 遺伝子注釈表 `gene_info.csv`（b 番号と遺伝子名・同義語） | Lamoureux CR et al. (2023) *Nucleic Acids Res* 51(19):10176-10193 — [SBRG/precise1k](https://github.com/SBRG/precise1k) (MIT) |
+
+取得データはリポジトリに含めない（`.gitignore`）。`00_download.R` で再取得する。
+
+```
+Rscript 00_download.R
+```
+
+初回は 540 MB の取得と 443 回のアクセスで 15 分程度、二回目以降は取得済みを飛ばすので数秒で終わる。
+
+### 取得時の注意
+
+MetNetComp の index ページのリンクは HTML 実体参照 `&amp;` を含む。
+素朴に正規表現を当てると `&_c` という不正なキーが混入し、
+`amp_c` を標的とする 78 戦略が欠落する。実体参照を先に戻すこと。
+`00_download.R` は取得件数（26,792 / 443 / `amp_c` 78）を `stopifnot` で検証する。
+
+---
+
+## 再現手順
+
+```
+Rscript run_all.R list        実行されるスクリプトを並べる（実行しない）
+Rscript run_all.R figures     既存の csv から図だけ（数分）
+Rscript run_all.R analysis    hosvd.rds がある前提で解析（1 時間程度）
+Rscript run_all.R             取得から全部（数時間）
+```
+
+一本でも失敗したらそこで止まり、ログの末尾を表示する。
+各スクリプトの出力は `logs/<名前>_<時刻>.log` に残る。
+
+### 実行環境
+
+確認済みの環境は次のとおり（`logs/sessionInfo.txt` も参照）。
+
+- R 4.2.0
+- `data.table` 1.14.2、`jsonlite` 2.0.0、`readxl` 1.4.3
+- テンソル構成と HOSVD はメモリを 32 GB 見込む
+- 取得はネットワークの出る場所で実行する
+
+`pbs/` は京都大学化学研究所の計算機のジョブスクリプトである。
+再現には不要で、`Rscript` で直接実行できる。
+
+---
+## スクリプト一覧
+
+最終更新: 2026-11-30
+
+### データ取得
+
+- **`00_download.R`** — 00_download.R — 再現に必要な公開データをすべて取得する
+  - 出力: `metnetcomp/iML1515_all_minimal_strategies.csv`
+  - ログ: `logs/00_download_20261130_150542_5968728.log`
 - **`get_raw.R`** — 生強度ファイルの取得。ネットワークの出る場所(ログインノード等)で実行。
+- **`download_fuhrer_metnetcomp.R`** — Fuhrer et al. 2017 (Mol Syst Biol) メタボローム × MetNetComp 戦略
 - **`check_raw_labels.R`** — 生データ側のサンプルラベルを調べる
+
+### テンソル構成と分解
+
 - **`build_raw_tensor.R`** — 生強度をテンソル用にそのまま保存する  [畳み込みなし]
   - 出力: `fuhrer_raw_pos.rds`, `fuhrer_raw_neg.rds`, `fuhrer_tensor_index.rds`
 - **`build_tensor.R`** — テンソルを組む  [変換なし / 生強度のまま]
   - 出力: `tensor_pos.rds`, `tensor_neg.rds`
 - **`assemble_tensor.R`** — pos と neg を連結して、分解にかけるテンソルを作る
   - 出力: `tensor_all.rds`
-
-## 2. 反復構造と変換の選択
-
-- **`replicate_structure.R`** — 4 本の反復は対等か、それとも 2x2 か
-- **`pair_origin.R`** — 反復 1,2 と 3,4 を分けているものは何か
-- **`choose_transform.R`** — 変換を実測で決める
-- **`ion_quality.R`** — イオンごとの品質を全数で出す
-- **`ion_side_resolution.R`** — イオン側の集合は、そもそも subsystem を区別できるのか
-
-## 3. テンソル分解
-
 - **`hosvd.R`** — HOSVD
   - 出力: `hosvd_mode1.rds`, `hosvd_mode3.rds`, `hosvd.rds`
-  - ログ: `logs/03_hosvd.log`
-- **`component_readout.R`** — 成分の読み出し、および符号付き／絶対値の不整合の修正
-  - 出力: `component_readout.txt`, `strategy_abs.csv`
-- **`component_readout2.R`** — 上位に来ているのは何か
-  - 出力: `component_readout2.csv`
-- **`component_sanity.R`** — 分解そのものが機能しているかの確認
-  - 出力: `component_sanity.csv`
-- **`component_2_3.R`** — 第2・第3成分は何か
-  - 出力: `component_2_3_ions.csv`, `component_2_3_strains.csv`, `component_2_3_sets.csv`
-  - ログ: `logs/component_2_3_20261019_152227_5194130.log`
+
+### データの性質
+
+- **`replicate_structure.R`** — 4 本の反復は対等か、それとも 2x2 か
+  - ログ: `logs/replicate_structure_20261102_190413_5226403.log`
+- **`pair_origin.R`** — 反復 1,2 と 3,4 を分けているものは何か
+  - ログ: `logs/pair_origin_20261102_190414_5226404.log`
+- **`ion_quality.R`** — イオンごとの品質を全数で出す
+  - ログ: `logs/ion_quality_20261102_190414_5226405.log`
+- **`choose_transform.R`** — 変換を実測で決める
+  - ログ: `logs/choose_transform_20261102_190414_5226406.log`
+- **`variance_components.R`** — イオンごとの分散成分 (株 / 対 / 対内)
+- **`ion_side_resolution.R`** — イオン側の集合は、そもそも subsystem を区別できるのか
 - **`resolution_vs_rank.R`** — 特異性が出ないのは、生物学の問題か、測定の分解能の問題か
 
-## 4. 第一段階: 生産予測の直接検定
+### 第一段階：加法部分に予測結果の再現を求める
 
 - **`check_and_first_test.R`** — 単独で動く版。Rscript check_and_first_test.R で実行できます。
 - **`analysis_main.R`** — MetNetComp 予測 × Fuhrer 2017 単一欠損メタボローム
@@ -56,12 +111,13 @@ Fuhrer ら 2017 の大腸菌代謝物データ(EBI BioStudies S-BSST5)で検証�
 - **`analysis_controls.R`** — 交絡の検証
 - **`analysis_cluster_calibrated.R`** — 較正されたクラスタ検定
 - **`analysis_final.R`** — 確定版
+  - ログ: `logs/analysis_final_20261102_190846_5226435.log`
 - **`metabolite_direct.R`** — 代謝物側を正しく見る
   - 出力: `metabolite_direct.csv`, `tensor_all.rds`
 - **`auc_validation.R`** — 効果量(AUC)でやり直す
   - 出力: `auc_validation.csv`
 
-## 5. 第二段階: 戦略のまとまり (coherence)
+### 第二段階：まとまり
 
 - **`strategy_enrichment.R`** — 第一段: MetNetComp の戦略の遺伝子集合が、株特異ベクトルに揃って乗っているか
   - 出力: `strategy_enrichment.csv`
@@ -73,15 +129,15 @@ Fuhrer ら 2017 の大腸菌代謝物データ(EBI BioStudies S-BSST5)で検証�
   - 出力: `coherence_same_ground.csv`
 - **`pool_control.R`** — 戦略のまとまりは、戦略そのものの性質か、プールの性質か
   - 出力: `pool_control.csv`
-- **`rank_sweep.R`** — テンソル分解は仕事をしているか - イオンモードのランク掃引
-  - 出力: `rank_sweep.csv`
-  - ログ: `logs/rank_sweep_20261019_180411_5198737.log`
 - **`connectivity_control.R`** — 留保 3 — まとまりは「戦略だから」か「繋がっているから」か
   - 出力: `connectivity_control.csv`
   - ログ: `logs/connectivity_control_20261019_180411_5198738.log`
 - **`norm_matched.R`** — まとまりは「効果の大きい遺伝子を選んでいる」だけで説明がつくか
   - 出力: `norm_matched.csv`
   - ログ: `logs/norm_matched_20261019_190058_5198800.log`
+- **`rank_sweep.R`** — テンソル分解は仕事をしているか - イオンモードのランク掃引
+  - 出力: `rank_sweep.csv`
+  - ログ: `logs/rank_sweep_20261019_180411_5198737.log`
 - **`caveats_1_2.R`** — 留保 1(多重度)と 2(小さい戦略の逆転)
   - 出力: `caveats_1_2.csv`
 - **`caveat_1_revised.R`** — 留保 1 の作り直し + 大きさ依存性を結果として定量する
@@ -96,8 +152,23 @@ Fuhrer ら 2017 の大腸菌代謝物データ(EBI BioStudies S-BSST5)で検証�
 - **`core_genes.R`** — 繰り返し使われる遺伝子レパートリーの特定
   - 出力: `core_genes.csv`
   - ログ: `logs/core_genes_20261019_192607_5198807.log`
+- **`subsystem_validation.R`** — subsystem の濃縮は、その subsystem の実体と対応しているか
+- **`what_moves.R`** — 経路の遺伝子を欠損させたとき、実際に何が動くのか
+  - 出力: `what_moves.csv`
 
-## 6. 標的の予測可能性
+### 成分の同定
+
+- **`component_readout.R`** — 成分の読み出し、および符号付き／絶対値の不整合の修正
+  - 出力: `component_readout.txt`, `strategy_abs.csv`
+- **`component_readout2.R`** — 上位に来ているのは何か
+  - 出力: `component_readout2.csv`
+- **`component_sanity.R`** — 分解そのものが機能しているかの確認
+  - 出力: `component_sanity.csv`
+- **`component_2_3.R`** — 第2・第3成分は何か
+  - 出力: `component_2_3_ions.csv`, `component_2_3_strains.csv`, `component_2_3_sets.csv`
+  - ログ: `logs/component_2_3_20261019_152227_5194130.log`
+
+### 標的の位置
 
 - **`interaction_test.R`** — 戦略に、標的ごとの情報はあるか（交互作用の検定）
   - 出力: `interaction_test.csv`
@@ -116,8 +187,14 @@ Fuhrer ら 2017 の大腸菌代謝物データ(EBI BioStudies S-BSST5)で検証�
 - **`consume_hypothesis.R`** — 当たる戦略は「標的を分解する酵素を潰す」戦略か
   - 出力: `consume_hypothesis.csv`
   - ログ: `logs/consume_hypothesis_20261019_155439_5194184.log`
+- **`target_direction.R`** — 戦略が向いている方向に、その戦略の標的化合物が乗っているか
+  - 出力: `target_direction.csv`
+  - ログ: `logs/target_direction_20261019_153410_5194161.log`
+- **`target_shortlist.R`** — 当たりを名指しする - 戦略ごとの候補リスト
+  - 出力: `target_shortlist.csv`, `target_shortlist_top.csv`
+  - ログ: `logs/target_shortlist_20261019_154607_5194173.log`
 
-## 7. 代替遺伝子と複合体
+### 等価遺伝子・複合体・アイソザイム
 
 - **`isozyme_census.R`** — iML1515 のアイソザイム構成と、戦略の展開倍率の上界
   - 出力: `isozyme_census_reactions.csv`, `isozyme_census_genes.csv`, `isozyme_census_strategies.csv`
@@ -125,6 +202,9 @@ Fuhrer ら 2017 の大腸菌代謝物データ(EBI BioStudies S-BSST5)で検証�
 - **`fetch_alternatives.R`** — MetNetComp の「等価な遺伝子」を取得し、戦略の展開倍率を確定する
   - 出力: `alternatives.csv`, `expansion.csv`
   - ログ: `logs/fetch_alternatives_20261102_175733.log`
+- **`verify_alt_semantics.R`** — MetNetComp の alternativeGenes は AND 群か OR 群か
+  - 出力: `alt_semantics.csv`
+  - ログ: `logs/verify_alt_semantics_20261120_105404.log`
 - **`core_as_complex.R`** — 中核遺伝子は複合体の代表か
   - 出力: `core_as_complex.csv`
   - ログ: `logs/core_as_complex_20261102_180628.log`
@@ -134,9 +214,39 @@ Fuhrer ら 2017 の大腸菌代謝物データ(EBI BioStudies S-BSST5)で検証�
 - **`swap_by_gene.R`** — 代表の差し替えで下がるのは、どのサブユニットのせいか
   - 出力: `swap_by_gene.csv`
   - ログ: `logs/swap_by_gene_20261102_184532_5226380.log`
+- **`core_isozymes.R`** — 中核 13 遺伝子にアイソザイムは混じっているか
+  - 出力: `core_isozymes.csv`
+  - ログ: `logs/core_isozymes_20261120_140154.log`
+- **`collapse_isozymes.R`** — アイソザイムを畳んでも戦略は揃っているか
+  - 出力: `collapse_isozymes.csv`
+  - ログ: `logs/collapse_isozymes_20261120_140515_5344126.log`
+- **`collapse_controls.R`** — アイソザイムを畳んだときの低下は、何によるものか
+  - 出力: `collapse_controls.csv`
+  - ログ: `logs/collapse_controls_20261120_141101_5344136.log`
+- **`collapse_by_group.R`** — 畳んだときの低下は、どの群によるものか
+  - 出力: `collapse_by_group.csv`
+  - ログ: `logs/collapse_by_group_20261120_210115_5344518.log`
+- **`isozyme_alignment.R`** — アイソザイムを畳むと分位が下がるのはなぜか
+  - 出力: `isozyme_alignment.csv`
+  - ログ: `logs/isozyme_alignment_20261120_145645_5344160.log`
+- **`pathway_collapsed.R`** — 戦略 vs 経路 — アイソザイムを畳んだうえで比べ直す
+  - 出力: `pathway_collapsed.csv`
+  - ログ: `logs/pathway_collapsed_20261120_142251_5344140.log`
+- **`truncation_interaction.R`** — 打ち切りは戦略と経路に逆向きに効くか（差の差の検定）
+  - 出力: `truncation_interaction.csv`
+  - ログ: `logs/truncation_interaction_20261120_143701_5344148.log`
 
-## 8. 作業用
+### 図
 
+- **`fig1_overview.R`** — 図 1：解析の流れ（IEEE TCBB の二段ぶち抜き figure*）
+  - 出力: `fig1_overview.pdf`, `fig1_overview.png`
+- **`biplot_core.R`** — 中核 13 遺伝子の「位置」— 成分 2-3 平面のバイプロット
+  - 出力: `biplot_core.pdf`, `biplot_core.png`, `biplot_core.csv`
+  - ログ: `logs/biplot_core_20261120_211353_5344539.log`
+
+### 作業用
+
+- **`run_all.R`** — run_all.R — 解析を順に実行する
 - **`setup_logging.R`** — ログを上書きしない仕組みを入れる(ログインノードで一度だけ実行)
 - **`make_job.R`** — 既存のジョブスクリプト一式を雛形にして、別の R スクリプト用の一式を作る
 - **`patch_selection.R`** — 戦略選択ブロックを宣言どおりの設計に戻す
@@ -145,96 +255,129 @@ Fuhrer ら 2017 の大腸菌代謝物データ(EBI BioStudies S-BSST5)で検証�
   - 出力: `verify_errata.txt`
   - ログ: `logs/verify_errata_20261102_185922.log`
 
-## その他
+---
 
-- **`subsystem_validation.R`** — subsystem の濃縮は、その subsystem の実体と対応しているか
-- **`target_direction.R`** — 戦略が向いている方向に、その戦略の標的化合物が乗っているか
-  - ログ: `logs/target_direction_20261019_153410_5194161.log`
-- **`target_shortlist.R`** — 当たりを名指しする - 戦略ごとの候補リスト
-  - ログ: `logs/target_shortlist_20261019_154607_5194173.log`
-- **`variance_components.R`** — イオンごとの分散成分 (株 / 対 / 対内)
-- **`what_moves.R`** — 経路の遺伝子を欠損させたとき、実際に何が動くのか
+## 論文の数値とスクリプトの対応
 
+| 数値 | スクリプト | 出力 |
+| --- | --- | --- |
+| 戦略 26,792 件・443 標的、区画別 `_c` 20,967 / `_p` 3,998 / `_e` 1,827 | `00_download.R` | `metnetcomp/iML1515_all_minimal_strategies.csv` |
+| 反復の 2x2 構造（対内 +0.518 / +0.757、交差 −0.759 / −0.878、最良分割 92.7% / 98.6%） | `replicate_structure.R` | ログ |
+| 対効果は技術的（pos と neg の相関 −0.012、同符号率 51.3% / 50.9%） | `pair_origin.R` | ログ |
+| 反復間信頼性の中央値 0.233 / 0.388 | `ion_quality.R` | `ion_quality_{pos,neg}.csv` |
+| 第一段階：166 標的中 p<0.05 が 14（期待 8.3）、BH 後 q<0.1 は 0 件、最小 q = 0.302。クラスタレベルで `succ_c` のみ q = 0.082 | `analysis_final.R` | `FINAL_{target,cluster}_level.csv` |
+| まとまりの分位 中央値 0.965（成分 2:3）/ 0.905（全ランク） | `coherence_same_ground.R` | `coherence_same_ground.csv` |
+| プール無作為 0.52 | `pool_control.R` | `pool_control.csv` |
+| 連結性対照 0.530、最大成分 0.345、全連結の戦略は 0% | `connectivity_control.R` | `connectivity_control.csv` |
+| ノルム整合対照 0.940 / 0.930 | `norm_matched.R` | `norm_matched.csv` |
+| ランク掃引（2:3 で +0.444、第 1 成分は単独で −0.160） | `rank_sweep.R` | `rank_sweep.csv` |
+| 多重度補正（Jaccard>0.5 で 56 クラスタ、0.725 対 0.519、p = 9.1e−6） | `caveat_1_revised.R` | `caveat_1_revised{,_clusters}.csv` |
+| 中核 13 遺伝子 | `core_genes.R` | `core_genes.csv` |
+| 中核 / 固有 / 全体 = 0.920 / 0.701 / 0.965 | `core_vs_specific.R` | `core_vs_specific.csv` |
+| 第 3 成分 = de novo ピリミジン合成 | `component_2_3.R` | `component_2_3_ions.csv` |
+| 標的は戦略の向く方向に偏る（80.0 度 対 95.9 度、オッズ比 1.83、p = 0.0038） | `controllability_angle.R` | `controllability_angle_dedup.csv` |
+| 個別特異性は検出されない（すべて null） | `interaction_test.R` | `interaction_test.csv` |
+| 等価遺伝子は AND 群（22 群中 OR 群 0 件、同一群から 2 つ以上を含む戦略 0 件） | `verify_alt_semantics.R` | `alt_semantics.csv` |
+| 変種展開 26,792 → 295,438（11.03 倍） | `fetch_alternatives.R` | `alternatives.csv`, `expansion.csv` |
+| 代表を差し替えても 0.956 → 0.924 | `swap_representative.R` | `swap_representative.csv` |
+| 差し替え先ごとの内訳（`nuoA` の逸脱） | `swap_by_gene.R` | `swap_by_gene.csv` |
+| 中核 13 遺伝子 → 7 単位 | `core_isozymes.R` | `core_isozymes.csv` |
+| アイソザイム群内の cos +0.007（無作為と同じ） | `isozyme_alignment.R` | `isozyme_alignment.csv` |
+| 群内 cos と低下量に相関なし（rho = −0.08、p = 0.7） | `collapse_by_group.R` | `collapse_by_group.csv` |
+| 畳んだうえでの戦略 対 経路（0.843 対 0.757、p = 0.15） | `pathway_collapsed.R` | `pathway_collapsed.csv` |
+| 打ち切りの差の差（+0.102、p = 1.8e−8） | `truncation_interaction.R` | `truncation_interaction.csv` |
 
-## 選択設計
+---
 
-標的は細胞内(`_c`)のものに限る。重複排除は検定の対象によって使い分ける。
+## 主要な結果
 
-- **設計 (b)** `_c` のみ × 大域重複排除 — 遺伝子側の検定(coherence 系)。
-  同じ遺伝子集合を標的ごとに数えるのは擬似反復なので、大域で一度だけ数える。
-- **設計 (d)** `_c` のみ × 標的ごと重複排除 — 標的側の検定(交互作用、制御性)。
+### 論理の立て方
 
-`strategy_enrichment.R` 以降で `_c` の制限が一度落ちていた(2026-10-19 に発見)。
-`patch_selection.R` で 19 本を修正し、`fix_geneside.R` で遺伝子側 11 本を
-大域重複排除に戻した。主要な結論は影響を受けなかった(0.964 -> 0.965)。
+戦略が主張しているのは多重欠損株についてのことである。その効果は概念上
+加法部分と非加法項に分かれるが、手元のデータでは分離できない。しかし分離する
+必要がない。複数を同時に欠損させたとき個々の効果が打ち消し合う向きであれば、
+合わさった効果は弱まる。**加法部分が自己矛盾していないことは、働く設計が
+満たすべき性質である。**
 
-## 主要な数値
+第一段階と第二段階の違いは、加法部分に何を要求したかである。
 
-### 遺伝子側(設計 (b)、945 戦略 / プール 245 / 母集団 1,338)
+- 第一段階：加法部分に「予測された結果の再現」を求めた。要求が強すぎる。届かない
+- 第二段階：加法部分の「内部の無矛盾性」を問うた。弱いが操作的な性質。答えが出る
 
-- coherence の分位 中央値 **0.965**(上位2-3成分)/ 0.905(全ランク)、
-  0.5 超が 90% / 88%、p < 2e-16
-- 説明されないもの: 大きさ(0.500)、プール(0.52)、連結性(0.530)、
-  表現型の大きさ(norm-matched 0.940 / 0.930、p < 2e-16)、サブシステム注釈
-- 戦略 >= 経路 は**打ち切り表現でのみ**成立: 0.965 対 0.793、p = 7.2e-5
-  (全ランクでは 0.905 対 0.839、p = 0.14)
-- ランク掃引: 1:1 = -0.160、**2:3 = +0.444**、full = +0.385。
-  すべての L で 2:L > 1:L(第1成分は捨てる、という TD-UFE の規約が効いている)
-- 多重度 J>0.5: 56 クラスタ、0.725 対 0.519、符号 p = 3.7e-5、Wilcoxon p = 9.1e-6
-- 連結性: 最大成分 0.345(プール 0.179 / 母集団 0.129、p < 2e-16)。
-  ただし全遺伝子が一つながりになる戦略は **0%**、孤立遺伝子のないものが 1%
-- 中核 / 特異 / 全体 = 0.920 / 0.701 / **0.965**(全体が両方の部分を上回る)
+テンソル分解の役割は**表現の選択**であって非加法項の復元ではない。
+分解も打ち切りも線形操作であり、加法部分の外にあるものは取り出さない。
 
-### 標的側(設計 (d)、696 戦略 / 111 標的)
+### 第一段階（`analysis_final.R`）
 
-- 交互作用なし: 細胞レベル p = 0.91 / 0.67、標的レベル 0.24 / 0.17、
-  角度残差 p = 0.98。偽陰性ではない
-- 集団としての制御性: 戦略 310 度(R=0.736)、標的 232 度(R=0.755)、
-  非標的 217 度(R=0.629)。重複排除後 **80.0 度 対 95.9 度**、
-  90 度以内が 61% 対 46%、**OR 1.83 [1.21, 2.75], p = 0.0038**
-- 感度分析はすべて同方向(調整 1.63 / +r 1.73 / 連続 +0.105 / 1:1 照合 61% 対 51%)
-- 標的ごとの用量反応は出ない(すべて p > 0.4)
+標的レベルでは何も残らない。166 標的中 p<0.05 が 14 件（期待 8.3 件）、
+BH 補正後の最小 q は 0.302。クラスタレベルでのみ `succ_c` 単独クラスタが
+q = 0.082 に達した。その戦略は `pyrD`・`sdhA`・`dauA` の 3 遺伝子で、
+`sdhA` は標的を消費する酵素、`dauA` は標的を運ぶ輸送体である。
+加法部分だけで届いたのは、単一の酵素・輸送体と基質の直接的な関係に限られる。
 
-### 成分の同定
+### 第二段階：まとまり
 
-- **第3成分の負極 = ピリミジン de novo 経路**: ウラシル(m/z 111.0205, -0.656)、
-  オロト酸(155.0098, -0.482)、ジヒドロオロト酸(157.0253, -0.166)、
-  アスパラギン酸(132.0307, -0.120)、カルバモイルアスパラギン酸(175.0366, -0.087)
-- 第2成分は未同定。ヘキソース+Na(203.0529, -0.565)が一方の極を占める。
-  結論は全ランクでも成立するので主張には影響しない
+- 分位の中央値 **0.965**（成分 2:3）/ 0.905（全ランク）、0.5 超が 90% / 88%
+- 多重度補正後 p = 9.1e−6
+- 説明されないもの：集合の大きさ（0.500）、プールの特殊性（0.52）、
+  ネットワーク上の連結性（0.530）、効果の大きさ（0.940 / 0.930）、経路注釈
+- 連結性については、断片的にしか繋がっていない。最大成分は 0.345 にとどまり、
+  全遺伝子が一つながりになる戦略は 0%
 
-### 中核遺伝子(945 戦略の 50% 以上に出る 13 個)
+### アイソザイムによる水増しではない
 
-`focA` `focB` 91%(132 標的)、`aceE` 90%、`sdaA` `sdaB` 87%、`tdcB` `tdcG` 87%、
-`tnaA` 87%、`eamA` 78%、`deoD` 74%、`xapA` 69%、`acs` 65%、`amn` 60%。
-教科書的なオーバーフロー経路(`pta` `poxB` `adhE` `ackA`)は 26-44% にとどまる。
-典型的な戦略 25 遺伝子のうち 12 が中核、41% が 13 個すべてを含む。
+アイソザイムは全員を欠損させないと反応が止まらないため戦略に揃って載る。
+しかし群内の遺伝子対の cos は +0.007 で、無作為な遺伝子対と変わらない。
+各群を代表一つに畳むと 0.843 に下がるが、群内の cos と低下量に相関がない
+（rho = −0.08、p = 0.7）。低下は冗長の除去ではなく、戦略の共通方向と
+最もよく揃っている遺伝子を落とすことによる。補正として採らない。
 
-### 代替遺伝子と複合体
+### 打ち切りは戦略と経路に逆向きに効く
 
-- MetNetComp の「等価な遺伝子」は複合体(AND 群)のサブユニットであり、
-  アイソザイム(OR 群)ではない。群から一つが代表として載る
-- 全データベース: 26,792 戦略 -> **295,438 変種(11.03 倍)**、89.2% が複数の変種を持つ
-- 解析対象では中央値 1(測定済みに限ると 945 -> 1,472)
-- プール 245 のうち複合体の代表は 17(6.9%)、中核 13 では `aceE` のみ
-- 代表を差し替えても結論は動かない: 対象 337 戦略の中央値
-  0.956 -> 0.924(c23)、0.889 -> 0.847(full)、0.5 超は 90.4% -> 89.5%
-- 複合体 16 件を単位とした符号は下降 10 / 上昇 6(p = 0.45)。
-  載っている代表が系統的に優れているわけではない
-- ただし**サブユニットは実測では等価でない**。`nuoA` は他の 12 サブユニットが
-  0.88-0.98 のところ単独で 0.694、`sucB`、`ahpC` も同様に外れる。
-  FBA の上では任意の選択が、実験では任意でない
+**水準の比較は主張に使わない。**アイソザイムの扱い方に依存するためである
+（畳まない 0.965 対 0.792、畳む 0.843 対 0.757）。
 
-## 否定した仮説(記録)
+代わりに差の差を見る。成分 2–3 に絞ると戦略の分位は +0.090 上がり、
+経路は −0.011 と動かない（差の差 +0.102、p = 1.8e−8）。畳んでも
+無作為に減らしても符号が変わらず、畳むとむしろ強くなる。
+**成分 2–3 は経路の構造ではなく欠損戦略の構造が乗っている場所である。**
 
-- 戦略は連結しているから揃っている -> 連結性対照 0.530。断片的にしか繋がっていない
-- 表現型の大きい遺伝子を選んでいるだけ -> norm-matched 0.940、p < 2e-16
-- 標的化合物を消費する遺伝子を選んでいる -> 16 件中 14 件で touch = 0.00
-- コリスミ酸族の逆転は星形/鎖形の違い -> 星度の相関が予測と逆符号(rho = +0.152)
-- 代表の選び方の産物 -> 差し替えても 0.924 / 0.847
+### 中核 7 単位
 
-## 送付前に残っている確認
+13 遺伝子が半数以上の戦略に現れるが、アイソザイムを畳むと **7 単位**である。
+ギ酸の排出（`focA`+`focB`）、ピルビン酸デヒドロゲナーゼ（`aceE`）、
+セリン・スレオニンの脱アミノ（5 遺伝子）、`eamA` の輸送、
+プリンヌクレオシドの分解（`deoD`+`xapA`）、酢酸の再取り込み（`acs`）、
+AMP ヌクレオシダーゼ（`amn`）。いずれも分解・散逸の経路であり、
+教科書的なオーバーフロー経路ではない。
 
-`report_errata.md` の節 B。とくに §3.2「補正後に生き残った標的は `succ_c` のみ」は
-第一段階の結論そのものなので、`verify_errata.R` で確定させてから送る。
+### データベースの構造についての知見
 
+- 等価遺伝子は**複合体（AND 群）**であり、アイソザイム（OR 群）ではない。
+  22 群すべてで群内は AND、OR 群は 0 件
+- 各群から一つを選ぶ規則で展開すると 26,792 戦略 → **295,438 変種（11.03 倍）**
+- ただし**実測ではサブユニットは等価でない**。`nuoA` は他の 12 サブユニットが
+  0.88–0.98 を示すなかで単独で 0.694。モデル上は任意の選択が、実験では任意でない
+
+---
+
+## 否定した仮説（記録）
+
+| 仮説 | 結果 |
+| --- | --- |
+| 戦略は連結しているから揃っている | 連結性対照 0.530。断片的にしか繋がっていない |
+| 表現型の大きい遺伝子を選んでいるだけ | ノルム整合 0.940、p < 2e−16 |
+| 標的化合物を消費する遺伝子を選んでいる | 16 件中 14 件で touch = 0.00 |
+| コリスミ酸族の逆転は星形／鎖形の違い | 星度の相関が予測と逆符号（rho = +0.152） |
+| 複合体の代表の選び方の産物 | 差し替えても 0.956 → 0.924 |
+| アイソザイムの共起による水増し | 群内 cos +0.007、無作為と同じ |
+| 戦略は既知の代謝経路より揃っている | **撤回。**両側を畳むと有意でなくなる |
+
+---
+
+## ライセンスと引用
+
+コードは MIT License（`LICENSE`）。
+データは各提供元の条件に従う（上の「データの入手」を参照）。
+
+論文は準備中。公開され次第、`CITATION.cff` を差し替える。

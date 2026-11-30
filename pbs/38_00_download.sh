@@ -18,10 +18,7 @@ trap 'rm -rf "${TMPDIR:-}"' EXIT
 
 command -v Rscript >/dev/null || { echo "Rscript not found after setup_env"; exit 1; }
 
-[ -s hosvd.rds ] || { echo "hosvd.rds がありません"; exit 1; }
-[ -s aux/gene_info.csv ] || { echo "aux/gene_info.csv がありません(計算ノードは外に出られません)"; exit 1; }
-[ -s aux/iML1515.json ] || { echo "aux/iML1515.json がありません(同上)"; exit 1; }
 
 echo "===== 00_download.R ====="
-pbs/runR.sh 00_download.R || { echo "FAILED: strategy_enrichment.R"; exit 1; }
+pbs/runR.sh 00_download.R || { echo "FAILED: 00_download.R"; exit 1; }
 [ true ] || { echo "FAILED: strategy_enrichment.csv ができていません"; exit 1; }
