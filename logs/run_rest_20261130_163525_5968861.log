@@ -1,0 +1,46 @@
+### start 2026-11-30 16:35:25
+### host   cl12
+### job    5968861
+### script run_rest.R  (mtime 2026-11-30 16:31:36.013591000 +0900)
+### args   
+###
+run_all.R を isozyme_alignment.R から再開します。
+=== from : 5 本を実行します ===
+
+[ 1/ 5] isozyme_alignment.R          -> logs/isozyme_alignment_20261130_163526.log
+        完了（0.9 分）
+[ 2/ 5] pathway_collapsed.R          -> logs/pathway_collapsed_20261130_163618.log
+        完了（1.7 分）
+[ 3/ 5] truncation_interaction.R     -> logs/truncation_interaction_20261130_163801.log
+        完了（1.2 分）
+[ 4/ 5] fig1_overview.R              -> logs/fig1_overview_20261130_163911.log
+        完了（0.0 分）
+[ 5/ 5] biplot_core.R                -> logs/biplot_core_20261130_163913.log
+        完了（0.2 分）
+
+=== 全 5 本が完了しました（合計 4.0 分）===
+
+--- 実行環境 ---
+R version 4.2.0 (2022-04-22)
+Platform: x86_64-conda-linux-gnu (64-bit)
+Running under: Red Hat Enterprise Linux 8.7 (Ootpa)
+
+Matrix products: default
+BLAS/LAPACK: /user1/scl9/tag/miniconda3/envs/r_env/lib/libopenblasp-r0.3.30.so
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.2.0
+
+logs/sessionInfo.txt を書きました。
+### exit=0  2026-11-30 16:39:24

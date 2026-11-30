@@ -1,0 +1,11 @@
+Warning message:
+package ‘jsonlite’ was built under R version 4.6.1 
+母集団 1338
+経路 28 種（大きさ中央値 20）
+戦略 945 件（大きさ中央値 25）
+local 群 945（2 個以上 162、最大 17）
+大きさ中央値: 戦略 25 -> 17 / 経路 20 -> 15
+
+tensor_all.rds を読み込み中...
+
+========== 戦略 vs 経路（畳んだうえで）==========

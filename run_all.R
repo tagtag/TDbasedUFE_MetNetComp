@@ -87,11 +87,22 @@ ORDER <- list(
 ###############################################################################
 args <- commandArgs(trailingOnly = TRUE)
 what <- if (length(args)) args[1] else "all"
-if (!(what %in% c(names(ORDER), "list")))
-  stop("使い方: Rscript run_all.R [all|analysis|figures|list]")
+if (!(what %in% c(names(ORDER), "list", "from")))
+  stop("使い方: Rscript run_all.R [all|analysis|figures|list|from <script.R>]")
 
-sel <- if (what == "list") ORDER$all else ORDER[[what]]
-scripts <- unlist(STAGES[sel], use.names = FALSE)
+if (what == "from") {
+  ## 途中で止まった通し実行を、指定したスクリプトから再開する。
+  ## 順序は all と同じで、指定したスクリプト自身も実行する。
+  if (length(args) < 2L) stop("使い方: Rscript run_all.R from <script.R>")
+  allsc <- unlist(STAGES[ORDER$all], use.names = FALSE)
+  k <- match(args[2], allsc)
+  if (is.na(k)) stop(sprintf("%s は実行順にありません。", args[2]))
+  sel <- ORDER$all
+  scripts <- allsc[k:length(allsc)]
+} else {
+  sel <- if (what == "list") ORDER$all else ORDER[[what]]
+  scripts <- unlist(STAGES[sel], use.names = FALSE)
+}
 
 if (what == "list") {
   cat("段階と実行順:\n")

@@ -1,0 +1,189 @@
+Warning message:
+package ‘jsonlite’ was built under R version 4.6.1 
+イオン 7534 (pos 4365) / 株 3784 / U1 の成分 50
+tensor_all.rds を読み込み中...
+成分2 の分散 12.5 / 成分3 16.1 (成分1 0.848)
+
+================ イオンモード 第2成分 ================
+
+-- 正 側 上位20 --
+   ion  mode       m/z        u 候補  KEGG 候補
+   730   pos  186.2214  +0.3321    -  (候補なし)
+    84   pos   86.9928  +0.2889    -  (候補なし)
+   758   pos  188.1754  +0.2604    -  (候補なし)
+   386   pos  136.0621  +0.2263    2  C00147 Adenine | C06056 4-Hydroxy-L-threonin
+   152   pos  102.9704  +0.2092    -  (候補なし)
+  1323   pos  268.1045  +0.2009    5  C00212 Adenosine | C00330 Deoxyguanosine | C00020 AMP
+   102   pos   89.1072  +0.1889    1  C00134 Putrescine
+    66   pos   84.9594  +0.1824    -  (候補なし)
+   171   pos  105.0033  +0.1368    -  (候補なし)
+   332   pos  130.1596  +0.1125    -  (候補なし)
+   343   pos  131.1187  +0.1026    1  C02714 N-Acetylputrescine
+  1324   pos  268.1202  +0.0926    1  C00378 Thiamine
+   470   pos  147.1127  +0.0766    8  C00047 L-Lysine | C00739 D-Lysine | C01142 (3S)-3,6-Diaminohexa
+   283   pos  122.9245  +0.0722    -  (候補なし)
+   815   pos  196.8765  +0.0700    -  (候補なし)
+   551   pos  158.9211  +0.0675    -  (候補なし)
+   859   pos  202.2167  +0.0651    -  (候補なし)
+   461   pos  146.1650  +0.0648    1  C00315 Spermidine
+   692   pos  180.9022  +0.0614    -  (候補なし)
+   211   pos  112.0508  +0.0614    1  C00380 Cytosine
+
+-- 負 側 上位20 --
+   ion  mode       m/z        u 候補  KEGG 候補
+   866   pos  203.0529  -0.5645   20  C00031 D-Glucose | C00095 D-Fructose | C00124 D-Galactose
+  2120   pos  383.1180  -0.1510    -  (候補なし)
+   660   pos  175.1189  -0.1254    2  C00062 L-Arginine | C00792 D-Arginine
+  1054   pos  229.1544  -0.0551    -  (候補なし)
+  1286   pos  263.1397  -0.0418    -  (候補なし)
+  1707   pos  323.0108  -0.0375   20  C00031 D-Glucose | C00095 D-Fructose | C00124 D-Galactose
+   876   pos  204.0564  -0.0349   19  C00031 D-Glucose | C00095 D-Fructose | C00124 D-Galactose
+  2126   pos  384.1208  -0.0219    1  C12420 12-Deoxyaklanonic ac
+   867   pos  203.0934  -0.0202    -  (候補なし)
+   834   pos  199.0326  -0.0200    2  C00438 N-Carbamoyl-L-aspart | C00438 N-Carbamoyl-L-aspart
+   935   pos  213.1236  -0.0195    -  (候補なし)
+   946   pos  215.1390  -0.0192    1  C01909 Dethiobiotin
+   826   pos  198.0974  -0.0162    -  (候補なし)
+   490   pos  150.0588  -0.0161    2  C00073 L-Methionine | C00855 D-Methionine
+   870   pos  203.2314  -0.0150    -  (候補なし)
+   883   pos  205.0969  -0.0121    1  C00078 L-Tryptophan
+  1410   pos  279.1339  -0.0121    2  C05775 alpha-Ribazole | C00831 Pantetheine
+   704   pos  182.0815  -0.0121    3  C00082 L-Tyrosine | C04368 3-Amino-3-(4-hydroxy | C03087 5-Acetamidopentanoat
+   668   pos  176.1217  -0.0121    2  C00062 L-Arginine | C00792 D-Arginine
+   756   pos  188.0692  -0.0118    6  C00079 L-Phenylalanine | C02265 D-Phenylalanine | C00079 L-Phenylalanine
+
+================ イオンモード 第3成分 ================
+
+-- 正 側 上位20 --
+   ion  mode       m/z        u 候補  KEGG 候補
+  4638   neg  147.0302  +0.1915   28  C00684 2-Dehydro-3-deoxy-L- | C01114 L-Arabinono-1,4-lact | C02266 D-Xylonolactone
+  4511   neg  118.9487  +0.1594    1  C00009 Orthophosphate
+  4980   neg  216.9255  +0.1560    1  C00009 Orthophosphate
+  4371   neg   59.0509  +0.1370    6  C01845 Propan-2-ol | C05979 Propane-1-ol | C00989 4-Hydroxybutanoic ac
+  4544   neg  128.0361  +0.1325   16  C01877 4-Oxoproline | C01879 5-Oxoproline | C02237 5-Oxo-D-proline
+  4556   neg  130.0874  +0.1250    5  C00123 L-Leucine | C00407 L-Isoleucine | C02378 6-Aminohexanoate
+  5321   neg  277.0340  +0.1181   21  C00085 D-Fructose 6-phospha | C00092 D-Glucose 6-phosphat | C00103 D-Glucose 1-phosphat
+  4611   neg  141.0902  +0.0961    1  C14112 cis-2-Carboxycyclohe
+  4447   neg  103.0398  +0.0952   16  C00989 4-Hydroxybutanoic ac | C01089 (R)-3-Hydroxybutanoa | C05984 2-Hydroxybutanoic ac
+  4969   neg  215.0329  +0.0854   28  C11434 2-C-Methyl-D-erythri | C01557 Bergapten | C01494 Ferulate
+  4639   neg  147.0449  +0.0727   12  C00423 trans-Cinnamate | C05608 4-Hydroxycinnamyl al | C17268 Pyruvophenone
+  4428   neg   96.9672  +0.0697    1  C00009 Orthophosphate
+  4634   neg  146.0457  +0.0693   12  C00025 L-Glutamate | C00217 D-Glutamate | C00302 DL-Glutamate
+  4861   neg  194.9448  +0.0641    4  C00013 Diphosphate | C05985 2-Propynal | C00033 Acetate
+  4789   neg  179.0558  +0.0601   51  C00031 D-Glucose | C00095 D-Fructose | C00124 D-Galactose
+  5675   neg  336.8854  +0.0591    1  C00009 Orthophosphate
+  4696   neg  158.9435  +0.0573    1  C00001 H2O
+  5623   neg  328.0454  +0.0554    5  C00575 3',5'-Cyclic AMP | C02353 2',3'-Cyclic AMP | C00020 AMP
+  4548   neg  129.0199  +0.0490   24  C00433 2,5-Dioxopentanoate | C00490 Itaconate | C01732 Mesaconate
+  4526   neg  122.9670  +0.0466    -  (候補なし)
+
+-- 負 側 上位20 --
+   ion  mode       m/z        u 候補  KEGG 候補
+  4466   neg  111.0205  -0.6559    3  C00106 Uracil | C00295 Orotate | C06142 1-Butanol
+  4671   neg  155.0098  -0.4820    3  C00295 Orotate | C06454 Fosfomycin | C00603 (-)-Ureidoglycolate
+  4684   neg  157.0253  -0.1658   12  C00337 (S)-Dihydroorotate | C01454 Toluate | C03765 4-Hydroxyphenylaceta
+  4566   neg  132.0307  -0.1200    6  C00049 L-Aspartate | C00402 D-Aspartate | C01596 Maleamate
+  4771   neg  175.0366  -0.0873    3  C00438 N-Carbamoyl-L-aspart | C00337 (S)-Dihydroorotate | C06317 4-Hydroxy-3-methoxy-
+  4467   neg  111.0430  -0.0583    7  C04091 cis-1,2-Dihydrobenze | C06105 Cyclohexane-1,2-dion | C08063 1,4-Cyclohexanedione
+  4672   neg  155.0441  -0.0409    4  C03680 4-Imidazolone-5-prop | C05568 Imidazole lactate | C00785 Urocanate
+  4476   neg  112.0229  -0.0322    3  C00106 Uracil | C00583 Propane-1,2-diol | C02457 Propane-1,3-diol
+  4677   neg  156.0128  -0.0300    3  C00295 Orotate | C00155 L-Homocysteine | C06454 Fosfomycin
+  4765   neg  174.0410  -0.0241    3  C01042 N-Acetyl-L-aspartate | C01045 N-Formyl-L-glutamate | C02220 2-Aminomuconate
+  4488   neg  114.0210  -0.0218    3  C01596 Maleamate | C00049 L-Aspartate | C00402 D-Aspartate
+  4772   neg  175.0601  -0.0190    5  C02123 3-Propylmalate | C02504 (2S)-2-Isopropylmala | C04411 (2R,3S)-3-Isopropylm
+  5678   neg  337.0912  -0.0165    2  C12208 p-Coumaroyl quinic a | C02947 4-Coumaroylshikimate
+  4673   neg  155.0695  -0.0159    4  C06044 4-Hydroxyphenylethan | C06728 3-Ethylcatechol | C07084 Styrene cis-glycol
+  4468   neg  111.0784  -0.0145    1  C00388 1H-Imidazole-4-ethan
+  4471   neg  111.1530  -0.0140    -  (候補なし)
+  4692   neg  158.0281  -0.0127    3  C00337 (S)-Dihydroorotate | C03145 N-Formyl-L-methionin | C06452 2-Hydroxypropylphosp
+  4678   neg  156.0284  -0.0123    5  C02220 2-Aminomuconate | C00147 Adenine | C06056 4-Hydroxy-L-threonin
+  4469   neg  111.0896  -0.0117    -  (候補なし)
+  4873   neg  197.0178  -0.0113    1  C00438 N-Carbamoyl-L-aspart
+
+================ 経路の位置 ================
+auc_r: この平面で原点から遠いか(0.5 が無作為)。angle: 平均の向き。conc: 向きの揃い方
+
+                                  name   n auc_r angle  conc
+ 1:                  Citric Acid Cycle  21 0.799    18 0.265
+ 2: Purine and Pyrimidine Biosynthesis  20 0.705   174 0.539
+ 3:          Pentose Phosphate Pathway  13 0.692   135 0.550
+ 4:               Glutamate Metabolism   9 0.675   114 0.287
+ 5:              Anaplerotic Reactions   9 0.635   352 0.195
+ 6:     Glycerophospholipid Metabolism  17 0.613   157 0.232
+ 7:      Glycine and Serine Metabolism  22 0.598    72 0.402
+ 8:                Cysteine Metabolism  27 0.585   100 0.705
+ 9:          Membrane Lipid Metabolism  10 0.583    44 0.420
+10: Cofactor and Prosthetic Group Bios 135 0.571    95 0.318
+11:         Glycolysis/Gluconeogenesis  30 0.561   324 0.295
+12:                  Folate Metabolism   8 0.533    87 0.776
+13:           Methylglyoxal Metabolism  10 0.528   268 0.467
+14:   Alanine and Aspartate Metabolism  13 0.501    92 0.071
+15:                Pyruvate Metabolism  36 0.493   303 0.352
+16:          Oxidative Phosphorylation  93 0.491   201 0.078
+17: Tyrosine, Tryptophan, and Phenylal  25 0.488   100 0.557
+18:    Threonine and Lysine Metabolism  21 0.456    77 0.368
+19:               Histidine Metabolism   8 0.449    82 0.507
+20: Lipopolysaccharide Biosynthesis /   35 0.449   145 0.213
+21:         Nucleotide Salvage Pathway  86 0.448   131 0.083
+22:        Alternate Carbon Metabolism 214 0.441   253 0.228
+23:    Arginine and Proline Metabolism  40 0.436   185 0.235
+24:                Murein Biosynthesis  15 0.433   309 0.017
+25:         Cell Envelope Biosynthesis  38 0.428   206 0.274
+26:              Methionine Metabolism  19 0.427   300 0.490
+27:                Nitrogen Metabolism  18 0.423   214 0.390
+28: Valine, Leucine, and Isoleucine Me  16 0.388   266 0.427
+                                  name   n auc_r angle  conc
+
+戦略 945 件 / プール 245
+
+================ 戦略の向きの分布 ================
+      角度   戦略 プール 母集団   その扇形に多い経路
+   0-  30          7       69       47   Citric Acid Cycle
+  30-  60          4       69       64   Membrane Lipid Metabolism
+  60-  90          1       41      100   Glycine and Serine Metabol / Folate Metabolism
+  90- 120         15       50      109   Glutamate Metabolism / Cysteine Metabolism
+ 120- 150         14       35      110   Pentose Phosphate Pathway / Lipopolysaccharide Biosynt
+ 150- 180          0       27       71   Purine and Pyrimidine Bios / Glycerophospholipid Metabo
+ 180- 210          9       24       79   Oxidative Phosphorylation / Arginine and Proline Metab
+ 210- 240         12       50       91   Nitrogen Metabolism
+ 240- 270         20      110       84   Methylglyoxal Metabolism / Alternate Carbon Metabolis
+ 270- 300        147      176       82   Methionine Metabolism
+ 300- 330        602      161       60   Glycolysis/Gluconeogenesis / Pyruvate Metabolism
+ 330- 360        114      133       48   Anaplerotic Reactions
+
+戦略の角度分布の一様性 chi2 p = < 2.22e-16
+戦略 vs 母集団無作為の分布差 chi2 p = < 2.22e-16
+
+================ 戦略が最も集まる扇形 300-330 度 ================
+戦略 602 件。標的の内訳:
+          target  N
+ 1:     ser__D_c 28
+ 2:        btn_c 20
+ 3:     seramp_c 20
+ 4:       amet_c 19
+ 5:       dgtp_c 19
+ 6: 2tpr3dpcoa_c 18
+ 7:     ametam_c 18
+ 8:       dgsn_c 17
+ 9:   malcoame_c 16
+10:        cdg_c 15
+
+この扇形にいる注釈遺伝子 107。所属経路の上位:
+                                     subsystem  n
+ 1:                Alternate Carbon Metabolism 19
+ 2: Cofactor and Prosthetic Group Biosynthesis 12
+ 3:                 Nucleotide Salvage Pathway  7
+ 4:            Arginine and Proline Metabolism  5
+ 5:                  Oxidative Phosphorylation  5
+ 6:              Glycine and Serine Metabolism  4
+ 7:                 Glycolysis/Gluconeogenesis  4
+ 8:                  Membrane Lipid Metabolism  3
+ 9:                      Methionine Metabolism  3
+10:                        Nitrogen Metabolism  3
+11:            Threonine and Lysine Metabolism  3
+12: Valine, Leucine, and Isoleucine Metabolism  3
+
+この扇形で原点から遠い遺伝子(上位20):
+  fumA fdoI glgC cobC glcB pncA fadA pgi ydjG ulaB sodA nadC pdxY norW pstB bioA atoB yfeX glpX fadL
+
+component_2_3_{ions,strains,sets}.csv を書きました。

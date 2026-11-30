@@ -1,0 +1,96 @@
+Warning message:
+package ‘jsonlite’ was built under R version 4.6.1 
+tensor_all.rds を読み込み中...
+戦略の共通方向 310.0 度（戦略 1153 件）
+イオンに対応づく代謝物 919（標的 224）
+
+畳む前 919 行 -> イオン集合が異なるもの 384 件
+畳んだ後: 代謝物 384（標的 169 / 非標的 215）
+畳まれた標的の例（同一イオン集合の別区画）:
+  2dhp_c = ade_p = cenchddd_c = cgly_p = dtmp_p = fruur_p = gam_e = nmn_c = paps_c = pran_c = quin_p = ser__D_c = skm5p_c = so3_c = udpgal_p
+  2dr1p_c = 6hmhpt_c = hdca_e
+  2ddg6p_c = 2mcacn_c = 3hcinnm_p = 3hpp_p = 5aprbu_c = acmanap_c = acnam_e = cellb_p = cytd_c = datp_c = galur_e = gthox_c = hqn_c = lipoate_p = lys__L_p = lyx__L_e = metsox_S__L_p = orn_p
+  2mecdp_c = gthrd_e = ocdca_p
+  2ohph_c = 34dhpac_e = co2_c = gam6p_e = hco3_c = lald__L_c = met__D_e = quin_c = quln_c = r1p_c
+
+========== 標的 vs 非標的（90度以内に入るか）／畳む前 ==========
+部分集合               標的 非標的 標的% 非標的% オッズ比[95%CI] p
+全体                        224    695     62%     44%    2.06 [1.50, 2.85] 3.7e-06
+細胞質 _c のみ           189    296     64%     42%    2.46 [1.67, 3.66] 2e-06
+|w| 上位半分              132    326     65%     42%    2.61 [1.68, 4.08] 7.9e-06
+|w| 下位半分               92    369     57%     46%    1.55 [0.96, 2.54] 0.063
+イオン数 >= 5             128    478     63%     40%    2.59 [1.70, 3.97] 3.5e-06
+候補数 <= 5                139    286     63%     51%    1.63 [1.05, 2.52] 0.023
+-- 角度距離の中央値 --
+全体                     標的  77.7度  非標的  99.9度  Wilcoxon p = 2.4e-06
+細胞質 _c のみ        標的  77.7度  非標的  97.6度  Wilcoxon p = 6.2e-06
+|w| 上位半分           標的  77.7度  非標的 100.2度  Wilcoxon p = 4.6e-05
+|w| 下位半分           標的  80.2度  非標的  97.6度  Wilcoxon p = 0.004
+イオン数 >= 5          標的  78.8度  非標的 103.5度  Wilcoxon p = 1.9e-06
+候補数 <= 5             標的  79.3度  非標的  88.0度  Wilcoxon p = 0.021
+
+========== 標的 vs 非標的（90度以内に入るか）／畳んだ後 ==========
+部分集合               標的 非標的 標的% 非標的% オッズ比[95%CI] p
+全体                        169    215     61%     46%    1.83 [1.19, 2.81] 0.004
+細胞質 _c のみ           143     99     62%     40%    2.35 [1.35, 4.13] 0.0016
+|w| 上位半分               98     94     61%     43%    2.12 [1.15, 3.95] 0.014
+|w| 下位半分               71    121     61%     49%    1.61 [0.85, 3.06] 0.13
+イオン数 >= 5              97    153     65%     42%    2.50 [1.44, 4.40] 0.00071
+候補数 <= 5                105     88     62%     56%    1.29 [0.70, 2.40] 0.46
+-- 角度距離の中央値 --
+全体                     標的  80.0度  非標的  95.9度  Wilcoxon p = 0.0031
+細胞質 _c のみ        標的  80.0度  非標的  99.8度  Wilcoxon p = 0.0077
+|w| 上位半分           標的  80.5度  非標的  95.9度  Wilcoxon p = 0.027
+|w| 下位半分           標的  77.2度  非標的  94.5度  Wilcoxon p = 0.018
+イオン数 >= 5          標的  80.3度  非標的  98.3度  Wilcoxon p = 0.00074
+候補数 <= 5             標的  80.3度  非標的  82.9度  Wilcoxon p = 0.25
+
+-- 標的と非標的は化学的に違うか（交絡の有無）--
+  n_ion    標的    6.000 / 非標的    7.000  Wilcoxon p = 0.0014
+  n_cand   標的    4.500 / 非標的    6.000  Wilcoxon p = 1.2e-06
+  r        標的    0.084 / 非標的    0.070  Wilcoxon p = 0.00021
+  区画の内訳:
+   comp FALSE TRUE
+1:    c   296  189
+2:    e   187   28
+3:    p   212    7
+
+========== 用量反応（標的 105 の内側）==========
+                        単純 Spearman n_ion と |w| を統制
+  n_strategy     rho = -0.054 (p = 0.49    )  偏 rho = -0.064 (p = 0.41)
+  min_gene       rho = -0.017 (p = 0.83    )  偏 rho = -0.039 (p = 0.61)
+  med_gene       rho = -0.033 (p = 0.67    )  偏 rho = -0.044 (p = 0.57)
+  prod           rho = +0.059 (p = 0.45    )  偏 rho = +0.061 (p = 0.43)
+  grow           rho = +0.014 (p = 0.86    )  偏 rho = +0.025 (p = 0.75)
+
+  負の rho = 制御しやすい標的ほど角度が近い（距離が小さい）。
+  n_strategy と min_gene は向きが逆の指標なので、符号の整合も見ること。
+
+-- 角度が近い標的／遠い標的 --
+       met                name  d n_ion n_strategy min_gene prod grow
+ 1: cytd_e            Cytidine  8     9          6        3 0.34 0.79
+ 2:  gua_c             Guanine 19     9        123       16 0.18 0.66
+ 3:  gua_e             Guanine 19     9         79       15 0.12 0.70
+ 4:  gua_p             Guanine 19     9         74       15 0.12 0.66
+ 5:  ura_e              Uracil 19     5          7        3 0.42 0.77
+ 6:  cmp_c      CMP C9H12N3O8P 22    11          9        4 0.52 0.73
+ 7:  gsn_c           Guanosine 22     6         79       18 0.76 0.58
+ 8: camp_c    CAMP C10H11N5O6P 25    18         71       18 0.89 0.58
+ 9:  adn_e           Adenosine 26    13         82       18 0.32 0.58
+10:  adn_p           Adenosine 26    13         74       19 0.71 0.58
+11: ppap_c Propanoyl phosphate 33     3          3        7 0.27 0.80
+12: ncam_c        Nicotinamide 35     3        116       18 0.32 0.63
+        met              name   d n_ion n_strategy min_gene prod grow
+1:   2dhp_c 2-Dehydropantoate 135     7        109       12 0.62 0.54
+2:    skm_c         Shikimate 136     6          7        3 0.48 0.82
+3:   iasp_c    Iminoaspartate 140     2          9        8 0.43 0.60
+4:     ac_c           Acetate 142    16         17        4 1.26 0.70
+5:     ac_e           Acetate 142    16         18        3 1.24 0.70
+6:  phpyr_c    Phenylpyruvate 144     8          7        3 0.47 0.80
+7: phe__L_c   L-Phenylalanine 149    18          6        7 0.47 0.80
+8: phe__L_e   L-Phenylalanine 149    18          6        6 0.47 0.80
+
+controllability_angle.csv を書きました。
+
+区画を揃えても差が残り、かつ用量反応があれば、制御性の主張は固まる。
+区画で消えるなら、20度のずれは「どういう分子が標的になりうるか」の反映。

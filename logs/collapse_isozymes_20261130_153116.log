@@ -1,0 +1,75 @@
+Warning message:
+package ‘jsonlite’ was built under R version 4.6.1 
+節が 2 つ以上ある反応 735
+戦略 945 / プール 245 遺伝子 / 母集団 1338
+
+アイソザイム群(連結成分) 169 / そのうち 2 遺伝子以上 46 / 最大 10
+大きさの分布:
+sz
+  1   2   3   4   5   6  10 
+123  33   6   3   2   1   1 
+
+2 遺伝子以上の群:
+  10  umpH ybiV hxpB yfbR yfdR umpG yggF yidA glpX fbp
+   6  sdaA sdaB metC tdcB tnaA tdcG
+   5  aroP pheP tyrP mtr tnaB
+   5  ybbO yghA yqhD aldB ahr
+   4  serC puuE astC gabT
+   4  kefF wrbA ndh yieF
+   4  gntT idnT gntP gntU
+   3  rihC rihA rihB
+   3  mhpF adhE adhP
+   3  purT ackA tdcD
+   3  xanP adeQ adeP
+   3  pflB tdcE pflC
+   3  xapA deoA deoD
+   2  hpt gpt
+   2  clsB clsA
+   2  gcd yliI
+   2  ssuE fre
+   2  fdnG fdoH
+   2  gadB gadA
+   2  eamA eamB
+   2  rutE ydfG
+   2  sodB sodA
+   2  btuE bcp
+   2  pfkB pfkA
+   2  nudG mazG
+   2  fadK fadD
+   2  msrB msrC
+   2  pta eutD
+   2  talB talA
+   2  focA focB
+   2  sad gabD
+   2  glcA lldP
+   2  glcB aceB
+   2  glxR garR
+   2  gudP garP
+   2  bisC msrA
+   2  yiaY tdh
+   2  ykgE lldD
+   2  gpmA gpmM
+   2  fadI fadA
+   2  fadJ fadB
+   2  katE katG
+   2  fsaA fsaB
+   2  ghxP ghxQ
+   2  leuE yjeH
+   2  kduD idnO
+
+戦略の大きさ: 畳む前 中央値 25 / 畳んだ後 中央値 16（64% に縮む）
+縮む戦略 943 / 945 (100%)
+
+tensor_all.rds を読み込み中...
+
+========== アイソザイムを畳んだときの分位 ==========
+c23   畳む前 0.964  畳んだ後 0.793 [0.779, 0.807]  縮んだ戦略のみ 0.964 -> 0.793  プール対照 0.504
+full  畳む前 0.907  畳んだ後 0.654 [0.640, 0.668]  縮んだ戦略のみ 0.907 -> 0.655  プール対照 0.488
+
+========== 判定 ==========
+c23   縮んだ戦略の中央値 -0.171  0.5 超 90% -> 81%  対照との差 +0.288
+full  縮んだ戦略の中央値 -0.253  0.5 超 89% -> 67%  対照との差 +0.166
+
+畳んでも対照より明確に高ければ、揃いはアイソザイムの共起では説明されない。
+
+collapse_isozymes.csv を書きました。

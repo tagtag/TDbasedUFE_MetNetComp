@@ -138,7 +138,9 @@ A <- crossprod(H$U1, P)
 OUT <- list()
 analyze <- function(lab, Y) {
   G <- crossprod(Y); dg <- diag(G); sdg <- sqrt(dg)
-  cs <- function(i, j) G[i, j] / (sdg[i]*sdg[j])
+  ## 対ごとの cos。G[i, j] と書くと部分行列になり、値も誤るうえ
+  ## 20,000 対で 3.2 GB を確保してしまう。cbind で対ごとに取り出す。
+  cs <- function(i, j) G[cbind(i, j)] / (sdg[i]*sdg[j])
   coh <- function(ix) { n <- length(ix); sum(G[ix,ix]) / (n * sum(dg[ix])) }
 
   ## --- 1. 群内の対 vs 無作為な対 ---

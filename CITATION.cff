@@ -1,0 +1,118 @@
+cff-version: 1.2.0
+title: >-
+  TDbasedUFE_MetNetComp: metabolome-based validation of model-derived
+  gene-deletion strategies by tensor-decomposition-based unsupervised
+  feature extraction
+message: >-
+  If you use this software or its results, please cite it as below.
+  The accompanying paper is in preparation; this entry will be replaced
+  once it appears.
+type: software
+authors:
+  - family-names: Taguchi
+    given-names: Y-h.
+    affiliation: Department of Physics, Chuo University, Tokyo, Japan
+    email: tag.16d@g.chuo-u.ac.jp
+  - family-names: Tamura
+    given-names: Takeyuki
+    affiliation: >-
+      Bioinformatics Center, Institute for Chemical Research,
+      Kyoto University, Uji, Kyoto, Japan
+repository-code: https://github.com/tagtag/TDbasedUFE_MetNetComp
+license: MIT
+keywords:
+  - tensor decomposition
+  - unsupervised feature extraction
+  - growth-coupled production
+  - gene deletion strategy
+  - genome-scale metabolic model
+  - metabolomics
+  - Escherichia coli
+
+references:
+  - type: article
+    title: >-
+      MetNetComp: Database for minimal and maximal gene-deletion strategies
+      for growth-coupled production of genome-scale metabolic networks
+    authors:
+      - family-names: Tamura
+        given-names: Takeyuki
+    journal: IEEE/ACM Transactions on Computational Biology and Bioinformatics
+    volume: "20"
+    issue: "6"
+    start: "3748"
+    end: "3758"
+    year: 2023
+  - type: article
+    title: >-
+      Genomewide landscape of gene-metabolome associations in Escherichia coli
+    authors:
+      - family-names: Fuhrer
+        given-names: Tobias
+      - family-names: Zampieri
+        given-names: Mattia
+      - family-names: Sevin
+        given-names: Daniel C.
+      - family-names: Sauer
+        given-names: Uwe
+      - family-names: Zamboni
+        given-names: Nicola
+    journal: Molecular Systems Biology
+    volume: "13"
+    issue: "1"
+    start: "907"
+    year: 2017
+  - type: article
+    title: "BiGG Models: A platform for integrating, standardizing and sharing genome-scale models"
+    authors:
+      - family-names: King
+        given-names: Zachary A.
+      - family-names: Lu
+        given-names: Justin
+      - family-names: Dräger
+        given-names: Andreas
+      - family-names: Miller
+        given-names: Philip
+      - family-names: Federowicz
+        given-names: Stephen
+      - family-names: Lerman
+        given-names: Joshua A.
+      - family-names: Ebrahim
+        given-names: Ali
+      - family-names: Palsson
+        given-names: Bernhard O.
+      - family-names: Lewis
+        given-names: Nathan E.
+    journal: Nucleic Acids Research
+    volume: "44"
+    issue: D1
+    start: D515
+    end: D522
+    year: 2016
+  - type: article
+    title: >-
+      A multi-scale expression and regulation knowledge base for
+      Escherichia coli
+    authors:
+      - family-names: Lamoureux
+        given-names: Cameron R.
+      - family-names: Decker
+        given-names: Katherine T.
+      - family-names: Sastry
+        given-names: Anand V.
+      - family-names: Rychel
+        given-names: Kevin
+      - family-names: Gao
+        given-names: Ye
+      - family-names: McConn
+        given-names: John L.
+      - family-names: Zielinski
+        given-names: Daniel C.
+      - family-names: Palsson
+        given-names: Bernhard O.
+    journal: Nucleic Acids Research
+    volume: "51"
+    issue: "19"
+    start: "10176"
+    end: "10193"
+    year: 2023

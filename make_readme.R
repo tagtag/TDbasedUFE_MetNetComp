@@ -40,10 +40,11 @@ PHASE <- list(
   "等価遺伝子・複合体・アイソザイム" = c("isozyme_census", "fetch_alternatives",
       "verify_alt_semantics", "core_as_complex", "swap_representative",
       "swap_by_gene", "core_isozymes", "collapse_isozymes", "collapse_controls",
-      "collapse_by_group", "isozyme_alignment", "pathway_collapsed",
-      "truncation_interaction"),
-  "図" = c("fig1_overview", "biplot_core"),
-  "作業用" = c("run_all", "setup_logging", "make_job", "patch_selection",
+      "collapse_by_group", "isozyme_alignment", "check_cos_within",
+      "pathway_collapsed", "truncation_interaction"),
+  "図" = c("fig1_overview", "fig2_stage1", "biplot_core"),
+  "作業用" = c("run_all", "run_rest", "run_analysis_stage",
+      "setup_logging", "make_job", "patch_selection",
       "fix_geneside", "verify_errata", "make_readme", "convert_xls"))
 
 ###############################################################################
@@ -171,7 +172,8 @@ NUMS <- '
 | 代表を差し替えても 0.956 → 0.924 | `swap_representative.R` | `swap_representative.csv` |
 | 差し替え先ごとの内訳（`nuoA` の逸脱） | `swap_by_gene.R` | `swap_by_gene.csv` |
 | 中核 13 遺伝子 → 7 単位 | `core_isozymes.R` | `core_isozymes.csv` |
-| アイソザイム群内の cos +0.007（無作為と同じ） | `isozyme_alignment.R` | `isozyme_alignment.csv` |
+| アイソザイム群内の対の cos +0.032（無作為な対 +0.029、p = 0.82） | `isozyme_alignment.R` | `isozyme_alignment.csv` |
+| 群ごとの群内 cos 中央値 −0.104（26 群、符号検定 p = 0.076） | `check_cos_within.R` | 標準出力 |
 | 群内 cos と低下量に相関なし（rho = −0.08、p = 0.7） | `collapse_by_group.R` | `collapse_by_group.csv` |
 | 畳んだうえでの戦略 対 経路（0.843 対 0.757、p = 0.15） | `pathway_collapsed.R` | `pathway_collapsed.csv` |
 | 打ち切りの差の差（+0.102、p = 1.8e−8） | `truncation_interaction.R` | `truncation_interaction.csv` |

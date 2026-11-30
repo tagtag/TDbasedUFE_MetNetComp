@@ -90,13 +90,13 @@ Rscript run_all.R             取得から全部（数時間）
 ### データの性質
 
 - **`replicate_structure.R`** — 4 本の反復は対等か、それとも 2x2 か
-  - ログ: `logs/replicate_structure_20261102_190413_5226403.log`
+  - ログ: `logs/replicate_structure_20261130_151913.log`
 - **`pair_origin.R`** — 反復 1,2 と 3,4 を分けているものは何か
-  - ログ: `logs/pair_origin_20261102_190414_5226404.log`
+  - ログ: `logs/pair_origin_20261130_151931.log`
 - **`ion_quality.R`** — イオンごとの品質を全数で出す
-  - ログ: `logs/ion_quality_20261102_190414_5226405.log`
+  - ログ: `logs/ion_quality_20261130_151943.log`
 - **`choose_transform.R`** — 変換を実測で決める
-  - ログ: `logs/choose_transform_20261102_190414_5226406.log`
+  - ログ: `logs/choose_transform_20261130_151954.log`
 - **`variance_components.R`** — イオンごとの分散成分 (株 / 対 / 対内)
 - **`ion_side_resolution.R`** — イオン側の集合は、そもそも subsystem を区別できるのか
 - **`resolution_vs_rank.R`** — 特異性が出ないのは、生物学の問題か、測定の分解能の問題か
@@ -111,7 +111,7 @@ Rscript run_all.R             取得から全部（数時間）
 - **`analysis_controls.R`** — 交絡の検証
 - **`analysis_cluster_calibrated.R`** — 較正されたクラスタ検定
 - **`analysis_final.R`** — 確定版
-  - ログ: `logs/analysis_final_20261102_190846_5226435.log`
+  - ログ: `logs/analysis_final_20261130_152028.log`
 - **`metabolite_direct.R`** — 代謝物側を正しく見る
   - 出力: `metabolite_direct.csv`, `tensor_all.rds`
 - **`auc_validation.R`** — 効果量(AUC)でやり直す
@@ -127,31 +127,33 @@ Rscript run_all.R             取得から全部（数時間）
   - 出力: `strategy_enrichment3.csv`
 - **`coherence_same_ground.R`** — 経路と戦略を同じ土俵で測る
   - 出力: `coherence_same_ground.csv`
+  - ログ: `logs/coherence_same_ground_20261130_152415.log`
 - **`pool_control.R`** — 戦略のまとまりは、戦略そのものの性質か、プールの性質か
   - 出力: `pool_control.csv`
+  - ログ: `logs/pool_control_20261130_152433.log`
 - **`connectivity_control.R`** — 留保 3 — まとまりは「戦略だから」か「繋がっているから」か
   - 出力: `connectivity_control.csv`
-  - ログ: `logs/connectivity_control_20261019_180411_5198738.log`
+  - ログ: `logs/connectivity_control_20261130_152454.log`
 - **`norm_matched.R`** — まとまりは「効果の大きい遺伝子を選んでいる」だけで説明がつくか
   - 出力: `norm_matched.csv`
-  - ログ: `logs/norm_matched_20261019_190058_5198800.log`
+  - ログ: `logs/norm_matched_20261130_152522.log`
 - **`rank_sweep.R`** — テンソル分解は仕事をしているか - イオンモードのランク掃引
   - 出力: `rank_sweep.csv`
-  - ログ: `logs/rank_sweep_20261019_180411_5198737.log`
+  - ログ: `logs/rank_sweep_20261130_152712.log`
 - **`caveats_1_2.R`** — 留保 1(多重度)と 2(小さい戦略の逆転)
   - 出力: `caveats_1_2.csv`
 - **`caveat_1_revised.R`** — 留保 1 の作り直し + 大きさ依存性を結果として定量する
   - 出力: `caveat_1_revised.csv`
-  - ログ: `logs/caveat_1_revised_20261019_180413_5198740.log`
+  - ログ: `logs/caveat_1_revised_20261130_152753.log`
 - **`recheck_cyto.R`** — 宣言した設計に戻して、結果が保つか
   - 出力: `recheck_cyto.csv`
-  - ログ: `logs/recheck_cyto_20261019_175602_5198718.log`
+  - ログ: `logs/recheck_cyto_20261130_152807.log`
 - **`core_vs_specific.R`** — 戦略の揃いは「中核」の揃いに還元されるか
   - 出力: `core_vs_specific.csv`
-  - ログ: `logs/core_vs_specific_20261019_191626_5198805.log`
+  - ログ: `logs/core_vs_specific_20261130_152832.log`
 - **`core_genes.R`** — 繰り返し使われる遺伝子レパートリーの特定
   - 出力: `core_genes.csv`
-  - ログ: `logs/core_genes_20261019_192607_5198807.log`
+  - ログ: `logs/core_genes_20261130_152823.log`
 - **`subsystem_validation.R`** — subsystem の濃縮は、その subsystem の実体と対応しているか
 - **`what_moves.R`** — 経路の遺伝子を欠損させたとき、実際に何が動くのか
   - 出力: `what_moves.csv`
@@ -166,22 +168,22 @@ Rscript run_all.R             取得から全部（数時間）
   - 出力: `component_sanity.csv`
 - **`component_2_3.R`** — 第2・第3成分は何か
   - 出力: `component_2_3_ions.csv`, `component_2_3_strains.csv`, `component_2_3_sets.csv`
-  - ログ: `logs/component_2_3_20261019_152227_5194130.log`
+  - ログ: `logs/component_2_3_20261130_152857.log`
 
 ### 標的の位置
 
 - **`interaction_test.R`** — 戦略に、標的ごとの情報はあるか（交互作用の検定）
   - 出力: `interaction_test.csv`
-  - ログ: `logs/interaction_test_20261019_180410_5198735.log`
+  - ログ: `logs/interaction_test_20261130_152930.log`
 - **`angles.R`** — 低次元表現の中で、標的はどこにいるか
   - 出力: `angles.csv`
-  - ログ: `logs/angles_20261019_180410_5198736.log`
+  - ログ: `logs/angles_20261130_152908.log`
 - **`controllability.R`** — 標的の制御性と、代謝物データの標的主効果は繋がるか
   - 出力: `controllability.csv`
-  - ログ: `logs/controllability_angle_20261019_184203_5198794.log`
+  - ログ: `logs/controllability_angle_20261130_152919.log`
 - **`controllability_angle.R`** — 制御性を角度で測り直す
   - 出力: `controllability_angle.csv`
-  - ログ: `logs/controllability_angle_20261019_184203_5198794.log`
+  - ログ: `logs/controllability_angle_20261130_152919.log`
 - **`controllability_test.R`** — 制御性 — 事前に決めた一つの検定
   - 出力: `controllability_test.csv`
 - **`consume_hypothesis.R`** — 当たる戦略は「標的を分解する酵素を潰す」戦略か
@@ -198,55 +200,65 @@ Rscript run_all.R             取得から全部（数時間）
 
 - **`isozyme_census.R`** — iML1515 のアイソザイム構成と、戦略の展開倍率の上界
   - 出力: `isozyme_census_reactions.csv`, `isozyme_census_genes.csv`, `isozyme_census_strategies.csv`
-  - ログ: `logs/isozyme_census_20261102_172353.log`
+  - ログ: `logs/isozyme_census_20261130_152956.log`
 - **`fetch_alternatives.R`** — MetNetComp の「等価な遺伝子」を取得し、戦略の展開倍率を確定する
   - 出力: `alternatives.csv`, `expansion.csv`
-  - ログ: `logs/fetch_alternatives_20261102_175733.log`
+  - ログ: `logs/fetch_alternatives_20261130_153002.log`
 - **`verify_alt_semantics.R`** — MetNetComp の alternativeGenes は AND 群か OR 群か
   - 出力: `alt_semantics.csv`
-  - ログ: `logs/verify_alt_semantics_20261120_105404.log`
+  - ログ: `logs/verify_alt_semantics_20261130_153013.log`
 - **`core_as_complex.R`** — 中核遺伝子は複合体の代表か
   - 出力: `core_as_complex.csv`
-  - ログ: `logs/core_as_complex_20261102_180628.log`
+  - ログ: `logs/core_as_complex_20261130_153017.log`
 - **`swap_representative.R`** — 代表の選び方に結果は依存するか
   - 出力: `swap_representative.csv`
-  - ログ: `logs/swap_representative_20261102_183824_5226367.log`
+  - ログ: `logs/swap_representative_20261130_153022.log`
 - **`swap_by_gene.R`** — 代表の差し替えで下がるのは、どのサブユニットのせいか
   - 出力: `swap_by_gene.csv`
-  - ログ: `logs/swap_by_gene_20261102_184532_5226380.log`
+  - ログ: `logs/swap_by_gene_20261130_153059.log`
 - **`core_isozymes.R`** — 中核 13 遺伝子にアイソザイムは混じっているか
   - 出力: `core_isozymes.csv`
-  - ログ: `logs/core_isozymes_20261120_140154.log`
+  - ログ: `logs/core_isozymes_20261130_153112.log`
 - **`collapse_isozymes.R`** — アイソザイムを畳んでも戦略は揃っているか
   - 出力: `collapse_isozymes.csv`
-  - ログ: `logs/collapse_isozymes_20261120_140515_5344126.log`
+  - ログ: `logs/collapse_isozymes_20261130_153116.log`
 - **`collapse_controls.R`** — アイソザイムを畳んだときの低下は、何によるものか
   - 出力: `collapse_controls.csv`
-  - ログ: `logs/collapse_controls_20261120_141101_5344136.log`
+  - ログ: `logs/collapse_controls_20261130_153308.log`
 - **`collapse_by_group.R`** — 畳んだときの低下は、どの群によるものか
   - 出力: `collapse_by_group.csv`
-  - ログ: `logs/collapse_by_group_20261120_210115_5344518.log`
+  - ログ: `logs/collapse_by_group_20261130_153652.log`
 - **`isozyme_alignment.R`** — アイソザイムを畳むと分位が下がるのはなぜか
   - 出力: `isozyme_alignment.csv`
-  - ログ: `logs/isozyme_alignment_20261120_145645_5344160.log`
+  - ログ: `logs/isozyme_alignment_20261130_163526.log`
+- **`check_cos_within.R`** — 群内 cos の確認（既存の collapse_by_group.csv から）
+  - ログ: `logs/check_cos_within_20261130_165049.log`
 - **`pathway_collapsed.R`** — 戦略 vs 経路 — アイソザイムを畳んだうえで比べ直す
   - 出力: `pathway_collapsed.csv`
-  - ログ: `logs/pathway_collapsed_20261120_142251_5344140.log`
+  - ログ: `logs/pathway_collapsed_20261130_163618.log`
 - **`truncation_interaction.R`** — 打ち切りは戦略と経路に逆向きに効くか（差の差の検定）
   - 出力: `truncation_interaction.csv`
-  - ログ: `logs/truncation_interaction_20261120_143701_5344148.log`
+  - ログ: `logs/truncation_interaction_20261130_163801.log`
 
 ### 図
 
 - **`fig1_overview.R`** — 図 1：解析の流れ（IEEE TCBB の二段ぶち抜き figure*）
   - 出力: `fig1_overview.pdf`, `fig1_overview.png`
+  - ログ: `logs/fig1_overview_20261130_163911.log`
+- **`fig2_stage1.R`** — 図 2：第一段階の結果（IEEE TCBB の単段幅）
+  - 出力: `fig2_stage1.pdf`, `fig2_stage1.png`
+  - ログ: `logs/fig2_stage1_20261130_152824.log`
 - **`biplot_core.R`** — 中核 13 遺伝子の「位置」— 成分 2-3 平面のバイプロット
   - 出力: `biplot_core.pdf`, `biplot_core.png`, `biplot_core.csv`
-  - ログ: `logs/biplot_core_20261120_211353_5344539.log`
+  - ログ: `logs/biplot_core_20261130_163913.log`
 
 ### 作業用
 
 - **`run_all.R`** — run_all.R — 解析を順に実行する
+- **`run_rest.R`** — 通し実行が途中で止まったときの再開用ラッパ
+  - ログ: `logs/run_rest_20261130_163525_5968861.log`
+- **`run_analysis_stage.R`** — run_all.R の analysis 段階を呼ぶだけのラッパ。
+  - ログ: `logs/run_analysis_stage_20261130_151912_5968745.log`
 - **`setup_logging.R`** — ログを上書きしない仕組みを入れる(ログインノードで一度だけ実行)
 - **`make_job.R`** — 既存のジョブスクリプト一式を雛形にして、別の R スクリプト用の一式を作る
 - **`patch_selection.R`** — 戦略選択ブロックを宣言どおりの設計に戻す
@@ -282,7 +294,8 @@ Rscript run_all.R             取得から全部（数時間）
 | 代表を差し替えても 0.956 → 0.924 | `swap_representative.R` | `swap_representative.csv` |
 | 差し替え先ごとの内訳（`nuoA` の逸脱） | `swap_by_gene.R` | `swap_by_gene.csv` |
 | 中核 13 遺伝子 → 7 単位 | `core_isozymes.R` | `core_isozymes.csv` |
-| アイソザイム群内の cos +0.007（無作為と同じ） | `isozyme_alignment.R` | `isozyme_alignment.csv` |
+| アイソザイム群内の対の cos +0.032（無作為な対 +0.029、p = 0.82） | `isozyme_alignment.R` | `isozyme_alignment.csv` |
+| 群ごとの群内 cos 中央値 −0.104（26 群、符号検定 p = 0.076） | `check_cos_within.R` | 標準出力 |
 | 群内 cos と低下量に相関なし（rho = −0.08、p = 0.7） | `collapse_by_group.R` | `collapse_by_group.csv` |
 | 畳んだうえでの戦略 対 経路（0.843 対 0.757、p = 0.15） | `pathway_collapsed.R` | `pathway_collapsed.csv` |
 | 打ち切りの差の差（+0.102、p = 1.8e−8） | `truncation_interaction.R` | `truncation_interaction.csv` |

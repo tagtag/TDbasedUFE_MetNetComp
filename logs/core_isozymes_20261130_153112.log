@@ -1,0 +1,130 @@
+Warning message:
+package ‘jsonlite’ was built under R version 4.6.1 
+GPR を持つ反応 2266（DNF 展開できなかったもの 0）
+戦略 945 / 中核 13 遺伝子: focA focB aceE sdaA sdaB tdcB tnaA tdcG eamA deoD xapA acs amn
+
+========== 1. 中核遺伝子が現れる反応 ==========
+節が 2 つ以上ある反応では、各節から一つずつ消さないと止まらない。
+中核遺伝子が異なる節に分かれていれば、それらは互いにアイソザイム的である。
+
+PUNP3      [Nucleotide Salvage Pathway]
+   節1: xapA                               <- 中核 xapA
+   節2: deoD                               <- 中核 deoD
+
+PUNP5      [Nucleotide Salvage Pathway]
+   節1: xapA                               <- 中核 xapA
+   節2: deoD                               <- 中核 deoD
+
+PUNP6      [Nucleotide Salvage Pathway]
+   節1: deoD                               <- 中核 deoD
+   節2: xapA                               <- 中核 xapA
+
+SERD_L     [Glycine and Serine Metabolism]
+   節1: tdcG                               <- 中核 tdcG
+   節2: sdaA                               <- 中核 sdaA
+   節3: sdaB                               <- 中核 sdaB
+   節4: tnaA                               <- 中核 tnaA
+   節5: tdcB                               <- 中核 tdcB
+
+FORtppi    [Transport, Inner Membrane]
+   節1: focA                               <- 中核 focA
+   節2: focB                               <- 中核 focB
+
+FORt2pp    [Transport, Inner Membrane]
+   節1: focA                               <- 中核 focA
+   節2: focB                               <- 中核 focB
+
+PUNP4      [Nucleotide Salvage Pathway]
+   節1: xapA                               <- 中核 xapA
+   節2: deoD                               <- 中核 deoD
+
+========== 2. 冗長な組（異なる節にあるため両方必要）==========
+  deoD   - xapA     反応: PUNP3 PUNP5 PUNP6 PUNP4
+  sdaA   - sdaB     反応: SERD_L
+  sdaA   - tdcB     反応: SERD_L
+  sdaA   - tnaA     反応: SERD_L
+  sdaA   - tdcG     反応: SERD_L
+  sdaB   - tdcB     反応: SERD_L
+  sdaB   - tnaA     反応: SERD_L
+  sdaB   - tdcG     反応: SERD_L
+  tdcB   - tnaA     反応: SERD_L
+  tdcB   - tdcG     反応: SERD_L
+  tnaA   - tdcG     反応: SERD_L
+  focA   - focB     反応: FORtppi FORt2pp
+
+========== 3. 独立な単位 ==========
+中核 13 遺伝子は、冗長をまとめると 7 単位になる。
+
+  単位1   aceE                          出現率  90%  
+  単位2   eamA                          出現率  78%  
+  単位3   amn                           出現率  60%  
+  単位4   deoD xapA                     出現率  74%  (アイソザイム群)
+  単位5   focA focB                     出現率  91%  (アイソザイム群)
+  単位6   acs                           出現率  65%  
+  単位7   sdaA sdaB tdcB tnaA tdcG      出現率  87%  (アイソザイム群)
+
+========== 4. 戦略の中での共起 ==========
+アイソザイムなら必ず揃って載るはずである。
+
+遺伝子A 遺伝子B A のみ B のみ  両方
+focA    focB          0       0     861
+focA    aceE          9       0     852
+focA    sdaA         43       2     818
+focA    sdaB         43       2     818
+focA    tdcB         43       2     818
+focA    tnaA         43       2     818
+focA    tdcG         43       2     818
+focA    eamA        124       0     737
+focA    deoD        161       1     700
+focA    xapA        209       1     652
+focB    aceE          9       0     852
+focB    sdaA         43       2     818
+focB    sdaB         43       2     818
+focB    tdcB         43       2     818
+focB    tnaA         43       2     818
+focB    tdcG         43       2     818
+focB    eamA        124       0     737
+focB    deoD        161       1     700
+focB    xapA        209       1     652
+aceE    sdaA         38       6     814
+aceE    sdaB         38       6     814
+aceE    tdcB         38       6     814
+aceE    tnaA         38       6     814
+aceE    tdcG         38       6     814
+aceE    eamA        119       4     733
+aceE    deoD        156       5     696
+aceE    xapA        202       3     650
+sdaA    sdaB          0       0     820
+sdaA    tdcB          0       0     820
+sdaA    tnaA          0       0     820
+sdaA    tdcG          0       0     820
+sdaA    eamA         83       0     737
+sdaA    deoD        129      10     691
+sdaA    xapA        174       7     646
+sdaB    tdcB          0       0     820
+sdaB    tnaA          0       0     820
+sdaB    tdcG          0       0     820
+sdaB    eamA         83       0     737
+sdaB    deoD        129      10     691
+sdaB    xapA        174       7     646
+tdcB    tnaA          0       0     820
+tdcB    tdcG          0       0     820
+tdcB    eamA         83       0     737
+tdcB    deoD        129      10     691
+tdcB    xapA        174       7     646
+tnaA    tdcG          0       0     820
+tnaA    eamA         83       0     737
+tnaA    deoD        129      10     691
+tnaA    xapA        174       7     646
+tdcG    eamA         83       0     737
+tdcG    deoD        129      10     691
+tdcG    xapA        174       7     646
+eamA    deoD         82      46     655
+eamA    xapA        120      36     617
+deoD    xapA         61      13     640
+deoD    amn         132       0     569
+
+core_isozymes.csv を書きました。
+
+判定: 独立な単位が 13 より明らかに少なければ、報告書の「13 遺伝子」は
+反応の数としては水増しであり、単位の数に直して書くべきである。

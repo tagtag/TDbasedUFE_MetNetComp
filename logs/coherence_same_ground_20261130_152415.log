@@ -1,0 +1,74 @@
+Warning message:
+package ‘jsonlite’ was built under R version 4.6.1 
+母集団: 注釈のある代謝遺伝子 1338
+経路: 28 種 (大きさ中央値 20)
+戦略: 945 件 (大きさ中央値 25)
+戦略が使う遺伝子の和集合: 245 (母集団の 18.3%)
+
+tensor_all.rds を読み込み中...
+グラム行列 1338 x 1338
+必要な大きさ 48 種 (5 〜 214)。帰無 4000 回ずつ...
+
+========== まとまりの分位(1 に近いほど無作為よりまとまっている) ==========
+経路 28 種  : 中央値 0.843   0.95 超 8 (29%)   0.99 超 5
+戦略 945 件 : 中央値 0.904   0.95 超 279 (30%)   0.99 超 24
+
+Wilcoxon (経路 > 戦略): p = 0.86794
+戦略が無作為より上に出る割合: 88.6% (帰無なら 50%)  符号検定 p = < 2.22e-16
+
+クラスタ代表 56 件で BH: p<0.05 11 (期待 2.8)  最小 q = 0.2371  q<0.1 0
+
+--- 経路(分位の降順) ---
+                                      name   n    coh pctile
+ 1: Cofactor and Prosthetic Group Biosynth 135 0.0420 1.0000
+ 2:                    Cysteine Metabolism  27 0.2216 1.0000
+ 3:            Alternate Carbon Metabolism 214 0.0186 0.9982
+ 4:     Purine and Pyrimidine Biosynthesis  20 0.1787 0.9972
+ 5: Tyrosine, Tryptophan, and Phenylalanin  25 0.1251 0.9952
+ 6: Valine, Leucine, and Isoleucine Metabo  16 0.1362 0.9678
+ 7:                    Pyruvate Metabolism  36 0.0597 0.9605
+ 8:                      Folate Metabolism   8 0.2484 0.9580
+ 9:              Pentose Phosphate Pathway  13 0.1418 0.9298
+10:             Cell Envelope Biosynthesis  38 0.0466 0.9140
+11:          Glycine and Serine Metabolism  22 0.0790 0.9102
+12:                      Citric Acid Cycle  21 0.0795 0.8988
+13:             Glycolysis/Gluconeogenesis  30 0.0550 0.8875
+14:                  Methionine Metabolism  19 0.0820 0.8682
+15:               Methylglyoxal Metabolism  10 0.1370 0.8172
+16: Lipopolysaccharide Biosynthesis / Recy  35 0.0397 0.8058
+17:        Threonine and Lysine Metabolism  21 0.0612 0.7622
+18:                    Nitrogen Metabolism  18 0.0658 0.7225
+19:              Membrane Lipid Metabolism  10 0.1085 0.6485
+20:        Arginine and Proline Metabolism  40 0.0255 0.6102
+21:                   Histidine Metabolism   8 0.1255 0.5678
+22:         Glycerophospholipid Metabolism  17 0.0550 0.5388
+23:                   Glutamate Metabolism   9 0.0953 0.4355
+24:             Nucleotide Salvage Pathway  86 0.0094 0.4242
+25:                    Murein Biosynthesis  15 0.0471 0.3008
+26:                  Anaplerotic Reactions   9 0.0746 0.2402
+27:              Oxidative Phosphorylation  93 0.0065 0.1932
+28:       Alanine and Aspartate Metabolism  13 0.0273 0.0158
+                                      name   n    coh pctile
+
+--- 戦略 上位15 ---
+       target  n    coh pctile
+ 1:   2amsa_c 15 0.1521 0.9782
+ 2:    hxan_c 31 0.0711 0.9685
+ 3:    h2o2_c  5 0.3773 0.9618
+ 4:     for_c  7 0.2817 0.9612
+ 5:   aconm_c 26 0.0813 0.9605
+ 6:   2amsa_c 14 0.1453 0.9595
+ 7:    q8h2_c 28 0.0745 0.9590
+ 8: glyc__R_c 35 0.0599 0.9582
+ 9:    dgsn_c 21 0.0967 0.9542
+10:  ser__D_c 14 0.1421 0.9538
+11:   ppcoa_c 33 0.0649 0.9522
+12:     for_c 10 0.1857 0.9432
+13:    oxur_c 20 0.0983 0.9422
+14:   gdptp_c 32 0.0600 0.9388
+15:   4r5au_c 32 0.0594 0.9365
+
+coherence_same_ground.csv を書きました。
+
+経路が高く戦略が 0.5 付近なら、戦略は経路ほどまとまっていない。
+戦略も高く出るなら、268 に絞っていたのが原因で、前の null は人工物だった。
