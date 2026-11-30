@@ -1,0 +1,98 @@
+### start 2026-11-30 14:34:23
+### host   cl12
+### job    5968697
+### script 00_download.R  (mtime 2026-11-30 14:28:26.271898000 +0900)
+### args   
+###
+========== 1. Fuhrer 2017（EBI BioStudies S-BSST5）==========
+ラベル類
+  ok        sample_id_zscore.xls       0.2 MB
+  ok        sample_id_all.xls          0.6 MB
+  ok        pos_ionMz.xls              0.2 MB
+  ok        neg_ionMz.xls              0.1 MB
+  ok        pos_kegg_all_3mD.xls       1.3 MB
+  ok        neg_kegg_all_3mD.xls       1.4 MB
+z 値（215 MB）
+  ok        zscore_pos.tsv           118.9 MB
+  ok        zscore_neg.tsv            86.3 MB
+生強度（540 MB。反復が残っているのはこちらだけ）
+  ok        rawdata_pos_all.tsv      299.8 MB
+  ok        rawdata_neg_all.tsv      218.6 MB
+New names:
+• `` -> `...1`
+New names:
+• `` -> `...1`
+New names:
+• `` -> `...1`
+New names:
+• `` -> `...1`
+• `` -> `...2`
+• `` -> `...3`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...1`
+• `` -> `...2`
+• `` -> `...3`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+サンプル 15540 / 正イオン 4365 / 負イオン 3169
+fuhrer_cache.rds は既にあります（要素: samp, mz_p, mz_n, kegg_p, kegg_n, Zp, Zn）。上書きしません。
+
+========== 2. MetNetComp iML1515 の最小戦略 ==========
+標的代謝物 443 件
+戦略 26,792 件 / 標的 443 件
+区画別: _c 20,967 / _p 3,998 / _e 1,827
+metnetcomp/iML1515_all_minimal_strategies.csv を書きました
+
+========== 3. 等価遺伝子 ==========
+取得 443 / 失敗 0
+
+========== 4. BiGG iML1515 ==========
+遺伝子 1516 / 反応 2712
+
+========== 5. 別途用意するもの ==========
+aux/gene_info.csv: 4355 行、列 locus_tag, gene_name, synonyms, gene_product, COG, regulator, uniprot, start, end, strand, essential, core_genome, iML1515, oxidizeME, DGF_strain, MS57, pseudogene, y_ome, k_eff, schmidt_prot_med, heckmann_prot_med, proteomics, p1k, p1k_ctrl_log_tpm, p1k_median_log_tpm, p1k_mad_log_tpm, in_iM
+
+取得が完了しました。次は 01_build_tensor.R です。
+
+--- 実行環境 ---
+R version 4.2.0 (2022-04-22)
+Platform: x86_64-conda-linux-gnu (64-bit)
+Running under: Red Hat Enterprise Linux 8.7 (Ootpa)
+
+Matrix products: default
+BLAS/LAPACK: /user1/scl9/tag/miniconda3/envs/r_env/lib/libopenblasp-r0.3.30.so
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] data.table_1.14.2
+
+loaded via a namespace (and not attached):
+ [1] compiler_4.2.0   magrittr_2.0.3   cli_3.6.3        pillar_1.9.0    
+ [5] glue_1.7.0       tibble_3.2.1     utf8_1.2.4       fansi_1.0.6     
+ [9] cellranger_1.1.0 vctrs_0.6.5      readxl_1.4.3     jsonlite_2.0.0  
+[13] lifecycle_1.0.4  pkgconfig_2.0.3  rlang_1.1.4     
+### exit=0  2026-11-30 14:40:33

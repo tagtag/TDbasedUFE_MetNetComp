@@ -1,0 +1,55 @@
+### start 2026-11-30 14:29:54
+### host   cl06
+### job    5968695
+### script 00_download.R  (mtime 2026-11-30 14:28:26.271898000 +0900)
+### args   
+###
+========== 1. Fuhrer 2017（EBI BioStudies S-BSST5）==========
+ラベル類
+  ok        sample_id_zscore.xls       0.2 MB
+  ok        sample_id_all.xls          0.6 MB
+  ok        pos_ionMz.xls              0.2 MB
+  ok        neg_ionMz.xls              0.1 MB
+  ok        pos_kegg_all_3mD.xls       1.3 MB
+  ok        neg_kegg_all_3mD.xls       1.4 MB
+z 値（215 MB）
+  ok        zscore_pos.tsv           118.9 MB
+  ok        zscore_neg.tsv            86.3 MB
+生強度（540 MB。反復が残っているのはこちらだけ）
+  ok        rawdata_pos_all.tsv      299.8 MB
+  ok        rawdata_neg_all.tsv      218.6 MB
+New names:
+• `` -> `...1`
+New names:
+• `` -> `...1`
+New names:
+• `` -> `...1`
+New names:
+• `` -> `...1`
+• `` -> `...2`
+• `` -> `...3`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...1`
+• `` -> `...2`
+• `` -> `...3`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+サンプル 15540 / 正イオン 4365 / 負イオン 3169
+fuhrer_cache.rds は既にあります（要素: samp, mz_p, mz_n, kegg_p, kegg_n, Zp, Zn）。上書きしません。
+
+========== 2. MetNetComp iML1515 の最小戦略 ==========
+標的代謝物 443 件

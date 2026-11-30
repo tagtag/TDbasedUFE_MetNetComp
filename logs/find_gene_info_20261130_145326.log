@@ -1,0 +1,9 @@
+Warning message:
+package ‘jsonlite’ was built under R version 4.6.1 
+既定ブランチ: master / ライセンス: MIT 
+
+--- gene_info を含むパス ---
+[1] "data/annotation/gene_info.csv"
+
+--- README ---
+[1] "README.md"                  "data/regulation/README.txt"
