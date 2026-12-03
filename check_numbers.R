@@ -477,10 +477,12 @@ newest_log <- function(script) {
 logval <- function(script, pat, idx = 1L) function() {
   f <- newest_log(script)
   L <- readLines(f, warn = FALSE)
-  m <- regmatches(L, regexpr(pat, L, perl = TRUE))
+  m <- regmatches(L, regexpr(pat, L, perl = TRUE, useBytes = TRUE))
   m <- m[nzchar(m)]
   if (!length(m)) stop(sprintf("%s に %s が見つかりません", f, pat))
-  v <- regmatches(m[idx], gregexpr("-?[0-9]+\\.?[0-9]*", m[idx], perl = TRUE))[[1]]
+  ## 指数表記（9.1024e-06）を一つの数として拾う。桁だけを取ると -06 になる。
+  v <- regmatches(m[idx],
+         gregexpr("-?[0-9]+\\.?[0-9]*([eE][-+]?[0-9]+)?", m[idx], perl = TRUE))[[1]]
   as.numeric(v[length(v)]) }
 
 say("\n===== ログから読む量 =====\n")
@@ -522,13 +524,80 @@ claim("差の差の p（畳む）", "1.8e-8", 1.8e-8, sg2(tp("^local")), NA)
 claim("差の差の p（生）", "2.4e-9", 2.4e-9, sg2(tp("^raw")), NA)
 claim("差の差の p（無作為）", "5.9e-6", 5.9e-6, sg2(tp("^random")), NA)
 
+claim("群内の対の p（c23）", "0.82", 0.82,
+      logval("isozyme_alignment", "無作為な対.*Wilcoxon p = [0-9.]+$", 1L), 2)
+claim("群内の対の p（全階数）", "0.0018", 0.0018,
+      logval("isozyme_alignment", "無作為な対.*Wilcoxon p = [0-9.]+$", 2L), 4)
+claim("複合体の代表の割合", "6.9%", 6.9,
+      logval("core_as_complex", "複合体の代表 [0-9]+ \\([0-9.]+"), 1)
+claim("複合体の代表の数", "17", 17,
+      logval("core_as_complex", "複合体の代表 [0-9]+"), NA)
+claim("eamA の出現割合", "78%", 78,
+      logval("core_genes", "^eamA\\s+[0-9]+"), NA)
+claim("群内 cos と低下量の rho（全階数）", "0.024", 0.024,
+      logval("collapse_by_group", "^full\\s+rho = [+-][0-9.]+"), 3)
+claim("コリスミ酸族 n<=10", "-0.441", -0.441,
+      logval("caveat_1_revised", "n<=10 コリスミ酸族のみ.*-?[0-9.]+$"), 3)
+claim("コリスミ酸族 n>10", "-0.440", -0.440,
+      logval("caveat_1_revised", "n>10 コリスミ酸族のみ.*-?[0-9.]+$"), 3)
+claim("z 値の株数", "3,807", 3807,
+      logval("check_strains", "N = [0-9]+（"), NA)
+
+claim("Jaccard クラスタ後の p", "9.1e-6", 9.1e-6,
+      sg2(logval("caveat_1_revised", "Wilcoxon\\(戦略>対照\\) p = [0-9.e-]+")), NA)
+claim("Jaccard クラスタの数", "56", 56,
+      logval("caveat_1_revised", "Jaccard > 0.5 -> [0-9]+ クラスタ"), NA)
+
+claim("アイソザイム群の数", "162", 162,
+      logval("isozyme_alignment", "2 個以上 [0-9]+"), NA)
+
+## ログの行は「3:  適格 1178 戦略 / 170 標的」。多バイト文字をまたぐ .* は
+## この環境の正規表現で当たらないので、fixed=TRUE で行を選んでから
+## 数値だけを取り出す。
+## 三条件（細胞質・KEGG で突き合わせ可能・全遺伝子が測定済み）を満たす
+## 標的は target_exact_results.csv の行そのものである。ログに頼らない。
+claim("三条件を満たす標的", "170", 170,
+      rd("target_exact_results.csv", function(D) nrow(D)))
+## 0.5 を超える戦略の割合。本文は成分 2-3 と全階数の二つを書く。
+fa <- function(sp) rd("norm_matched.csv",
+  function(D) mean(D[space == sp, pct_size] > 0.5))
+claim("0.5 超の割合（c23）", "90%", 0.90, fa("c23"), 2)
+claim("0.5 超の割合（全階数）", "89%", 0.89, fa("full"), 2)
+
+say("\n===== 代表の差し替えの向き =====\n")
+## swap_genelevel.R は廃止されている。同じ量を swap_by_gene.csv から出す。
+swd <- function(f) rd("swap_by_gene.csv", function(D) {
+  E <- D[rank == "c23" & is_listed == FALSE, .(d = median(delta)), by = gene]
+  f(E) })
+claim("差し替え先のある遺伝子", "16", 16, swd(nrow))
+claim("下がる遺伝子", "10", 10, swd(function(E) sum(E$d < 0)))
+claim("上がる遺伝子", "6", 6, swd(function(E) sum(E$d > 0)))
+claim("向きの符号検定", "0.45", 0.45,
+      swd(function(E) binom.test(sum(E$d < 0), nrow(E))$p.value), 2)
+
+say("\n===== 群ごとの代表例 =====\n")
+cgg <- function(g, col) rd("collapse_by_group.csv",
+  function(D) D[rank == "c23" & grepl(g, genes), get(col)][1])
+claim("gpt-hpt の群内 cos", "0.99", 0.99, cgg("gpt", "cos_within"), 2)
+claim("gpt-hpt を畳んだ変化", "0.220", 0.220, cgg("gpt", "net"), 3)
+claim("focA-focB の群内 cos", "-0.70", -0.70, cgg("focA", "cos_within"), 2)
+claim("focA-focB を畳んだ変化", "-0.001", -0.001, cgg("focA", "net"), 3)
+## logval は一致部分の最後の数を取るので「192 反復 x 1 株」では 1 になる。
+## 反復数だけを切り出す。
+claim("野生株の反復数", "192", 192, function() {
+  L <- readLines(newest_log("check_strains"), warn = FALSE)
+  m <- regmatches(L, regexpr("[0-9]+(?= 反復 x +1 株)", L, perl = TRUE, useBytes = TRUE))
+  m <- m[nzchar(m)]
+  if (!length(m)) stop("反復数の行が見つかりません")
+  as.numeric(m[1]) })
+
 say("\n===== イオンの総数と曖昧さ =====\n")
 claim("イオンの総数", "7,534", 7534,
       function() nrow(fread("ion_quality_pos.csv")) +
                  nrow(fread("ion_quality_neg.csv")))
 claim("イオン組を共有する割合", "43.3%", 43.3, function() {
   L <- readLines(newest_log("analysis_final"), warn = FALSE)
-  g <- function(pat) { m <- regmatches(L, regexpr(pat, L, perl = TRUE))
+  g <- function(pat) { m <- regmatches(L, regexpr(pat, L, perl = TRUE, useBytes = TRUE))
     m <- m[nzchar(m)]
     as.numeric(regmatches(m[1], gregexpr("[0-9]+", m[1]))[[1]][1]) }
   a <- g("全 [0-9]+ 化合物"); b <- g("区別可能な行は [0-9]+ 種")
@@ -592,7 +661,7 @@ claim("イオン組を共有する化合物", "1,070", 1070,
       function() {
         f <- function(pat) {
           L <- readLines(newest_log("analysis_final"), warn = FALSE)
-          m <- regmatches(L, regexpr(pat, L, perl = TRUE)); m <- m[nzchar(m)]
+          m <- regmatches(L, regexpr(pat, L, perl = TRUE, useBytes = TRUE)); m <- m[nzchar(m)]
           as.numeric(regmatches(m[1], gregexpr("[0-9]+", m[1]))[[1]][1]) }
         f("全 [0-9]+ 化合物") - f("区別可能な行は [0-9]+ 種") })
 
