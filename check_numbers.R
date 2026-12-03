@@ -213,6 +213,16 @@ claim("ノルム対照", "0.940", 0.940,
       rd("fig3_coherence.csv", function(D) D[label == "norm-matched", med]), 3)
 claim("経路", "0.792", 0.792,
       rd("fig3_coherence.csv", function(D) D[label == "annotated pathways", med]), 3)
+claim("ノルム対照（全階数）", "0.930", 0.930,
+      rd("norm_matched.csv", function(D) median(D[space == "full", pct_norm])), 3)
+claim("プール対照（全階数）", "0.534", 0.534,
+      rd("connectivity_control.csv", function(D) median(D[space == "full", pct_pool])), 3)
+claim("連結性対照（全階数）", "0.517", 0.517,
+      rd("connectivity_control.csv", function(D) median(D[space == "full", pct_connected])), 3)
+claim("戦略（全階数）", "0.906", 0.906,
+      rd("pathway_collapsed.csv", function(D) D[rank == "full", strat_base]), 3)
+claim("経路（全階数）", "0.843", 0.843,
+      rd("pathway_collapsed.csv", function(D) D[rank == "full", path_base]), 3)
 
 claim("畳んだ後の戦略", "0.843", 0.843,
       rd("pathway_collapsed.csv", function(D) D[rank == "c23", strat_collapsed]), 3)
@@ -250,6 +260,21 @@ claim("群ごとの cos 中央値", "-0.104", -0.104,
 claim("戦略に現れる群", "26 groups", 26,
       rd("collapse_by_group.csv", function(D)
          nrow(D[rank == "c23" & !is.na(cos_within)])))
+
+###############################################################################
+## 6b. 対照の全階数の値（表 2 を 2 列にするため）
+###############################################################################
+say("\n===== 対照の値（成分 2-3 / 全階数） =====\n")
+tryCatch({
+  CC <- fread("connectivity_control.csv"); NM <- fread("norm_matched.csv")
+  PC <- fread("pathway_collapsed.csv")
+  for (sp in c("c23", "full")) {
+    say("  [%s] 戦略 %.3f / プール %.3f / 連結性 %.3f / ノルム %.3f\n", sp,
+        median(CC[space == sp, pct_strategy]), median(CC[space == sp, pct_pool]),
+        median(CC[space == sp, pct_connected]), median(NM[space == sp, pct_norm])) }
+  say("  経路 c23 %.3f / full %.3f\n", PC[rank == "c23", path_base],
+      PC[rank == "full", path_base])
+}, error = function(e) say("  取得失敗: %s\n", conditionMessage(e)))
 
 ###############################################################################
 ## 7. 第一段階と図 5
