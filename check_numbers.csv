@@ -242,7 +242,8 @@ focA か focB を含む集合,861 strategies that contain either,861,861,一致
 focA と focB を両方含む集合,together in all 861,861,861,一致
 L-セリンデアミナーゼのどれかを含む集合,all 820,820,820,一致
 L-セリンデアミナーゼの 5 遺伝子を全部含む集合,together in all 820,820,820,一致
-deoD と xapA の片方だけを含む集合,occur together,0,74,不一致
+deoD か xapA を含む集合,640 of the 714,714,714,一致
+deoD と xapA を両方含む集合,640 of the 714,640,640,一致
 半数以上の集合に現れる遺伝子,13,13,13,一致
 溢流経路の出現率の最小,26%,26,26,一致
 溢流経路の出現率の最大,44%,44,44,一致
