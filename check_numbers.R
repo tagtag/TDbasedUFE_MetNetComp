@@ -376,6 +376,99 @@ claim("戦略の数（一次出典）", "945", 945,
 claim("経路の数（一次出典）", "28", 28,
       rd("coherence_same_ground.csv", function(D) nrow(D[kind == "pathway"])))
 
+###############################################################################
+## 7d. 既存の CSV から照合できる残りの量（2026-12-03 追加）
+##   check_coverage.R が挙げた未照合の数値のうち、CSV に値があるもの。
+##   行の選び方をここに残すことが目的である。手打ちの数値は、どの行から
+##   取ったかの記録が残らない。
+###############################################################################
+say("\n===== 株と遺伝子の数え上げ =====\n")
+## この節の数は 2b 節が n_mapped などとして計算し say() で表示していたが、
+## claim() にしていなかったので照合の対象外だった。式はそのまま使う。
+claim("b 番号に解決できる株", "3,755", 3755, function() sum(!is.na(s2b)))
+claim("iML1515 に載っている株", "1,338", 1338,
+      function() sum(!is.na(s2b) & (s2b %in% all_b)))
+claim("戦略に現れない株", "1,093", 1093, function() length(univ) - 245L)
+
+say("\n===== 代表の差し替え =====\n")
+## mode は 2 通り。random は群から一様（元のままもありうる）、forced は元の
+## 代表以外から選ぶ。本文が引用するのは forced（方法節の another member）。
+sw <- function(col) rd("swap_representative.csv",
+  function(D) D[rank == "c23" & mode == "forced", get(col)])
+claim("差し替え前（対象のみ）", "0.956", 0.956, sw("base_swappable"), 3)
+claim("差し替え後（対象のみ）", "0.924", 0.924, sw("swap_sw"), 3)
+claim("0.5 超の割合（前）", "90.4%", 0.904, sw("frac_above_base"), 3)
+claim("0.5 超の割合（後）", "89.5%", 0.895, sw("frac_above_swap"), 3)
+
+sb <- function(lab, listed) rd("swap_by_gene.csv",
+  function(D) D[rank == lab & is_listed == listed, median(norm_to)])
+claim("載っている代表のノルム c23", "3.74", 3.74, sb("c23", TRUE), 2)
+claim("それ以外のノルム c23", "4.69", 4.69, sb("c23", FALSE), 2)
+claim("載っている代表のノルム full", "5.64", 5.64, sb("full", TRUE), 2)
+claim("それ以外のノルム full", "7.56", 7.56, sb("full", FALSE), 2)
+## gene は差し替え元、to は差し替え先。is_listed == TRUE の行は元のまま
+## （gene == to）で、delta は 0 になる。本文が引く値は先を指定した行にある。
+sg <- function(g, t, col) rd("swap_by_gene.csv",
+  function(D) D[rank == "c23" & gene == g & to == t, get(col)][1])
+claim("nuoA に差し替えた分位", "0.694", 0.694, sg("nuoE", "nuoA", "med"), 3)
+claim("sucB への変化", "-0.220", -0.220, sg("sucA", "sucB", "delta"), 3)
+claim("ahpC への変化", "-0.145", -0.145, sg("ahpF", "ahpC", "delta"), 3)
+nuo <- function(f) rd("swap_by_gene.csv", function(D)
+  f(D[rank == "c23" & gene == "nuoE" & to != "nuoA" & to != "nuoE", med]))
+claim("nuo 他サブユニットの最小", "0.88", 0.88, nuo(min), 2)
+claim("nuo 他サブユニットの最大", "0.98", 0.98, nuo(max), 2)
+
+say("\n===== 群ごとの畳み込み =====\n")
+cg <- function(f) rd("collapse_by_group.csv",
+  function(D) f(D[rank == "c23" & !is.na(cos_within)]))
+claim("群内 cos の最小", "-0.97", -0.97, cg(function(D) min(D$cos_within)), 2)
+claim("群内 cos の最大", "0.99", 0.99, cg(function(D) max(D$cos_within)), 2)
+claim("群内 cos の符号検定 p", "0.076", 0.076,
+      cg(function(D) binom.test(sum(D$cos_within < 0), nrow(D))$p.value), 3)
+claim("群内 cos と低下量の rho", "-0.08", -0.08,
+      cg(function(D) unname(suppressWarnings(
+         cor(D$cos_within, D$net, method = "spearman")))), 2)
+
+say("\n===== 連結成分とアイソザイム =====\n")
+## 本文は中央値を引く（平均は 0.353）。
+claim("最大連結成分の中央値", "0.345", 0.345,
+      rd("connectivity_control.csv",
+         function(D) median(D[space == "c23", lcc])), 3)
+claim("群内 cos（全階数）", "0.026", 0.026,
+      rd("isozyme_alignment.csv", function(D) D[rank == "full", cos_in]), 3)
+claim("無作為な対 cos（全階数）", "0.008", 0.008,
+      rd("isozyme_alignment.csv", function(D) D[rank == "full", cos_rand]), 3)
+
+say("\n===== 打ち切りの内訳 =====\n")
+ti <- function(col) rd("truncation_interaction.csv",
+  function(D) D[grepl("^local", kind), get(col)])
+claim("戦略の Delta", "0.090", 0.090, ti("med_s"), 3)
+claim("経路の Delta", "-0.011", -0.011, ti("med_p"), 3)
+
+say("\n===== クラスタ水準 =====\n")
+claim("クラスタの数", "32", 32,
+      rd("FINAL_cluster_level.csv", function(D) nrow(D)))
+claim("最小の q（クラスタ）", "0.082", 0.082,
+      rd("FINAL_cluster_level.csv", function(D) min(D$q_min, na.rm = TRUE)), 3)
+
+say("\n===== 標的の向き =====\n")
+## 本文は代謝物を一度ずつ数える。重複を含む版（919 行）ではなく
+## controllability_angle_dedup.csv（384 行）が対応する。
+ca <- function(tg) rd("controllability_angle_dedup.csv",
+  function(D) median(D[is_target == tg, d], na.rm = TRUE))
+claim("標的の角距離", "80.0", 80.0, ca(TRUE), 1)
+claim("非標的の角距離", "95.9", 95.9, ca(FALSE), 1)
+claim("オッズ比", "1.83", 1.83,
+      rd("controllability_angle_dedup.csv", function(D) {
+        t <- table(D$is_target, D$d < 90)
+        unname(fisher.test(t)$estimate) }), 2)
+
+say("\n===== 変種の展開 =====\n")
+claim("変種の総数", "295,438", 295438,
+      rd("expansion.csv", function(D) sum(D$variants)))
+claim("展開の倍率", "11.03", 11.03,
+      rd("expansion.csv", function(D) sum(D$variants) / 26792), 2)
+
 say("\n===== 複製の 2x2 構造 =====\n")
 rpc <- function(tg, col) rd("replicate_structure.csv",
   function(D) D[tag == tg, get(col)])
