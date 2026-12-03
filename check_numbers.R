@@ -400,12 +400,12 @@ claim("差し替え後（対象のみ）", "0.924", 0.924, sw("swap_sw"), 3)
 claim("0.5 超の割合（前）", "90.4%", 0.904, sw("frac_above_base"), 3)
 claim("0.5 超の割合（後）", "89.5%", 0.895, sw("frac_above_swap"), 3)
 
-sb <- function(lab, listed) rd("swap_by_gene.csv",
+swap_norm <- function(lab, listed) rd("swap_by_gene.csv",
   function(D) D[rank == lab & is_listed == listed, median(norm_to)])
-claim("載っている代表のノルム c23", "3.74", 3.74, sb("c23", TRUE), 2)
-claim("それ以外のノルム c23", "4.69", 4.69, sb("c23", FALSE), 2)
-claim("載っている代表のノルム full", "5.64", 5.64, sb("full", TRUE), 2)
-claim("それ以外のノルム full", "7.56", 7.56, sb("full", FALSE), 2)
+claim("載っている代表のノルム c23", "3.74", 3.74, swap_norm("c23", TRUE), 2)
+claim("それ以外のノルム c23", "4.69", 4.69, swap_norm("c23", FALSE), 2)
+claim("載っている代表のノルム full", "5.64", 5.64, swap_norm("full", TRUE), 2)
+claim("それ以外のノルム full", "7.56", 7.56, swap_norm("full", FALSE), 2)
 ## gene は差し替え元、to は差し替え先。is_listed == TRUE の行は元のまま
 ## （gene == to）で、delta は 0 になる。本文が引く値は先を指定した行にある。
 sg <- function(g, t, col) rd("swap_by_gene.csv",
@@ -805,6 +805,95 @@ claim("一つの遺伝子集合の標的数の最大（データベース全体�
 claim("一つの遺伝子集合の標的数の最大（細胞質・全測定）", "22", 22, function() {
   d <- data.table(gs = gkey[okk & isc], target = S0$target_id[okk & isc])
   max(d[, uniqueN(target), by = gs]$V1) })
+
+###############################################################################
+## 7f. 結果節・考察・要旨で照合されていなかった数値（2026-12-04、results_audit.md 区分 B）
+##   照合漏れの点検（check_coverage.R）の穴のせいで見逃していたもの。
+###############################################################################
+say("\n===== 結果節の照合漏れ（区分 B） =====\n")
+b2name <- setNames(gi$gene_name, gi$locus_tag)
+b_of   <- function(g) unname(name2b[g])
+frq1   <- function(b) mean(vapply(sb, function(v) b %in% v, TRUE))
+occ    <- function(gs) function() round(100 * max(vapply(b_of(gs), frq1, 0)))
+## 表 4 の出現率（単位の中の遺伝子の最大）
+claim("表 4 focA/focB",  "91%", 91, occ(c("focA", "focB")))
+claim("表 4 aceE",       "90%", 90, occ("aceE"))
+claim("表 4 L-セリンデアミナーゼ", "87%", 87, occ(c("sdaA", "sdaB", "tdcB", "tdcG", "tnaA")))
+claim("表 4 deoD/xapA",  "74%", 74, occ(c("deoD", "xapA")))
+claim("表 4 acs",        "65%", 65, occ("acs"))
+claim("表 4 amn",        "60%", 60, occ("amn"))
+claim("半数以上の集合に現れる遺伝子", "13", 13, function() {
+  allb <- unique(unlist(sb)); sum(vapply(allb, frq1, 0) >= 0.5) })
+ovf <- function(f) function() round(100 * f(vapply(b_of(c("pta", "poxB", "adhE", "ackA")), frq1, 0)))
+claim("溢流経路の出現率の最小", "26%", 26, ovf(min))
+claim("溢流経路の出現率の最大", "44%", 44, ovf(max))
+
+## 等価遺伝子の群（verify_alt_semantics.R が alt_semantics.csv に書く）
+claim("等価遺伝子の群", "22", 22, rd("alt_semantics.csv", nrow))
+claim("単独で止める群", "19", 19, rd("alt_semantics.csv", function(D) sum(D$verdict == "AND")))
+## 残り 3 群は「複合体 or 複合体」。反応が見つからない群（no_reaction）が混ざっていないこと。
+claim("複合体どうしの OR の群", "remaining three", 3,
+      rd("alt_semantics.csv", function(D) sum(D$verdict %in% c("OR", "mixed"))))
+
+## プールが母集団に占める割合
+claim("プールが母集団に占める割合", "18%", 18, function()
+  round(100 * length(unique(unlist(lapply(sb, function(v) unique(b2strain[v]))))) / length(univ)))
+
+## 要旨の「7% 未満」（プール・連結性・ノルム、成分 2-3）。すべて 7% 未満なら 7 を返す。
+claim("要旨: 三つの対照の再現割合の上限", "7%", 7, rd("check_control_gaps.csv", function(D) {
+  m <- max(D[space == "c23" & control %in% c("プール", "連結性", "ノルム"), share_explained])
+  if (m < 0.07) 7 else round(100 * m, 1) }))
+
+## 連結: 全体が連結した戦略の割合、孤立遺伝子のない戦略の割合（connectivity_control.R の表）
+clc <- function(field) function() {
+  L <- readLines(newest_log("connectivity_control"), warn = FALSE)
+  m <- regmatches(L, regexpr("^戦略\\s+[0-9.]+\\s+[0-9]+%\\s+[0-9]+%", L, perl = TRUE, useBytes = TRUE))
+  m <- m[nzchar(m)]; if (!length(m)) stop("連結の表の行が見つかりません")
+  as.numeric(regmatches(m[1], gregexpr("[0-9.]+", m[1]))[[1]])[field] }
+claim("全体として連結した戦略", "no strategy", 0, clc(2L))
+claim("孤立遺伝子のない戦略", "1%", 1, clc(3L))
+
+## 群内 cos の符号（26 群）
+cbg <- function(f) rd("collapse_by_group.csv", function(D) f(D[rank == "c23" & !is.na(cos_within), cos_within]))
+claim("群内 cos が正の群", "8", 8, cbg(function(x) sum(x > 0)))
+claim("群内 cos が負の群", "18", 18, cbg(function(x) sum(x < 0)))
+
+## leave-one-out の p（isozyme_alignment.R は c23、full の順に出す）
+claim("LOO の p（c23）", "1.8e-15", 1.8e-15,
+      sg2(logval("isozyme_alignment", "Wilcoxon（群に属するほうが大きい）p = [0-9.e-]+", 1L)), NA)
+
+## 同じイオンの組を共有する化合物の最大数（analysis_final.R の 1 節、最初の例が最大）
+claim("一つのイオンの組を共有する化合物の最大", "21", 21,
+      logval("analysis_final", "同一行の例 \\([0-9]+", 1L), NA)
+
+## NADH 脱水素酵素: 載っている nuoE を各サブユニットに差し替えた分位。
+##   swap_by_gene.R の altmap は nuoE 自身を含むので、行は 13（nuoE→nuoE を含む）。
+nuoE <- function(f) rd("swap_by_gene.csv", function(D) f(D[rank == "c23" & gene == "nuoE"]))
+claim("nuo のサブユニットの数", "thirteen", 13, nuoE(nrow))
+claim("0.88-0.98 に入る nuo サブユニット", "twelve", 12,
+      nuoE(function(E) sum(round(E$med, 2) >= 0.88 & round(E$med, 2) <= 0.98)))
+
+## succ_c の唯一の戦略
+claim("succ_c の戦略の数（第一段階）", "single strategy", 1,
+      rd("FINAL_target_level.csv", function(D) D[target_id == "succ_c", n_strategies]))
+claim("succ_c の戦略の遺伝子が pyrD sdhA dauA", "pyrD, sdhA, dauA", 1, function() {
+  i <- which(S0$target_id == "succ_c" & okk)
+  if (length(i) != 1L) return(-length(i))
+  nm <- sort(unname(b2name[unique(gb[[i]])]))
+  say("  succ_c の戦略の遺伝子: %s\n", paste(nm, collapse = " "))
+  as.numeric(identical(nm, sort(c("dauA", "pyrD", "sdhA")))) })
+## sdhA 単独の欠損で succinate（KEGG C00042）の z 値が正か（Fuhrer らの z 値）
+claim("sdhA 欠損株の succinate の z 値が正", "raises succinate", 1, function() {
+  D <- readRDS("fuhrer_cache.rds"); nm <- as.character(D$samp[[1]])
+  tidy <- function(x) { h <- as.character(unlist(x[1, ])); y <- x[-1, , drop = FALSE]
+    names(y) <- make.names(h, unique = TRUE); y$ion <- as.integer(y$ion); y }
+  kp <- tidy(D$kegg_p); kn <- tidy(D$kegg_n); k <- which(nm == "sdhA")
+  if (length(k) != 1L) stop("sdhA の株が一つに定まりません")
+  zs <- c(D$Zp[kp$ion[kp$id == "C00042"], k], D$Zn[kn$ion[kn$id == "C00042"], k])
+  if (!length(zs)) stop("succinate のイオンがありません")
+  say("  sdhA 欠損株の succinate のイオンの z 値: %s（中央値 %.2f）\n",
+      paste(sprintf("%.2f", zs), collapse = " "), median(zs))
+  as.numeric(median(zs) > 0) })
 
 ###############################################################################
 ## 8. まとめ
