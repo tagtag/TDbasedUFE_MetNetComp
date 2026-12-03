@@ -128,6 +128,13 @@ for (i in seq_along(scripts)) {
   stem <- sub("\\.R$", "", f)
   log <- file.path("logs", sprintf("%s_%s.log", stem, format(Sys.time(), "%Y%m%d_%H%M%S")))
   cat(sprintf("[%2d/%2d] %-28s -> %s\n", i, length(scripts), f, log))
+  ## pbs/runR.sh は ln -sfn で <名前>_latest.log を張り替える。ここで同じ
+  ## ことをしないと、PBS を通さず run_all.R で走らせたとき symlink が古い
+  ## 実行を指したままになる。2026-12-03 に 41 本がその状態だった。
+  link <- file.path("logs", sprintf("%s_latest.log", stem))
+  if (file.exists(link) || nzchar(Sys.readlink(link))) unlink(link)
+  if (!file.symlink(basename(log), link))
+    cat(sprintf("        注意: %s を張り替えられませんでした。\n", link))
   ti <- Sys.time()
   st <- system2("Rscript", f, stdout = log, stderr = log)
   dt <- as.numeric(difftime(Sys.time(), ti, units = "mins"))

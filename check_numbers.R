@@ -458,12 +458,144 @@ ca <- function(tg) rd("controllability_angle_dedup.csv",
   function(D) median(D[is_target == tg, d], na.rm = TRUE))
 claim("標的の角距離", "80.0", 80.0, ca(TRUE), 1)
 claim("非標的の角距離", "95.9", 95.9, ca(FALSE), 1)
-claim("オッズ比", "1.83", 1.83,
-      rd("controllability_angle_dedup.csv", function(D) {
-        t <- table(D$is_target, D$d < 90)
-        unname(fisher.test(t)$estimate) }), 2)
+## オッズ比はログの表から読む（上の 7e 節）。ここでは再計算しない。
+
+###############################################################################
+## 7e. ログから読む量
+##   CSV に出していないが、スクリプトが表示してログに残っている数値。
+##   ログは出力の記録としてリポジトリに入れてあるので、再計算せずに
+##   そこから読む。書式が変わればここが落ちるので、落ちたら書式に合わせる。
+###############################################################################
+## logs/<script>_latest.log は symlink だが、21 本が古い実行を指していた
+## （最新は 11/30 なのに 10/19 を指すなど）。ファイル名に日時が入っているので
+## 名前順の最後を最新として選ぶ。symlink は信用しない。
+newest_log <- function(script) {
+  g <- sort(Sys.glob(sprintf("logs/%s_2*.log", script)))
+  if (!length(g)) stop(sprintf("logs/%s_*.log がありません", script))
+  g[length(g)] }
+
+logval <- function(script, pat, idx = 1L) function() {
+  f <- newest_log(script)
+  L <- readLines(f, warn = FALSE)
+  m <- regmatches(L, regexpr(pat, L, perl = TRUE))
+  m <- m[nzchar(m)]
+  if (!length(m)) stop(sprintf("%s に %s が見つかりません", f, pat))
+  v <- regmatches(m[idx], gregexpr("-?[0-9]+\\.?[0-9]*", m[idx], perl = TRUE))[[1]]
+  as.numeric(v[length(v)]) }
+
+say("\n===== ログから読む量 =====\n")
+claim("群内の対の数", "1,095", 1095,
+      logval("isozyme_alignment", "群内の対 n=[0-9]+"), NA)
+claim("プール無作為の最大連結成分", "0.179", 0.179,
+      logval("connectivity_control", "^プール無作為\\s+[0-9.]+"), 3)
+claim("母集団無作為の最大連結成分", "0.129", 0.129,
+      logval("connectivity_control", "^母集団無作為\\s+[0-9.]+"), 3)
+claim("差し替え対象を含む戦略", "337", 337,
+      logval("swap_representative", "差し替え対象を含む戦略: [0-9]+"), NA)
+
+claim("2x2 対比の符号 pos", "51.3%", 51.3,
+      logval("pair_origin", "射影の符号が揃っている割合: [0-9.]+", 1L), 1)
+claim("2x2 対比の符号 neg", "50.9%", 50.9,
+      logval("pair_origin", "射影の符号が揃っている割合: [0-9.]+", 2L), 1)
+claim("pos と neg の射影の相関", "-0.012", -0.012,
+      logval("pair_origin", "第1方向への射影の相関\\s+: Pearson -?[0-9.]+"), 3)
+claim("細胞水準の p（c23）", "0.91", 0.91,
+      logval("interaction_test", "残差（自分の標的）.*p = [0-9.]+", 1L), 2)
+claim("細胞水準の p（全階数）", "0.67", 0.67,
+      logval("interaction_test", "残差（自分の標的）.*p = [0-9.]+", 2L), 2)
+## 全階数の値は 0.1650 で、2 桁では丸めの向きが定まらない。3 桁で引く。
+claim("標的水準の p（c23）", "0.244", 0.244,
+      logval("interaction_test", "標的単位.*p = [0-9.]+", 1L), 3)
+claim("標的水準の p（全階数）", "0.165", 0.165,
+      logval("interaction_test", "標的単位.*p = [0-9.]+", 2L), 3)
+claim("イオンに紐づく化合物", "2,472", 2472,
+      logval("analysis_final", "全 [0-9]+ 化合物"), NA)
+claim("区別可能なイオン組", "1,402", 1402,
+      logval("analysis_final", "区別可能な行は [0-9]+ 種"), NA)
+
+say("\n===== p 値（指数つき）=====\n")
+tp <- function(k) rd("truncation_interaction.csv",
+  function(D) D[grepl(k, kind), p_med])
+## 本文は有効数字 2 桁で書く。claim は小数桁で丸めるので、ここで signif する。
+sg2 <- function(f) function() signif(f(), 2)
+claim("差の差の p（畳む）", "1.8e-8", 1.8e-8, sg2(tp("^local")), NA)
+claim("差の差の p（生）", "2.4e-9", 2.4e-9, sg2(tp("^raw")), NA)
+claim("差の差の p（無作為）", "5.9e-6", 5.9e-6, sg2(tp("^random")), NA)
+
+say("\n===== イオンの総数と曖昧さ =====\n")
+claim("イオンの総数", "7,534", 7534,
+      function() nrow(fread("ion_quality_pos.csv")) +
+                 nrow(fread("ion_quality_neg.csv")))
+claim("イオン組を共有する割合", "43.3%", 43.3, function() {
+  L <- readLines(newest_log("analysis_final"), warn = FALSE)
+  g <- function(pat) { m <- regmatches(L, regexpr(pat, L, perl = TRUE))
+    m <- m[nzchar(m)]
+    as.numeric(regmatches(m[1], gregexpr("[0-9]+", m[1]))[[1]][1]) }
+  a <- g("全 [0-9]+ 化合物"); b <- g("区別可能な行は [0-9]+ 種")
+  100 * (a - b) / a }, 1)
+
+say("\n===== 標的の向き（ログの表から読む）=====\n")
+## controllability_angle のログには表が二つある。前半が重複込み（919 行、
+## 全体 2.06）、後半が重複を除いた版（384 行、全体 1.83）。本文は後半を引く。
+## Fisher 検定で計算し直すと区間が 1.19-2.81 になりずれるので、スクリプトが
+## 出した値をそのまま読む。
+calog <- function(field) function() {
+  L <- readLines(newest_log("controllability_angle"), warn = FALSE)
+  h <- grep("オッズ比\\[95%CI\\]", L)
+  if (length(h) < 2L) stop("表が二つ見つかりません")
+  ln <- L[h[2] + 1L]                       # 後半の表の「全体」の行
+  v <- regmatches(ln, gregexpr("[0-9]+\\.?[0-9]*(e-?[0-9]+)?", ln, perl = TRUE))[[1]]
+  as.numeric(v[field]) }
+## 並びは 標的 非標的 標的% 非標的% オッズ比 下限 上限 p
+claim("標的で 90 度以内の割合", "61%", 61, calog(3L))
+claim("非標的で 90 度以内の割合", "46%", 46, calog(4L))
+claim("オッズ比（ログ）", "1.83", 1.83, calog(5L), 2)
+claim("オッズ比の下限", "1.19", 1.19, calog(6L), 2)
+claim("オッズ比の上限", "2.81", 2.81, calog(7L), 2)
+claim("オッズ比の p", "0.004", 0.004, calog(8L), 3)
+
+say("\n===== 中核遺伝子（ログの表から読む）=====\n")
+## core_genes.csv には遺伝子名の行がないので、ログの表から読む。
+## 行は「focA  91%  861  132  2  321°  8°  部分系」の形。
+cgl <- function(g, nfield) logval("core_genes",
+  sprintf("^%s\\s+[0-9]+%%%s", g,
+          paste(rep("\\s+[0-9]+", nfield), collapse = "")))
+claim("focA/focB を含む戦略", "861", 861, cgl("focA", 1L))
+claim("L-セリンデアミナーゼを含む戦略", "820", 820, cgl("sdaA", 1L))
+claim("七つの単位が要る標的", "132", 132, cgl("focA", 2L))
+claim("focA の向き", "321", 321, cgl("focA", 4L))
+claim("focB の向き", "187", 187, cgl("focB", 4L))
+claim("focA と focB の隔たり", "134", 134,
+      function() { a <- cgl("focA", 4L)(); b <- cgl("focB", 4L)()
+                   d <- abs(a - b); min(d, 360 - d) })
+
+say("\n===== 成分 3 の負荷量 =====\n")
+## component_2_3_ions.csv は |u| 上位 1% のイオン。列は comp, ion, mode, mz, u。
+ld <- function(mzv) rd("component_2_3_ions.csv",
+  function(D) D[comp == 3 & abs(mz - mzv) < 5e-4, u][1])
+claim("uracil の負荷量", "-0.656", -0.656, ld(111.0205), 3)
+claim("orotate の負荷量", "-0.482", -0.482, ld(155.0098), 3)
+claim("dihydroorotate の負荷量", "-0.166", -0.166, ld(157.0253), 3)
+claim("aspartate の負荷量", "-0.120", -0.120, ld(132.0307), 3)
+claim("carbamoyl-aspartate の負荷量", "-0.087", -0.087, ld(175.0366), 3)
+claim("hexose-Na 付加物の負荷量", "-0.565", -0.565,
+      rd("component_2_3_ions.csv",
+         function(D) D[comp == 2 & abs(mz - 203.0529) < 5e-4, u][1]), 3)
+
+say("\n===== 期待される有意件数 =====\n")
+## 166 標的を水準 0.05 で検定したときの期待件数。導出値である。
+claim("偶然に期待される件数", "8.3", 8.3,
+      rd("FINAL_target_level.csv", function(D) nrow(D) * 0.05), 1)
 
 say("\n===== 変種の展開 =====\n")
+claim("イオン組を共有する化合物", "1,070", 1070,
+      function() {
+        f <- function(pat) {
+          L <- readLines(newest_log("analysis_final"), warn = FALSE)
+          m <- regmatches(L, regexpr(pat, L, perl = TRUE)); m <- m[nzchar(m)]
+          as.numeric(regmatches(m[1], gregexpr("[0-9]+", m[1]))[[1]][1]) }
+        f("全 [0-9]+ 化合物") - f("区別可能な行は [0-9]+ 種") })
+
 claim("変種の総数", "295,438", 295438,
       rd("expansion.csv", function(D) sum(D$variants)))
 claim("展開の倍率", "11.03", 11.03,

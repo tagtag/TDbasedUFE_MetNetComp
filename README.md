@@ -299,6 +299,7 @@ Rscript run_all.R             取得から全部（数時間）
   - ログ: `logs/run_analysis_stage_20261130_151912_5968745.log`
 - **`make_numbers.R`** — 本文が使う数値を CSV から読み、numbers.tex を生成する
   - 出力: `numbers.tex`
+- **`relink_logs.R`** — logs/<script>_latest.log を最新の実行に張り替える
 - **`setup_logging.R`** — ログを上書きしない仕組みを入れる(ログインノードで一度だけ実行)
 - **`make_job.R`** — 既存のジョブスクリプト一式を雛形にして、別の R スクリプト用の一式を作る
 - **`patch_selection.R`** — 戦略選択ブロックを宣言どおりの設計に戻す
@@ -341,6 +342,7 @@ Rscript run_all.R             取得から全部（数時間）
 | 戦略の遺伝子のノルム比 1.13（成分 2-3）/ 1.11（全階数） | `norm_summary.R` | `norm_summary.csv` |
 | 用語集 §7B に照らした本文の点検 | `check_terms.R` | `check_terms.csv` |
 | 照合のない数値の洗い出し | `check_coverage.R` | `check_coverage.csv` |
+| `_latest.log` を最新の実行に張り替える | `relink_logs.R` | 標準出力 |
 | 取得順が近い対の cos +0.122 対 +0.020（p = 6e−4）、戦略は固まっていない（分位 0.688、28.4%） | `confound_controls.R` | `confound_pairs.csv` |
 | 生育量を揃えた集合 0.480 / 0.466 | `confound_controls.R` | `confound_controls.csv` |
 | 相関 0.9 以上のイオンを畳むと 0.965 → 0.907。同数を無作為に落とすより 0.059 余計に下がる（96 回中 90 回、ブートストラップ区間は 0 を含まない） | `ion_collapse.R` → `ion_collapse_merge.R` | `ion_collapse.csv` |
