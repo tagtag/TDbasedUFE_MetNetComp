@@ -493,6 +493,36 @@ iML1515 の subsystem 注釈から作った遺伝子集合。5 遺伝子以上�
 \bthe (first|second|third|fourth|fifth) (one|of them|of these)\b	名前を書く
 ```
 
+### 7C 方法節に定義が要る語（`check_methods.R` が読む）
+
+結果節や考察で使った手法は、方法節に定義がなければならない。下の正規表現が
+結果・考察に現れ、方法節に現れなければ `check_methods.R` が異常終了する。
+書式は `正規表現<TAB>説明`。`#` で始まる行は注記。
+
+```methods
+# 検定
+\bsign test\b	符号検定。二項検定であることと、何を数えるか
+\bWilcoxon\b	順位和か符号順位か、対応の有無
+\bpaired\b	対応のある検定。何が対になるか
+\bFisher\b	Fisher の正確検定
+\bSpearman\b	順位相関。偏相関なら何を統制するか
+\bbinomial test\b	二項検定
+\bchi\^?2|\\chi\^2	カイ二乗検定
+# 推定と区間
+\bodds ratio\b	オッズ比。標本比か条件付き最尤推定か
+\bbootstrap\b	ブートストラップ。何を何回引くか
+\bCI\b	信頼区間。信頼水準とどの手法のものか
+\bconfidence interval\b	信頼区間
+# 多重性
+\bBenjamini\b	偽発見率の制御。q 値の定義
+\bfalse discovery\b	偽発見率
+# 再標本化
+\bpermut	並べ替え。何を並べ替えるか
+\bMonte Carlo\b	モンテカルロ較正
+\bmean resultant length\b	平均合成長
+```
+
+
 ## 8. 使わないと決めた語
 
 - **「制御する」「操作する」**：実験的介入を連想させる。本研究に介入はない。
