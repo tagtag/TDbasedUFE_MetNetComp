@@ -57,7 +57,7 @@
 | Truncation of the Ion Mode | `rank_sweep.R`（`LS`、`LD`、`one_rank`）、`truncation_interaction.R`（`dd`） | 2026-12-03 |
 | Coherence and Its Calibration | 各スクリプトの `coh`・`pct`、`R1`、`caveat_1_revised.R`（クラスタ代表）、`pathway_collapsed.R`・`collapse_*.R`（`RREP`） | 2026-12-03 |
 | Tests and Intervals | `binom.test`・`wilcox.test`・`p.adjust("BH")` の各呼び出し、`ion_collapse_merge.R` `boot_med`、`fig3_coherence.R` `bmed` | 2026-12-03 |
-| Directions in the Plane of Components 2 and 3 | `angles.R`、`controllability_angle.R`（`u2 <- U1[,2]/sdi`、`cmean`、`adiff`、`orr`、`dup_key`） | 2026-12-03 |
+| Directions in the Plane of Components 2 and 3 | `met_points.R`（`build_points`、`match_strategies`）を `angles.R`・`controllability_angle.R`・`biplot_core.R` が共通に使う。検定は `controllability_angle.R` の `orr`、感度分析は `controllability_test.R` | 2026-12-04 |
 | Deletion gene sets counted once per target | `angles.R`・`controllability_angle.R`・`interaction_test.R` の選択行 `!duplicated(paste(target_id, gkey))` | 2026-12-03 |
 
 --- | --- | --- |

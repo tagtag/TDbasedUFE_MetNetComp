@@ -102,50 +102,36 @@ rm(P); invisible(gc())
 u2 <- H$U1[,2]/sdi; u3 <- H$U1[,3]/sdi
 th <- deg(vapply(strat, function(ix) mean(A[3, ix]), 0),
           vapply(strat, function(ix) mean(A[2, ix]), 0))
-MU <- cmean(th)
-cat(sprintf("戦略の共通方向 %.1f 度（戦略 %d 件）\n", MU, length(strat)))
 
-mets <- names(met2kegg)
-mion <- lapply(mets, function(m) { cs <- met2kegg[[m]]
-  sort(unique(unlist(kegg2ion[cs[cs %in% names(kegg2ion)]]))) })
-names(mion) <- mets; ok <- lengths(mion) >= 1L
-mets <- mets[ok]; mion <- mion[ok]
-M <- data.table(met = mets,
-                name = substr(ifelse(mets %in% names(met_name), met_name[mets], mets), 1, 24),
-                comp = sub("^.*_([a-z])$", "\\1", mets),
-                n_ion = as.double(lengths(mion)),
-                w2 = vapply(mion, function(ii) mean(u2[ii], na.rm=TRUE), 0),
-                w3 = vapply(mion, function(ii) mean(u3[ii], na.rm=TRUE), 0),
-                n_cand = vapply(mion, function(ii)
-                          median(lengths(ion2kegg[as.character(ii)])), 0))
-M[, `:=`(angle = deg(w3, w2), r = sqrt(w2^2 + w3^2))]
-M[, d := adiff(angle, MU)]
-M[, is_target := met %in% CTL$target_id]
-M <- merge(M, CTL, by.x="met", by.y="target_id", all.x=TRUE)
+## 代謝物の点と標的（定義は met_points.R。angles.R・biplot_core.R と共通、2026-12-04）
+## 以前は区画を問わず代謝物を並べ、標的を「MetNetComp がどこかの区画で標的に
+## 挙げるもの」としていた。また merge() で行を並べ替えた後にイオンの組を付けて
+## いたので、行とイオンの組がずれるおそれがあった。どちらも直した。
+source("met_points.R")
+PT <- build_points(met2kegg, kegg2ion, u2, u3,
+                   used_targets = unique(U$target_id),
+                   db_targets   = unique(S0$target_id[grepl("_c$", S0$target_id)]),
+                   ion2kegg     = ion2kegg)
+inP <- match_strategies(U$target_id, PT)
+MU <- cmean(th[inP])
+cat(sprintf("戦略の共通方向 %.1f 度（標的が点を持つ戦略 %d 件 / 全 %d 件）\n",
+            MU, sum(inP), length(strat)))
+
+nm_of <- function(m) substr(ifelse(m %in% names(met_name), met_name[m], m), 1, 24)
+## 畳む前: _c の代謝物ごと（除外した点に属するものは入れない）
+M <- copy(attr(PT, "per_met"))[status != "dropped"]
+M <- M[, .(met, name = nm_of(met), comp = "c", n_ion, w2, w3, n_cand, angle, r,
+           d = adiff(angle, MU), is_target = status == "target", dup_key = ion_key)]
+M <- merge(M, CTL, by.x = "met", by.y = "target_id", all.x = TRUE)
 fwrite(M, "controllability_angle.csv")
-cat(sprintf("イオンに対応づく代謝物 %d（標的 %d）\n", nrow(M), sum(M$is_target)))
+cat(sprintf("_c の代謝物 %d（標的 %d）\n", nrow(M), sum(M$is_target)))
 
-###############################################################################
-## 1b. 疑似反復を畳む
-##
-## 標的のイオンは KEGG 化合物 ID 経由で引いており、KEGG ID は区画を持たない。
-## したがって adn_c / adn_e / adn_p は同一のイオン集合・同一の w・同一の角度に
-## なる。105 標的は 105 個の独立な代謝物ではない。角度が同一の行を畳まないと
-## p 値が疑似反復で膨らむ。区画で層別しても角度は変わらないので、層別は
-## 交絡の対照にならない（残すが、意味は限定的）。
-###############################################################################
-M[, dup_key := vapply(mion, function(ii) paste(ii, collapse=","), "")]
-cat(sprintf("\n畳む前 %d 行 -> イオン集合が異なるもの %d 件\n",
-            nrow(M), uniqueN(M$dup_key)))
-MD <- M[order(-is_target, met), .SD[1L], by = dup_key]
-MD[, is_target := dup_key %in% M[is_target == TRUE, dup_key]]
-cat(sprintf("畳んだ後: 代謝物 %d（標的 %d / 非標的 %d）\n",
-            nrow(MD), sum(MD$is_target), sum(!MD$is_target)))
-cat("畳まれた標的の例（同一イオン集合の別区画）:\n")
-dupg <- M[is_target == TRUE][, .N, by=dup_key][N > 1]
-if (nrow(dupg)) {
-  for (k in head(dupg$dup_key, 5))
-    cat(sprintf("  %s\n", paste(M[dup_key == k, met], collapse=" = "))) }
+## 畳んだ後: 点ごと（同じイオンの組は 1 つ）
+MD <- PT[status != "dropped",
+         .(met, name = nm_of(met), comp = "c", n_ion, w2, w3, n_cand, angle, r,
+           d = adiff(angle, MU), is_target = status == "target", dup_key = ion_key, mets)]
+MD <- merge(MD, CTL, by.x = "met", by.y = "target_id", all.x = TRUE)
+cat(sprintf("点 %d（標的 %d / 非標的 %d）\n", nrow(MD), sum(MD$is_target), sum(!MD$is_target)))
 fwrite(MD, "controllability_angle_dedup.csv")
 
 ###############################################################################

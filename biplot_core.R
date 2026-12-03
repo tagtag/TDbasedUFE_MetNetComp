@@ -197,33 +197,31 @@ for (k in seq_along(UNIT)) if (length(UNIT[[k]]) > 1L) {
               paste(sprintf("%s %.0f", names(a), a), collapse = " / "),
               max(outer(a, a, function(x,y) { d <- abs((x-y)%%360); pmin(d,360-d) })))) }
 
-## 代謝物
-mets <- names(met2kegg)
-mion <- lapply(mets, function(m) { cs <- met2kegg[[m]]
-  sort(unique(unlist(kegg2ion[cs[cs %in% names(kegg2ion)]]))) })
-names(mion) <- mets
-okm  <- lengths(mion) >= 1L; mets <- mets[okm]; mion <- mion[okm]
-w2 <- vapply(mion, function(ii) mean(u2[ii], na.rm=TRUE), 0)
-w3 <- vapply(mion, function(ii) mean(u3[ii], na.rm=TRUE), 0)
-ph <- deg(w3, w2); names(ph) <- mets
-istg <- mets %in% Ud$target_id
-tg <- ph[istg]; ot <- ph[!istg]
+## 代謝物の点と標的（定義は met_points.R。angles.R・controllability_angle.R と共通）
+source("met_points.R")
+PT <- build_points(met2kegg, kegg2ion, u2, u3,
+                   used_targets = unique(Ud$target_id),
+                   db_targets   = unique(S0$target_id[grepl("_c$", S0$target_id)]))
+## 戦略は、標的が点を持つものだけを描き、共通方向もそれから求める
+inP <- match_strategies(Ud$target_id, PT)
+th  <- th[inP]; sa2 <- sa2[inP]; sa3 <- sa3[inP]; Udp <- Ud[inP]
+tg <- PT[status == "target", angle]; ot <- PT[status == "nontarget", angle]
+PTc <- PT[status != "dropped"]
 
 MU_S <- cmean(th); MU_T <- cmean(tg); MU_O <- cmean(ot)
 cat(sprintf("\n戦略       n=%4d  平均方向 %5.0f 度  R = %.3f\n", length(th), MU_S, cR(th)))
 cat(sprintf("標的       n=%4d  平均方向 %5.0f 度  R = %.3f\n", length(tg), MU_T, cR(tg)))
 cat(sprintf("非標的     n=%4d  平均方向 %5.0f 度  R = %.3f\n", length(ot), MU_O, cR(ot)))
-cat("(報告書は 310 度 R=0.736 / 232 度 R=0.755 / 217 度 R=0.629)\n")
 cat("\n中核遺伝子の方向:\n")
 for (i in order(gth)) cat(sprintf("  %-6s %5.0f 度   |a| = %5.2f   出現率 %3.0f%%\n",
                                   names(gth)[i], gth[i], gnr[i], 100*frq[CORE[i]]))
 
 fwrite(rbind(
-  data.table(kind="strategy", id=Ud$target_id, angle=th, r=sqrt(sa2^2+sa3^2)),
+  data.table(kind="strategy", id=Udp$target_id, angle=th, r=sqrt(sa2^2+sa3^2)),
   data.table(kind="core_unit", id=ulab, angle=uth, r=sqrt(u2v^2+u3v^2)),
   data.table(kind="core_gene", id=names(gth), angle=gth, r=gnr),
-  data.table(kind=ifelse(istg,"target","nontarget"), id=mets, angle=ph,
-             r=sqrt(w2^2+w3^2))), "biplot_core.csv")
+  data.table(kind=ifelse(PTc$status == "target","target","nontarget"), id=PTc$met,
+             angle=PTc$angle, r=PTc$r)), "biplot_core.csv")
 
 ###############################################################################
 ## 2. 作図

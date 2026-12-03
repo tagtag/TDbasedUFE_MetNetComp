@@ -77,10 +77,10 @@ U <- S0[okk == TRUE & grepl("_c$", target_id)][!duplicated(paste(target_id, gkey
 strat <- lapply(strsplit(U$gkey, " "), function(g) unname(loc[g]))
 keepS <- vapply(strat, function(v) !anyNA(v) && length(v) >= MINN, TRUE)
 strat <- strat[keepS]; U <- U[keepS]
+## 標的のイオンは、その _c の代謝物の KEGG ID だけから引く（2026-12-04）。
+## 以前は _c に KEGG ID がないとき別区画（_p・_e）の ID で代用していたが、
+## 解析は細胞質に限る設計なので代用しない。KEGG ID のない標的は除く。
 ion_of <- function(t) { cs <- met2kegg[[t]]
-  if (is.null(cs)) { base <- sub("_[a-z]$", "", t)
-    hit <- names(met2kegg)[sub("_[a-z]$", "", names(met2kegg)) == base]
-    cs <- unique(unlist(met2kegg[hit])) }
   if (is.null(cs) || !length(cs)) return(integer(0))
   sort(unique(unlist(kegg2ion[cs[cs %in% names(kegg2ion)]]))) }
 tgt_ion <- lapply(U$target_id, ion_of)

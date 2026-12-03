@@ -97,34 +97,30 @@ sa2 <- vapply(strat, function(ix) mean(A[2, ix]), 0)
 sa3 <- vapply(strat, function(ix) mean(A[3, ix]), 0)
 th  <- deg(sa3, sa2)
 
-## 代謝物の角度（イオンに対応づく全代謝物）
-mets <- names(met2kegg)
-mion <- lapply(mets, function(m) { cs <- met2kegg[[m]]
-  sort(unique(unlist(kegg2ion[cs[cs %in% names(kegg2ion)]]))) })
-names(mion) <- mets
-okm <- lengths(mion) >= 1L
-mets <- mets[okm]; mion <- mion[okm]
-w2 <- vapply(mion, function(ii) mean(u2[ii], na.rm=TRUE), 0)
-w3 <- vapply(mion, function(ii) mean(u3[ii], na.rm=TRUE), 0)
-ph <- deg(w3, w2); names(ph) <- mets
-rr <- sqrt(w2^2 + w3^2)
-cat(sprintf("イオンに対応づく代謝物 %d / そのうち戦略の標的 %d\n",
-            length(mets), sum(mets %in% U$target_id)))
+## 代謝物の点と標的（定義は met_points.R。controllability_angle.R・biplot_core.R と共通）
+source("met_points.R")
+PT <- build_points(met2kegg, kegg2ion, u2, u3,
+                   used_targets = unique(U$target_id),
+                   db_targets   = unique(S0$target_id[grepl("_c$", S0$target_id)]))
+## 共通方向は、標的が点を持つ戦略だけから求める
+inP <- match_strategies(U$target_id, PT)
+cat(sprintf("戦略 %d 件のうち、標的が点を持つもの %d 件（共通方向に使う）\n",
+            NSTR, sum(inP)))
+thm <- th[inP]
 
 ###############################################################################
 ## A. 同じ円の上に並べる
 ###############################################################################
 cat("\n========== A. 戦略と標的の角度分布 ==========\n")
-istg <- mets %in% U$target_id
-tg_ph <- ph[istg]; ot_ph <- ph[!istg]
-cat(sprintf("戦略     n=%4d  円周平均 %5.0f度  集中度 R = %.3f\n", NSTR, cmean(th), cR(th)))
+tg_ph <- PT[status == "target", angle]; ot_ph <- PT[status == "nontarget", angle]
+cat(sprintf("戦略     n=%4d  円周平均 %5.0f度  集中度 R = %.3f\n", length(thm), cmean(thm), cR(thm)))
 cat(sprintf("標的     n=%4d  円周平均 %5.0f度  集中度 R = %.3f\n",
             length(tg_ph), cmean(tg_ph), cR(tg_ph)))
 cat(sprintf("標的でない代謝物 n=%4d  円周平均 %5.0f度  集中度 R = %.3f\n",
             length(ot_ph), cmean(ot_ph), cR(ot_ph)))
 br <- seq(0, 360, length.out = NSECT+1L)
 sect <- function(x) cut(x, br, include.lowest=TRUE, labels=FALSE)
-cs <- table(factor(sect(th),    levels=seq_len(NSECT)))
+cs <- table(factor(sect(thm),   levels=seq_len(NSECT)))
 ct <- table(factor(sect(tg_ph), levels=seq_len(NSECT)))
 co <- table(factor(sect(ot_ph), levels=seq_len(NSECT)))
 cat(sprintf("\n%12s %8s %8s %8s   %s\n", "角度", "戦略%", "標的%", "他%", ""))
@@ -137,7 +133,7 @@ for (k in seq_len(NSECT)) {
 ## B. 標的は戦略の方向に偏っているか（集団）
 ###############################################################################
 cat("\n========== B. 集団としての一致 ==========\n")
-mu <- cmean(th)
+mu <- cmean(thm)
 dt <- adiff(tg_ph, mu); do <- adiff(ot_ph, mu)
 cat(sprintf("戦略の共通方向 %.0f 度からの角度差（小さいほど一致）\n", mu))
 cat(sprintf("  標的           中央値 %5.1f度  （90度未満 %.0f%%）\n", median(dt), 100*mean(dt<90)))
@@ -145,18 +141,19 @@ cat(sprintf("  標的でない代謝物 中央値 %5.1f度  （90度未満 %.0f%
 cat(sprintf("  Wilcoxon（標的の方が近い）p = %s\n",
             format.pval(wilcox.test(dt, do, alternative="less")$p.value, digits=3)))
 ## 強度で重みづけない版も（|w| の大きい代謝物に引っ張られていないか）
-hi <- rr > median(rr)
+PTc <- PT[status != "dropped"]
+hi  <- PTc$r > median(PTc$r); istg <- PTc$status == "target"
 cat(sprintf("  |w| 上位半分に限る: 標的 %5.1f / 他 %5.1f  p = %s\n",
-            median(adiff(ph[istg & hi], mu)), median(adiff(ph[!istg & hi], mu)),
-            format.pval(wilcox.test(adiff(ph[istg & hi], mu),
-                                    adiff(ph[!istg & hi], mu),
+            median(adiff(PTc$angle[istg & hi], mu)), median(adiff(PTc$angle[!istg & hi], mu)),
+            format.pval(wilcox.test(adiff(PTc$angle[istg & hi], mu),
+                                    adiff(PTc$angle[!istg & hi], mu),
                                     alternative="less")$p.value, digits=3)))
 
 ###############################################################################
 ## C. 個別の特異性（角度版）
 ###############################################################################
 cat("\n========== C. 個別の特異性（角度版）==========\n")
-own <- ph[match(U$target_id, mets)]
+own <- point_angle(U$target_id, PT)
 ok  <- !is.na(own)
 cat(sprintf("自分の標的が平面に置ける戦略 %d 件\n", sum(ok)))
 ## 両者の平均方向を外した残差で測る
@@ -172,10 +169,12 @@ nul0 <- replicate(NPERM, mean(cos((th[ok] - sample(own[ok]))*pi/180)))
 cat(sprintf("  平均方向を外さない版 %+.4f  帰無 %+.4f  片側 p = %.4f\n",
             obs0, median(nul0), (1 + sum(nul0 >= obs0))/(NPERM+1)))
 
+## strategy は共通方向に使った戦略だけ。代謝物は点ごと（除外した点は書かない）。
 fwrite(rbind(
-  data.table(kind="strategy", id=U$target_id, angle=th, r=sqrt(sa2^2+sa3^2), n=as.double(ns)),
-  data.table(kind=ifelse(istg,"target","metabolite"), id=mets, angle=ph, r=rr,
-             n=as.double(lengths(mion)))), "angles.csv")
+  data.table(kind="strategy", id=U$target_id[inP], angle=thm,
+             r=sqrt(sa2^2+sa3^2)[inP], n=as.double(ns[inP])),
+  data.table(kind=ifelse(PTc$status == "target", "target", "metabolite"), id=PTc$met,
+             angle=PTc$angle, r=PTc$r, n=PTc$n_ion)), "angles.csv")
 cat("\nangles.csv を書きました。\n")
 cat("\nB が有意なら、戦略が狙う標的は代謝物全体に比べて戦略の共通方向に偏る。\n")
 cat("個別の特異性を要求しない集団の主張で、C の否定とは両立する。\n")

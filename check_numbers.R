@@ -456,8 +456,8 @@ say("\n===== 標的の向き =====\n")
 ## controllability_angle_dedup.csv（384 行）が対応する。
 ca <- function(tg) rd("controllability_angle_dedup.csv",
   function(D) median(D[is_target == tg, d], na.rm = TRUE))
-claim("標的の角距離", "80.0", 80.0, ca(TRUE), 1)
-claim("非標的の角距離", "95.9", 95.9, ca(FALSE), 1)
+claim("標的の角距離", "78.6", 78.6, ca(TRUE), 1)
+claim("非標的の角距離", "97.1", 97.1, ca(FALSE), 1)
 ## オッズ比はログの表から読む（上の 7e 節）。ここでは再計算しない。
 
 ###############################################################################
@@ -501,14 +501,16 @@ claim("2x2 対比の符号 neg", "50.9%", 50.9,
       logval("pair_origin", "射影の符号が揃っている割合: [0-9.]+", 2L), 1)
 claim("pos と neg の射影の相関", "-0.012", -0.012,
       logval("pair_origin", "第1方向への射影の相関\\s+: Pearson -?[0-9.]+"), 3)
-claim("細胞水準の p（c23）", "0.91", 0.91,
+## interaction_test.R は run(c("full", "c23")) の順に回すので、ログの 1 番目が全階数、
+## 2 番目が成分 2-3。以前はラベルが逆だった（2026-12-03 に訂正、値は同じ）。
+claim("細胞水準の p（全階数）", "0.91", 0.91,
       logval("interaction_test", "残差（自分の標的）.*p = [0-9.]+", 1L), 2)
-claim("細胞水準の p（全階数）", "0.67", 0.67,
+claim("細胞水準の p（c23）", "0.67", 0.67,
       logval("interaction_test", "残差（自分の標的）.*p = [0-9.]+", 2L), 2)
-## 全階数の値は 0.1650 で、2 桁では丸めの向きが定まらない。3 桁で引く。
-claim("標的水準の p（c23）", "0.244", 0.244,
+## 成分 2-3 の値は 0.1650 で、2 桁では丸めの向きが定まらない。3 桁で引く。
+claim("標的水準の p（全階数）", "0.244", 0.244,
       logval("interaction_test", "標的単位.*p = [0-9.]+", 1L), 3)
-claim("標的水準の p（全階数）", "0.165", 0.165,
+claim("標的水準の p（c23）", "0.165", 0.165,
       logval("interaction_test", "標的単位.*p = [0-9.]+", 2L), 3)
 claim("イオンに紐づく化合物", "2,472", 2472,
       logval("analysis_final", "全 [0-9]+ 化合物"), NA)
@@ -616,12 +618,12 @@ calog <- function(field) function() {
   v <- regmatches(ln, gregexpr("[0-9]+\\.?[0-9]*(e-?[0-9]+)?", ln, perl = TRUE))[[1]]
   as.numeric(v[field]) }
 ## 並びは 標的 非標的 標的% 非標的% オッズ比 下限 上限 p
-claim("標的で 90 度以内の割合", "61%", 61, calog(3L))
-claim("非標的で 90 度以内の割合", "46%", 46, calog(4L))
-claim("オッズ比（ログ）", "1.83", 1.83, calog(5L), 2)
-claim("オッズ比の下限", "1.19", 1.19, calog(6L), 2)
-claim("オッズ比の上限", "2.81", 2.81, calog(7L), 2)
-claim("オッズ比の p", "0.004", 0.004, calog(8L), 3)
+claim("標的で 90 度以内の割合", "62%", 62, calog(3L))
+claim("非標的で 90 度以内の割合", "45%", 45, calog(4L))
+claim("オッズ比（ログ）", "1.99", 1.99, calog(5L), 2)
+claim("オッズ比の下限", "1.20", 1.20, calog(6L), 2)
+claim("オッズ比の上限", "3.33", 3.33, calog(7L), 2)
+claim("オッズ比の p", "0.0055", 0.0055, calog(8L), 4)
 
 say("\n===== 中核遺伝子（ログの表から読む）=====\n")
 ## core_genes.csv には遺伝子名の行がないので、ログの表から読む。
@@ -708,14 +710,39 @@ ang <- function(k, what) rd("angles.csv", function(D) {
     R   = sqrt(cx^2 + sy^2),
     n   = length(a)) })
 claim("戦略の平均方向", "310", 310, ang("strategy", "dir"), 0)
-claim("標的の平均方向", "232", 232, ang("target", "dir"), 0)
-claim("非標的の平均方向", "217", 217, ang("metabolite", "dir"), 0)
-claim("戦略の R", "0.74", 0.74, ang("strategy", "R"), 2)
-claim("標的の R", "0.76", 0.76, ang("target", "R"), 2)
-claim("非標的の R", "0.63", 0.63, ang("metabolite", "R"), 2)
-claim("戦略の数（角度）", "1,153", 1153, ang("strategy", "n"))
-claim("標的の数（角度）", "111", 111, ang("target", "n"))
-claim("非標的の数（角度）", "808", 808, ang("metabolite", "n"))
+claim("標的の平均方向", "231", 231, ang("target", "dir"), 0)
+claim("非標的の平均方向", "218", 218, ang("metabolite", "dir"), 0)
+claim("戦略の R", "0.71", 0.71, ang("strategy", "R"), 2)
+claim("標的の R", "0.74", 0.74, ang("target", "R"), 2)
+claim("非標的の R", "0.64", 0.64, ang("metabolite", "R"), 2)
+claim("戦略の数（角度）", "696", 696, ang("strategy", "n"))
+claim("標的の数（角度）", "104", 104, ang("target", "n"))
+claim("非標的の数（角度）", "202", 202, ang("metabolite", "n"))
+## 図 5 の共通方向を求める戦略は 696 件だが、その元の、標的ごとに数えた戦略は 1,153 件
+claim("標的ごとの戦略（角度の元）", "1,153", 1153, function() {
+  L <- readLines(newest_log("angles"), warn = FALSE)
+  m <- regmatches(L, regexpr("戦略 [0-9]+ 件のうち", L, perl = TRUE, useBytes = TRUE))
+  m <- m[nzchar(m)]; if (!length(m)) stop("行が見つかりません")
+  as.numeric(gsub("[^0-9]", "", m[1])) })
+## 感度分析（controllability_test.R、2026-12-04 に新しい点の表で計算し直した）
+claim("調整（候補数・イオン数）のオッズ比", "1.92", 1.92,
+      logval("controllability_test", "\\+ n_cand, n_ion +オッズ比 [0-9.]+"), 2)
+claim("調整（候補数・イオン数）の p", "0.0084", 0.0084,
+      logval("controllability_test", "\\+ n_cand, n_ion .*p = [0-9.]+"), 4)
+claim("調整（さらに負荷量）のオッズ比", "2.00", 2.00,
+      logval("controllability_test", "\\+ r を入れる +オッズ比 [0-9.]+"), 2)
+claim("調整（さらに負荷量）の p", "0.0057", 0.0057,
+      logval("controllability_test", "\\+ r を入れる .*p = [0-9.]+"), 4)
+claim("連続量（cos）の p", "0.016", 0.016,
+      logval("controllability_test", "is_target +係数 .*p = [0-9.]+"), 3)
+claim("マッチングの組数", "104", 104,
+      logval("controllability_test", "マッチング [0-9]+"), NA)
+claim("マッチング 標的の割合", "62%", 62,
+      logval("controllability_test", "マッチング [0-9]+ 組: 標的 [0-9]+"), NA)
+claim("マッチング 対照の割合", "49%", 49,
+      logval("controllability_test", "マッチング .*対照 [0-9]+"), NA)
+claim("マッチングの McNemar p", "0.093", 0.093,
+      logval("controllability_test", "McNemar p = [0-9.]+"), 3)
 
 say("\n===== 第一段階 =====\n")
 claim("独立な標的", "166", 166,
