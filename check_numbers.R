@@ -822,6 +822,22 @@ claim("表 4 L-セリンデアミナーゼ", "87%", 87, occ(c("sdaA", "sdaB", "t
 claim("表 4 deoD/xapA",  "74%", 74, occ(c("deoD", "xapA")))
 claim("表 4 acs",        "65%", 65, occ("acs"))
 claim("表 4 amn",        "60%", 60, occ("amn"))
+## 「一緒に現れる」: 単位の遺伝子のどれかを含む集合の数と、全部を含む集合の数が同じであること
+n_any <- function(gs) function() { b <- b_of(gs)
+  sum(vapply(sb, function(v) any(b %in% v), TRUE)) }
+n_all <- function(gs) function() { b <- b_of(gs)
+  sum(vapply(sb, function(v) all(b %in% v), TRUE)) }
+SDA <- c("sdaA", "sdaB", "tdcB", "tdcG", "tnaA")
+claim("focA か focB を含む集合", "861 strategies that contain either", 861, n_any(c("focA", "focB")))
+claim("focA と focB を両方含む集合", "together in all 861", 861, n_all(c("focA", "focB")))
+claim("L-セリンデアミナーゼのどれかを含む集合", "all 820", 820, n_any(SDA))
+claim("L-セリンデアミナーゼの 5 遺伝子を全部含む集合", "together in all 820", 820, n_all(SDA))
+## deoD・xapA（表 4 の単位 5）も一緒に現れるか。本文にはまだ書いていないので、
+## 片方だけを含む集合の数が 0 であることを照合し、二つの数を表示する。
+claim("deoD と xapA の片方だけを含む集合", "occur together", 0, function() {
+  a <- n_any(c("deoD", "xapA"))(); b <- n_all(c("deoD", "xapA"))()
+  say("  deoD か xapA を含む集合 %d / 両方を含む集合 %d\n", a, b)
+  a - b })
 claim("半数以上の集合に現れる遺伝子", "13", 13, function() {
   allb <- unique(unlist(sb)); sum(vapply(allb, frq1, 0) >= 0.5) })
 ovf <- function(f) function() round(100 * f(vapply(b_of(c("pta", "poxB", "adhE", "ackA")), frq1, 0)))
