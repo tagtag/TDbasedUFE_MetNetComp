@@ -65,7 +65,7 @@ Rscript run_all.R             取得から全部（数時間）
 ---
 ## スクリプト一覧
 
-最終更新: 2026-12-03
+最終更新: 2026-12-04
 
 ### データ取得
 
@@ -174,18 +174,19 @@ Rscript run_all.R             取得から全部（数時間）
 
 - **`interaction_test.R`** — 戦略に、標的ごとの情報はあるか（交互作用の検定）
   - 出力: `interaction_test.csv`
-  - ログ: `logs/interaction_test_20261130_152930.log`
+  - ログ: `logs/interaction_test_20261204_001110.log`
 - **`angles.R`** — 低次元表現の中で、標的はどこにいるか
   - 出力: `angles.csv`
-  - ログ: `logs/angles_20261130_152908.log`
+  - ログ: `logs/angles_20261204_001043.log`
 - **`controllability.R`** — 標的の制御性と、代謝物データの標的主効果は繋がるか
   - 出力: `controllability.csv`
-  - ログ: `logs/controllability_angle_20261130_152919.log`
+  - ログ: `logs/controllability_test_20261204_001419.log`
 - **`controllability_angle.R`** — 制御性を角度で測り直す
   - 出力: `controllability_angle.csv`
-  - ログ: `logs/controllability_angle_20261130_152919.log`
+  - ログ: `logs/controllability_angle_20261204_001058.log`
 - **`controllability_test.R`** — 制御性 — 事前に決めた一つの検定
   - 出力: `controllability_test.csv`
+  - ログ: `logs/controllability_test_20261204_001419.log`
 - **`consume_hypothesis.R`** — 当たる戦略は「標的を分解する酵素を潰す」戦略か
   - 出力: `consume_hypothesis.csv`
   - ログ: `logs/consume_hypothesis_20261019_155439_5194184.log`
@@ -266,7 +267,7 @@ Rscript run_all.R             取得から全部（数時間）
   - ログ: `logs/fig4_rank_20261130_170504.log`
 - **`biplot_core.R`** — 中核 13 遺伝子の「位置」— 成分 2-3 平面のバイプロット
   - 出力: `biplot_core.pdf`, `biplot_core.png`, `biplot_core.csv`
-  - ログ: `logs/biplot_core_20261130_172504_5968908.log`
+  - ログ: `logs/biplot_core_20261204_001140.log`
 
 ### 点検
 
@@ -288,6 +289,9 @@ Rscript run_all.R             取得から全部（数時間）
 - **`check_coverage.R`** — 本文の数値のうち、照合のないものを列挙する
 - **`check_figrefs.R`** — 図と表のパネルが本文から参照されているかを確かめる
 - **`check_methods.R`** — 結果・考察で使っている手法が方法節に定義されているかを確かめる
+- **`check_selection.R`** — 論文の数値を出すスクリプトが、方法節どおりの戦略集合を使っているか
+- **`check_methods_map.R`** — 方法節の各単位に、実装の対応が書いてあるかを確かめる
+- **`check_defs.R`** — 本研究で導入した語が、初出で定義されているかを点検する（2026-12-04）
 - **`verify_errata.R`** — 報告書に書いた数値の出典確認 (report_errata.md 節 B)
   - 出力: `verify_errata.txt`
   - ログ: `logs/verify_errata_20261102_185922.log`
@@ -306,6 +310,12 @@ Rscript run_all.R             取得から全部（数時間）
 - **`make_job.R`** — 既存のジョブスクリプト一式を雛形にして、別の R スクリプト用の一式を作る
 - **`patch_selection.R`** — 戦略選択ブロックを宣言どおりの設計に戻す
 - **`fix_geneside.R`** — 遺伝子側のスクリプトを設計 (b) に戻す
+
+### その他
+
+- **`met_points.R`** — 図 5 と角度の検定で使う「代謝物の点」と「標的」の定義（2026-12-04）
+- **`run_fig5.R`** — 図 5 と角度の解析だけをやり直す（2026-12-04）
+  - ログ: `logs/run_fig5_20261204_001043_5973906.log`
 
 ---
 
@@ -347,6 +357,9 @@ Rscript run_all.R             取得から全部（数時間）
 | `_latest.log` を最新の実行に張り替える | `relink_logs.R` | 標準出力 |
 | 図表とパネルが本文から参照されているかの点検 | `check_figrefs.R` | 標準出力 |
 | 使っている手法が方法節に定義されているかの点検 | `check_methods.R` | 標準出力 |
+| 本研究で導入した語が初出で定義されているかの点検（用語集 §7D） | `check_defs.R` | 標準出力 |
+| 各スクリプトが方法節どおりの戦略集合（細胞質・重複除去・945 件）を使っているかの点検 | `check_selection.R` | 標準出力 |
+| 方法節の各単位に実装の対応が書いてあるかの点検（対応表は `methods_map.md`、突き合わせの記録は `methods_audit.md`） | `check_methods_map.R` | 標準出力 |
 | 取得順が近い対の cos +0.122 対 +0.020（p = 6e−4）、戦略は固まっていない（分位 0.688、28.4%） | `confound_controls.R` | `confound_pairs.csv` |
 | 生育量を揃えた集合 0.480 / 0.466 | `confound_controls.R` | `confound_controls.csv` |
 | 相関 0.9 以上のイオンを畳むと 0.965 → 0.907。同数を無作為に落とすより 0.059 余計に下がる（96 回中 90 回、ブートストラップ区間は 0 を含まない） | `ion_collapse.R` → `ion_collapse_merge.R` | `ion_collapse.csv` |

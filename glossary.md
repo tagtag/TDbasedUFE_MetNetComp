@@ -486,11 +486,13 @@ iML1515 の subsystem 注釈から作った遺伝子集合。5 遺伝子以上�
 (?<!gene-)\bdeletion data\b	single-gene-deletion data
 (?<!gene-)\bdeletion strains\b	single-gene-deletion strains
 # 母集団の言い換え。finite-population correction は定訳なので除く
-(?<!finite-)\bpopulation\b	universe（標的の集まりを指す場合は可）
+(?<!finite-)\bpopulation\b(?! of targets)	universe（標的の集まり population of targets は可）
 \bthe former\b	名前を書く
 \bthe latter\b	名前を書く
 \bthe one \w+ that\b	名前を書く
 \bthe (first|second|third|fourth|fifth) (one|of them|of these)\b	名前を書く
+# 本研究の語を略さない（定義した語を縮めると未定義の語になる）
+\bthe core\b(?!\s+(genes?|units?|tensor))	core genes / core units
 ```
 
 ### 7C 方法節に定義が要る語（`check_methods.R` が読む）
@@ -522,6 +524,40 @@ iML1515 の subsystem 注釈から作った遺伝子集合。5 遺伝子以上�
 \bmean resultant length\b	平均合成長
 ```
 
+
+### 7D 初出で定義する語（`check_defs.R` が読む）〔2026-12-04 追加〕
+
+§0 の取り決め「〔本研究〕の語は初出時に定義を置く」を機械で点検するための一覧。
+`check_defs.R` は、本文を読む順（intro → methods → results → discussion。図表の
+注も原稿に書いた位置で読む）に並べ、語ごとに次を調べる。
+
+- 定義の語句が本文にない（使っているのに定義がない）
+- 定義の語句が二度以上ある
+- 定義より前で語を使っている
+
+要旨は独立して読まれるので順序の点検から外し、使っている語を一覧で示すだけにする。
+書式は `語の正規表現<TAB>定義の語句の正規表現<TAB>用語集の節`。どちらも大文字小文字を
+区別しない。語を〔本研究〕として用語集に足したら、ここにも足すこと。
+
+```defs
+\bdeletion gene sets?\b	\\emph\{deletion gene sets?\}	1.3
+\bvariants?\b	\\emph\{variants?\}	2.6
+(?<!core )\bunits?\b(?!\s+(length|circle|vectors?))	\\emph\{units?\}	2.7
+\bmeasurement occasions?\b	\\emph\{measurement occasions?\}	3.4
+\bprofiles?\b	\\emph\{profiles?\}	3.5
+\bprojection coefficients?\b	\\emph\{projection coefficients?\}	4.4
+\bcomponents 2(--| and )3\b	\\emph\{components 2--3\}	4.7
+\bcoherence\b	\\emph\{coherence\}	5.1
+\bpercentiles?\b	\\emph\{percentiles?\}	5.2
+\buniverse\b	\\emph\{universe\}	5.3
+\bpool\b	\\emph\{pool\}	5.4
+\bcommon direction\b	\\emph\{common direction\}	5.7
+\bcontrollability\b	\\emph\{controllability\}	5.8
+\bcore genes?\b	\\emph\{core genes?\}	5A.2
+\bcore units?\b	\\emph\{core units?\}	5A.2
+\badditive part\b	\\emph\{additive part\}	5A.4
+\bnorm-matched\b	\\emph\{norm-matched\}	5A.5
+```
 
 ## 8. 使わないと決めた語
 
