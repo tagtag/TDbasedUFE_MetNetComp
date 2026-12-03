@@ -44,9 +44,10 @@ PHASE <- list(
       "pathway_collapsed", "truncation_interaction"),
   "図" = c("fig1_overview", "fig2_stage1", "fig3_coherence", "fig4_rank",
       "biplot_core"),
+  "点検" = c("check_universe", "check_numbers", "verify_errata"),
   "作業用" = c("run_all", "run_rest", "run_analysis_stage",
       "setup_logging", "make_job", "patch_selection",
-      "fix_geneside", "verify_errata", "make_readme", "convert_xls"))
+      "fix_geneside", "make_readme", "convert_xls"))
 
 ###############################################################################
 ## 1. 走査
@@ -175,6 +176,8 @@ NUMS <- '
 | 中核 13 遺伝子 → 7 単位 | `core_isozymes.R` | `core_isozymes.csv` |
 | アイソザイム群内の対の cos +0.032（無作為な対 +0.029、p = 0.82） | `isozyme_alignment.R` | `isozyme_alignment.csv` |
 | 群ごとの群内 cos 中央値 −0.104（26 群、符号検定 p = 0.076） | `check_cos_within.R` | 標準出力 |
+| 母集団 1,338 株 / 異なる遺伝子 1,333 / iML1515 1,516 遺伝子 | `check_universe.R` | 標準出力 |
+| 本文の数 44 項目の突き合わせ | `check_numbers.R` | `check_numbers.csv` |
 | 群内 cos と低下量に相関なし（rho = −0.08、p = 0.7） | `collapse_by_group.R` | `collapse_by_group.csv` |
 | 畳んだうえでの戦略 対 経路（0.843 対 0.757、p = 0.15） | `pathway_collapsed.R` | `pathway_collapsed.csv` |
 | 打ち切りの差の差（+0.102、p = 1.8e−8） | `truncation_interaction.R` | `truncation_interaction.csv` |

@@ -1,0 +1,253 @@
+###############################################################################
+## 論文に書いた数を、一次資料と出力 CSV から機械的に出し直して突き合わせる
+##
+## 目的:
+##   本文の記述どおりに絞り込んだとき同じ数になるかを確かめる。
+##   これまでに、本文がスクリプトの絞り込みを正確に写していない例が 3 件
+##   見つかっている（標的の絞り込みが戦略に掛かること、KEGG ID が測定済みで
+##   ある条件、166 の導出）。同種の食い違いを残さないための点検である。
+##
+## 方針:
+##   一つの項目が取れなくても止まらない。取得できなければ「取得失敗」と出す。
+##   tensor_all.rds は読まない。ログインノードで走る。
+##
+## 出力: 標準出力と check_numbers.csv
+##
+## Rscript check_numbers.R
+###############################################################################
+suppressPackageStartupMessages({library(data.table); library(jsonlite)})
+
+MINN <- 5L          # 遺伝子集合の下限。isozyme_alignment.R と同じ
+AUX  <- "aux"
+RES  <- list()
+
+say <- function(...) cat(sprintf(...))
+
+## 主張と再計算を 1 行ずつ記録する。f はエラーを投げてよい。
+claim <- function(id, text, stated, f, digits = NA_integer_) {
+  got <- tryCatch(f(), error = function(e) structure(NA_real_, msg = conditionMessage(e)))
+  msg <- attr(got, "msg")
+  if (!is.null(msg)) {
+    verdict <- "取得失敗"; shown <- msg
+  } else if (is.na(got)) {
+    verdict <- "取得失敗"; shown <- "NA"
+  } else {
+    a <- if (is.na(digits)) got else round(got, digits)
+    b <- if (is.na(digits)) stated else round(stated, digits)
+    verdict <- if (isTRUE(all.equal(a, b))) "一致" else "不一致"
+    shown <- format(a)
+  }
+  RES[[length(RES) + 1L]] <<- data.table(id = id, text = text,
+      stated = format(stated), recomputed = shown, verdict = verdict)
+  say("  %-26s 論文 %-10s 再計算 %-10s %s\n", id, format(stated), shown, verdict)
+  invisible(got) }
+
+grab <- function(f) { p <- file.path(AUX, f)
+  if (!file.exists(p)) stop(sprintf("%s がありません", p)); p }
+
+###############################################################################
+## 1. 材料
+###############################################################################
+say("材料を読み込み中...\n")
+H <- readRDS("hosvd.rds"); strain <- H$meta$strain; rm(H); invisible(gc())
+
+gi <- fread(grab("gene_info.csv")); name2b <- c()
+for (i in seq_len(nrow(gi))) { b <- gi$locus_tag[i]
+  nm <- c(gi$gene_name[i], if (!is.na(gi$synonyms[i]) && nzchar(gi$synonyms[i]))
+            trimws(strsplit(gi$synonyms[i], "[;,|]")[[1]]))
+  nm <- nm[nzchar(nm) & !is.na(nm)]; name2b[nm] <- b }
+s2b <- name2b[strain]
+
+mod <- fromJSON(grab("iML1515.json"), simplifyVector = FALSE)
+all_b <- unique(vapply(mod$genes, function(g) g$id, ""))
+g2s <- list()
+for (rx in mod$reactions) {
+  ru <- rx$gene_reaction_rule; sub <- rx$subsystem
+  if (is.null(ru) || !nzchar(trimws(ru))) next
+  if (is.null(sub) || !nzchar(sub)) next
+  for (b in unique(unlist(regmatches(ru, gregexpr("b[0-9]{4}", ru)))))
+    g2s[[b]] <- unique(c(g2s[[b]], sub)) }
+
+univ <- which(!is.na(s2b) & (s2b %in% names(g2s)))
+measured_b <- unique(s2b[univ])
+b2strain <- setNames(strain[univ], s2b[univ])
+
+S0 <- fread("metnetcomp/iML1515_all_minimal_strategies.csv")
+gb <- strsplit(S0$genes_b, " ")
+
+###############################################################################
+## 2. データベースと解析対象
+###############################################################################
+say("\n===== データベースと解析対象 =====\n")
+claim("戦略の総数", "26,792 minimal strategies", 26792, function() nrow(S0))
+claim("標的の総数", "443 target metabolites", 443, function() uniqueN(S0$target_id))
+claim("細胞質の戦略", "20,967 cytosolic", 20967,
+      function() sum(grepl("_c$", S0$target_id)))
+claim("ペリプラズムの戦略", "3,998 periplasmic", 3998,
+      function() sum(grepl("_p$", S0$target_id)))
+claim("細胞外の戦略", "1,827 extracellular", 1827,
+      function() sum(grepl("_e$", S0$target_id)))
+
+claim("iML1515 の遺伝子", "1,516 genes", 1516, function() length(all_b))
+claim("部分系注釈つき", "1,515 annotated", 1515,
+      function() length(intersect(names(g2s), all_b)))
+claim("測定済み遺伝子", "1,333 measured", 1333,
+      function() length(intersect(unique(s2b[!is.na(s2b)]), all_b)))
+claim("測定割合", "0.879", 0.879,
+      function() length(intersect(unique(s2b[!is.na(s2b)]), all_b)) / length(all_b), 3)
+claim("母集団（株）", "1,338 strains", 1338, function() length(univ))
+claim("母集団の異なる遺伝子", "1,333 distinct genes", 1333,
+      function() length(unique(s2b[univ])))
+
+## 細胞質戦略に現れる遺伝子
+gc_all <- unique(unlist(gb[grepl("_c$", S0$target_id)]))
+claim("細胞質戦略の遺伝子", "373 genes", 373, function() length(gc_all))
+claim("うち測定済み", "344 measured", 344,
+      function() length(intersect(gc_all, measured_b)))
+claim("その割合", "0.922", 0.922,
+      function() length(intersect(gc_all, measured_b)) / length(gc_all), 3)
+
+###############################################################################
+## 3. 遺伝子側の集合（isozyme_alignment.R と同じ手順）
+###############################################################################
+say("\n===== 遺伝子側の集合 =====\n")
+okk  <- vapply(gb, function(v) all(v %in% measured_b), TRUE)
+isc  <- grepl("_c$", S0$target_id)
+gkey <- vapply(gb, function(v) paste(sort(unique(b2strain[v])), collapse = " "), "")
+
+n_rows <- sum(okk & isc)
+U      <- S0[okk & isc][!duplicated(gkey[okk & isc])]
+sb     <- lapply(strsplit(U$genes_b, " "), unique)
+n_ded  <- length(sb)
+keep   <- vapply(sb, function(v) all(v %in% names(b2strain)) &&
+                   length(unique(b2strain[v])) >= MINN, TRUE)
+sb     <- sb[keep]
+
+claim("細胞質かつ全測定の行", "1,217 strategies", 1217, function() n_rows)
+claim("重複除去後", "965 distinct sets", 965, function() n_ded)
+claim("5 遺伝子以上まで絞った後", "945 deletion gene sets", 945, function() length(sb))
+claim("プール", "245 genes", 245,
+      function() length(sort(unique(unlist(sb)))))
+
+say("\n  重複除去後 %d、5 遺伝子未満を落として %d。差は %d 集合。\n",
+    n_ded, length(sb), n_ded - length(sb))
+
+###############################################################################
+## 4. 等価遺伝子
+###############################################################################
+say("\n===== 等価遺伝子 =====\n")
+if (file.exists("fetch_alternatives.csv")) {
+  FA <- fread("fetch_alternatives.csv")
+  say("  fetch_alternatives.csv の列: %s\n", paste(names(FA), collapse = ", "))
+} else say("  fetch_alternatives.csv がありません。変種数の確認は飛ばす。\n")
+
+if (file.exists("verify_alt_semantics.csv")) {
+  VA <- fread("verify_alt_semantics.csv")
+  say("  verify_alt_semantics.csv の列: %s / 行 %d\n",
+      paste(names(VA), collapse = ", "), nrow(VA))
+} else say("  verify_alt_semantics.csv がありません。\n")
+
+###############################################################################
+## 5. 経路（pathway_collapsed.R と同じ手順）
+###############################################################################
+say("\n===== 経路 =====\n")
+## pathway_collapsed.R の NONPATH と一字一句そろえること。
+NONPATH <- c("Extracellular exchange", "Biomass and maintenance functions",
+             "Transport, Outer Membrane", "Transport, Outer Membrane Porin",
+             "Transport, Inner Membrane", "Inorganic Ion Transport and Metabolism",
+             "Murein Recycling", "Unassigned")
+ub   <- unname(s2b[univ])
+subs <- sort(unique(unlist(g2s[ub])))
+pw   <- lapply(subs, function(s) which(vapply(ub, function(b) s %in% g2s[[b]], TRUE)))
+names(pw) <- subs
+pw_keep <- pw[lengths(pw) >= MINN & !(names(pw) %in% NONPATH)]
+claim("部分系の総数", "（本文に記載なし）", length(subs), function() length(subs))
+claim("5 遺伝子以上", "（本文に記載なし）", sum(lengths(pw) >= MINN),
+      function() sum(lengths(pw) >= MINN))
+claim("経路", "28 pathways", 28, function() length(pw_keep))
+
+###############################################################################
+## 6. 出力 CSV から読む結果
+###############################################################################
+say("\n===== 出力 CSV から読む結果 =====\n")
+rd <- function(f, g) function() { if (!file.exists(f)) stop(sprintf("%s がありません", f))
+  g(fread(f)) }
+
+claim("まとまり（成分 2-3）", "0.965", 0.965,
+      rd("fig3_coherence.csv", function(D) D[label == "deletion strategies", med]), 3)
+claim("プール対照", "0.52", 0.526,
+      rd("fig3_coherence.csv", function(D) D[label == "pool-matched random", med]), 3)
+claim("連結性対照", "0.530", 0.530,
+      rd("fig3_coherence.csv", function(D) D[label == "connectivity-matched", med]), 3)
+claim("ノルム対照", "0.940", 0.940,
+      rd("fig3_coherence.csv", function(D) D[label == "norm-matched", med]), 3)
+claim("経路", "0.792", 0.792,
+      rd("fig3_coherence.csv", function(D) D[label == "annotated pathways", med]), 3)
+
+claim("畳んだ後の戦略", "0.843", 0.843,
+      rd("pathway_collapsed.csv", function(D) D[rank == "c23", strat_collapsed]), 3)
+claim("畳んだ後の経路", "0.757", 0.757,
+      rd("pathway_collapsed.csv", function(D) D[rank == "c23", path_collapsed]), 3)
+claim("畳んだ後の p", "0.15", 0.15,
+      rd("pathway_collapsed.csv", function(D) D[rank == "c23", p_collapsed_med]), 2)
+
+claim("差の差（畳む）", "+0.102", 0.102,
+      rd("truncation_interaction.csv", function(D) D[grepl("^local", kind), diff]), 3)
+claim("差の差（生）", "+0.074", 0.074,
+      rd("truncation_interaction.csv", function(D) D[kind == "raw", diff]), 3)
+claim("差の差（無作為）", "+0.064", 0.064,
+      rd("truncation_interaction.csv", function(D) D[grepl("^random", kind), diff]), 3)
+
+claim("成分 1 のみ", "-0.160", -0.160,
+      rd("rank_sweep.csv", function(D) D[rank == "1:1", diff]), 3)
+claim("成分 2-3", "+0.444", 0.444,
+      rd("rank_sweep.csv", function(D) D[rank == "2:3", diff]), 3)
+claim("全階数", "+0.385", 0.385,
+      rd("rank_sweep.csv", function(D) D[rank == "full", diff]), 3)
+
+claim("群内の対 cos", "+0.032", 0.032,
+      rd("isozyme_alignment.csv", function(D) D[rank == "c23", cos_in]), 3)
+claim("無作為な対 cos", "+0.029", 0.029,
+      rd("isozyme_alignment.csv", function(D) D[rank == "c23", cos_rand]), 3)
+claim("LOO 群内", "+0.576", 0.576,
+      rd("isozyme_alignment.csv", function(D) D[rank == "c23", lo_in]), 3)
+claim("LOO 群外", "+0.394", 0.394,
+      rd("isozyme_alignment.csv", function(D) D[rank == "c23", lo_out]), 3)
+
+claim("群ごとの cos 中央値", "-0.104", -0.104,
+      rd("collapse_by_group.csv", function(D)
+         median(D[rank == "c23" & !is.na(cos_within), cos_within])), 3)
+claim("戦略に現れる群", "26 groups", 26,
+      rd("collapse_by_group.csv", function(D)
+         nrow(D[rank == "c23" & !is.na(cos_within)])))
+
+###############################################################################
+## 7. 第一段階と図 5
+###############################################################################
+say("\n===== 第一段階 =====\n")
+claim("独立な標的", "166", 166,
+      rd("FINAL_target_level.csv", function(D) nrow(D)))
+claim("p < 0.05 の標的", "14", 14,
+      rd("FINAL_target_level.csv", function(D) sum(D$p < 0.05, na.rm = TRUE)))
+claim("最小 q", "0.302", 0.302,
+      rd("FINAL_target_level.csv", function(D) min(p.adjust(D$p, "BH"), na.rm = TRUE)), 3)
+
+say("\n===== 図 5 =====\n")
+if (file.exists("biplot_core.csv")) {
+  B <- fread("biplot_core.csv")
+  say("  biplot_core.csv の列: %s / 行 %d\n", paste(names(B), collapse = ", "), nrow(B))
+} else say("  biplot_core.csv がありません。\n")
+
+###############################################################################
+## 8. まとめ
+###############################################################################
+R <- rbindlist(RES)
+fwrite(R, "check_numbers.csv")
+say("\n===== まとめ =====\n")
+print(table(R$verdict))
+bad <- R[verdict != "一致"]
+if (nrow(bad)) { say("\n一致しなかった項目:\n")
+  for (i in seq_len(nrow(bad)))
+    say("  %-26s 論文 %-10s 再計算 %-10s %s\n",
+        bad$id[i], bad$stated[i], bad$recomputed[i], bad$verdict[i]) }
+say("\ncheck_numbers.csv を書きました。\n")

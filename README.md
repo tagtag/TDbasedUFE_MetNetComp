@@ -65,7 +65,7 @@ Rscript run_all.R             取得から全部（数時間）
 ---
 ## スクリプト一覧
 
-最終更新: 2026-11-30
+最終更新: 2026-12-03
 
 ### データ取得
 
@@ -258,6 +258,18 @@ Rscript run_all.R             取得から全部（数時間）
   - 出力: `biplot_core.pdf`, `biplot_core.png`, `biplot_core.csv`
   - ログ: `logs/biplot_core_20261130_172504_5968908.log`
 
+### 点検
+
+- **`check_universe.R`** — 母集団の数え方の確認
+  - 出力: `hosvd.rds`, `aux/gene_info.csv`, `tensor_all.rds`
+  - ログ: `logs/check_universe_20261130_173205.log`
+- **`check_numbers.R`** — 論文に書いた数を、一次資料と出力 CSV から機械的に出し直して突き合わせる
+  - 出力: `check_numbers.csv`
+  - ログ: `logs/check_numbers_20261203_092008.log`
+- **`verify_errata.R`** — 報告書に書いた数値の出典確認 (report_errata.md 節 B)
+  - 出力: `verify_errata.txt`
+  - ログ: `logs/verify_errata_20261102_185922.log`
+
 ### 作業用
 
 - **`run_all.R`** — run_all.R — 解析を順に実行する
@@ -269,14 +281,6 @@ Rscript run_all.R             取得から全部（数時間）
 - **`make_job.R`** — 既存のジョブスクリプト一式を雛形にして、別の R スクリプト用の一式を作る
 - **`patch_selection.R`** — 戦略選択ブロックを宣言どおりの設計に戻す
 - **`fix_geneside.R`** — 遺伝子側のスクリプトを設計 (b) に戻す
-- **`verify_errata.R`** — 報告書に書いた数値の出典確認 (report_errata.md 節 B)
-  - 出力: `verify_errata.txt`
-  - ログ: `logs/verify_errata_20261102_185922.log`
-
-### その他
-
-- **`check_universe.R`** — 母集団の数え方の確認
-  - ログ: `logs/check_universe_20261130_173205.log`
 
 ---
 
@@ -307,6 +311,8 @@ Rscript run_all.R             取得から全部（数時間）
 | 中核 13 遺伝子 → 7 単位 | `core_isozymes.R` | `core_isozymes.csv` |
 | アイソザイム群内の対の cos +0.032（無作為な対 +0.029、p = 0.82） | `isozyme_alignment.R` | `isozyme_alignment.csv` |
 | 群ごとの群内 cos 中央値 −0.104（26 群、符号検定 p = 0.076） | `check_cos_within.R` | 標準出力 |
+| 母集団 1,338 株 / 異なる遺伝子 1,333 / iML1515 1,516 遺伝子 | `check_universe.R` | 標準出力 |
+| 本文の数 44 項目の突き合わせ | `check_numbers.R` | `check_numbers.csv` |
 | 群内 cos と低下量に相関なし（rho = −0.08、p = 0.7） | `collapse_by_group.R` | `collapse_by_group.csv` |
 | 畳んだうえでの戦略 対 経路（0.843 対 0.757、p = 0.15） | `pathway_collapsed.R` | `pathway_collapsed.csv` |
 | 打ち切りの差の差（+0.102、p = 1.8e−8） | `truncation_interaction.R` | `truncation_interaction.csv` |
