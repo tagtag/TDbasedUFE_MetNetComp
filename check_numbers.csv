@@ -263,3 +263,8 @@ nuo のサブユニットの数,thirteen,13,13,一致
 succ_c の戦略の数（第一段階）,single strategy,1,1,一致
 succ_c の戦略の遺伝子が pyrD sdhA dauA,"pyrD, sdhA, dauA",1,1,一致
 sdhA 欠損株の succinate の z 値が正,raises succinate,1,1,一致
+点になる前の細胞質の代謝物,485 cytosolic metabolites,485,485,一致
+まとめた後の点,371 points,371,371,一致
+標的とも非標的とも言えず除いた点,65 left out,65,65,一致
+標的の点（同じ行）,104 targets,104,104,一致
+非標的の点（同じ行）,202 non-targets,202,202,一致

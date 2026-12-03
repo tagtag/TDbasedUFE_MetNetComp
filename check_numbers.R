@@ -908,6 +908,18 @@ claim("sdhA 欠損株の succinate の z 値が正", "raises succinate", 1, func
       paste(sprintf("%.2f", zs), collapse = " "), median(zs))
   as.numeric(median(zs) > 0) })
 
+## 図 5 と角度の検定の点（met_points.R の build_points が出す 1 行）
+claim("点になる前の細胞質の代謝物", "485 cytosolic metabolites", 485,
+      logval("controllability_angle", "代謝物の点: _c の代謝物 [0-9]+"), NA)
+claim("まとめた後の点", "371 points", 371,
+      logval("controllability_angle", "-> 点 [0-9]+"), NA)
+claim("標的とも非標的とも言えず除いた点", "65 left out", 65,
+      logval("controllability_angle", "除外 [0-9]+"), NA)
+claim("標的の点（同じ行）", "104 targets", 104,
+      logval("controllability_angle", "（標的 [0-9]+"), NA)
+claim("非標的の点（同じ行）", "202 non-targets", 202,
+      logval("controllability_angle", "非標的 [0-9]+ / 除外"), NA)
+
 ###############################################################################
 ## 8. まとめ
 ###############################################################################
