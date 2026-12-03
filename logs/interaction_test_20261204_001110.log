@@ -1,0 +1,62 @@
+Warning message:
+package ‘jsonlite’ was built under R version 4.6.1 
+戦略 696 / 標的 111
+tensor_all.rds を読み込み中...
+
+[full] 自分の標的のスコア: 同一標的の戦略間の SD 中央値 0.07078
+        全戦略にわたる SD 中央値 0.1283  （比 0.552）
+        残差（自分の標的）中央値 -0.00396   帰無 +0   p = 0.9066
+        標的単位            中央値 +0.004208   帰無 +0.0003565   p = 0.2440
+        正の残差の割合 47.4%（帰無 43.5%）
+
+[c23] 自分の標的のスコア: 同一標的の戦略間の SD 中央値 0.03229
+        全戦略にわたる SD 中央値 0.05974  （比 0.540）
+        残差（自分の標的）中央値 -0.0001029   帰無 +0   p = 0.6725
+        標的単位            中央値 +0.0008411   帰無 -0.0004276   p = 0.1650
+        正の残差の割合 49.1%（帰無 44.5%）
+
+========== 標的の効き（加法モデルの列効果）上位・下位 ==========
+
+-- full 上位8 --
+     target                       name    eff
+1:  dcamp_c N6-(1,2-Dicarboxyethyl)-AM 0.3081
+2:    gsn_c                  Guanosine 0.2502
+3:    adn_c                  Adenosine 0.2479
+4:   dgsn_c             Deoxyguanosine 0.2479
+5: fprica_c 5-Formamido-1-(5-phospho-D 0.2322
+6:    gmp_c            GMP C10H12N5O8P 0.2047
+7:   datp_c         DATP C10H12N5O12P3 0.2002
+8:    ins_c                    Inosine 0.1992
+-- 下位5 --
+    target                      name     eff
+1: dhgly_c            Dehydroglycine -0.1927
+2: pdx5p_c   Pyridoxine 5'-phosphate -0.2056
+3:  dmpp_c Dimethylallyl diphosphate -0.2064
+4:   xtp_c                       XTP -0.2596
+5:  dcmp_c           DCMP C9H12N3O7P -0.2707
+
+-- c23 上位8 --
+    target                       name    eff
+1:  ditp_c                   DITP(4-) 0.1733
+2: s17bp_c Sedoheptulose 1,7-bisphosp 0.1518
+3: accoa_c                 Acetyl-CoA 0.1438
+4:  dimp_c           DIMP C10H12N4O7P 0.1435
+5: 2ohph_c 2-Octaprenyl-6-hydroxyphen 0.1430
+6: dpcoa_c              Dephospho-CoA 0.1403
+7: dcamp_c N6-(1,2-Dicarboxyethyl)-AM 0.1324
+8:   gtp_c          GTP C10H12N5O14P3 0.1311
+-- 下位5 --
+    target                       name     eff
+1: dhgly_c             Dehydroglycine -0.1817
+2: pdx5p_c    Pyridoxine 5'-phosphate -0.1854
+3:   xtp_c                        XTP -0.2167
+4:  dcmp_c            DCMP C9H12N3O7P -0.2206
+5: 2omph_c 2-Octaprenyl-6-methoxyphen -0.2278
+
+interaction_test.csv を書きました。
+
+読み方:
+  同一標的の戦略間 SD が全体 SD に比べて極端に小さいなら、スコアは
+  標的だけで決まっており、戦略に情報はない。
+  残差の検定が有意でないなら、共通方向 + 標的の向き で全部説明がつく。
+  その場合、個別の戦略を名指しすることはこのデータではできない。
