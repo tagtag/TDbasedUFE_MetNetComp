@@ -42,6 +42,7 @@ STAGES <- list(
     "pool_control.R",               # プール対照
     "connectivity_control.R",       # 連結性対照
     "norm_matched.R",               # ノルム整合対照
+    "norm_summary.R",               # 戦略の遺伝子のノルム比（本文が引用）
     "rank_sweep.R",                 # 打ち切りの掃引
     "caveat_1_revised.R",           # 多重度、大きさ依存性、コリスミ酸族
     "recheck_cyto.R",               # 設計 (a)-(d) の確認

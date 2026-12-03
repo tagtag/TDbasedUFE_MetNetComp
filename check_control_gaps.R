@@ -2,9 +2,11 @@
 ## 対照が隔たりのどこまでを説明するか（ノルム対照以外）
 ##
 ## 経緯:
-##   ノルム対照だけを check_norm_gap.R で調べたところ、0.5 からの隔たりの
-##   94.6% を説明していた。中央値を並べただけでは分からない量だったので、
-##   残りの対照についても同じ計算をしておく。
+##   対照ごとに中央値を並べただけでは、どれがどれだけまとまりを再現するかが
+##   読み取りにくい。0.5 からの隔たりを分母にした割合に直して並べる。
+##   ノルム対照は pct_norm_set（ノルム一致集合を母集団の帰無で測る）を使う。
+##   pct_norm は帰無が違う別の量なので、ここに混ぜてはいけない
+##   （詳しくは data_dictionary.md）。
 ##
 ## 量の定義:
 ##   share = (対照の中央値 - 0.5) / (戦略の中央値 - 0.5)
@@ -32,7 +34,7 @@ grab <- function(f, cols) {
 
 CC <- grab("connectivity_control.csv",
            c("space", "n", "pct_strategy", "pct_connected", "pct_pool"))
-NM <- grab("norm_matched.csv", c("space", "n", "pct_size", "pct_norm"))
+NM <- grab("norm_matched.csv", c("space", "n", "pct_size", "pct_norm_set"))
 PC <- grab("pathway_collapsed.csv", c("rank", "strat_base", "path_base"))
 
 OUT <- list()
@@ -71,7 +73,7 @@ for (sp in c("c23", "full")) {
   cat("  大きさのみ合わせた無作為は 0.500（構成上）。説明 0%。\n")
   paired(sp, "プール",   A$pct_strategy, A$pct_pool)
   paired(sp, "連結性",   A$pct_strategy, A$pct_connected)
-  if (nrow(B)) paired(sp, "ノルム", B$pct_size, B$pct_norm)
+  if (nrow(B)) paired(sp, "ノルム", B$pct_size, B$pct_norm_set)
 
   r <- PC[rank == sp]
   if (nrow(r)) unpaired(sp, "経路", r$strat_base, r$path_base, 28L)

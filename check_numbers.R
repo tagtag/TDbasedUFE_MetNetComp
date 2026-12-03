@@ -209,12 +209,26 @@ claim("プール対照", "0.52", 0.526,
       rd("fig3_coherence.csv", function(D) D[label == "pool-matched random", med]), 3)
 claim("連結性対照", "0.530", 0.530,
       rd("fig3_coherence.csv", function(D) D[label == "connectivity-matched", med]), 3)
-claim("ノルム対照", "0.940", 0.940,
+claim("ノルム対照", "0.523", 0.523,
       rd("fig3_coherence.csv", function(D) D[label == "norm-matched", med]), 3)
 claim("経路", "0.792", 0.792,
       rd("fig3_coherence.csv", function(D) D[label == "annotated pathways", med]), 3)
-claim("ノルム対照（全階数）", "0.930", 0.930,
+claim("ノルム対照（全階数）", "0.426", 0.426,
+      rd("norm_matched.csv", function(D) median(D[space == "full", pct_norm_set])), 3)
+## 形 B（帰無を取り替える形）。他の対照と並べてはいけない量だが、本文が
+## 「帰無にノルムを持たせても戦略はなお高い」と書くので照合しておく。
+claim("ノルム帰無で測った戦略 c23", "0.940", 0.940,
+      rd("norm_matched.csv", function(D) median(D[space == "c23", pct_norm])), 3)
+claim("ノルム帰無で測った戦略 full", "0.930", 0.930,
       rd("norm_matched.csv", function(D) median(D[space == "full", pct_norm])), 3)
+claim("ノルム帰無で 0.5 超 c23", "91%", 0.91,
+      rd("norm_matched.csv", function(D) mean(D[space == "c23", pct_norm] > 0.5)), 2)
+claim("ノルム帰無で 0.5 超 full", "89%", 0.89,
+      rd("norm_matched.csv", function(D) mean(D[space == "full", pct_norm] > 0.5)), 2)
+claim("ノルム比 c23", "1.13", 1.13,
+      rd("norm_summary.csv", function(D) D[space == "c23", ratio]), 2)
+claim("ノルム比 full", "1.11", 1.11,
+      rd("norm_summary.csv", function(D) D[space == "full", ratio]), 2)
 claim("プール対照（全階数）", "0.534", 0.534,
       rd("connectivity_control.csv", function(D) median(D[space == "full", pct_pool])), 3)
 claim("連結性対照（全階数）", "0.517", 0.517,
@@ -240,6 +254,8 @@ claim("差の差（無作為）", "+0.064", 0.064,
 
 claim("成分 1 のみ", "-0.160", -0.160,
       rd("rank_sweep.csv", function(D) D[rank == "1:1", diff]), 3)
+claim("成分 1 のみ 戦略の分位", "0.330", 0.330,
+      rd("rank_sweep.csv", function(D) D[rank == "1:1", med_strategy]), 3)
 claim("成分 2-3", "+0.444", 0.444,
       rd("rank_sweep.csv", function(D) D[rank == "2:3", diff]), 3)
 claim("全階数", "+0.385", 0.385,
@@ -271,7 +287,7 @@ tryCatch({
   for (sp in c("c23", "full")) {
     say("  [%s] 戦略 %.3f / プール %.3f / 連結性 %.3f / ノルム %.3f\n", sp,
         median(CC[space == sp, pct_strategy]), median(CC[space == sp, pct_pool]),
-        median(CC[space == sp, pct_connected]), median(NM[space == sp, pct_norm])) }
+        median(CC[space == sp, pct_connected]), median(NM[space == sp, pct_norm_set])) }
   say("  経路 c23 %.3f / full %.3f\n", PC[rank == "c23", path_base],
       PC[rank == "full", path_base])
 }, error = function(e) say("  取得失敗: %s\n", conditionMessage(e)))
@@ -279,14 +295,30 @@ tryCatch({
 ###############################################################################
 ## 7. 第一段階と図 5
 ###############################################################################
-claim("ノルムで説明される割合", "94.6%", 0.946,
+claim("ノルムで再現される割合", "5.1%", 0.051,
       rd("check_norm_gap.csv", function(D) D[space == "c23", share_explained]), 3)
-claim("対ごとの差の中央値", "+0.0105", 0.0105,
-      rd("check_norm_gap.csv", function(D) D[space == "c23", med_diff]), 4)
-claim("戦略が上回る割合", "69.4%", 0.694,
-      rd("check_norm_gap.csv", function(D) D[space == "c23", frac_above]), 3)
-claim("全階数で上回る割合", "24.7%", 0.247,
-      rd("check_norm_gap.csv", function(D) D[space == "full", frac_above]), 3)
+claim("ノルムで再現される割合（全階数）", "-18.3%", -0.183,
+      rd("check_norm_gap.csv", function(D) D[space == "full", share_explained]), 3)
+claim("戦略が上回る対 c23", "789", 789,
+      rd("check_norm_gap.csv", function(D)
+         round(D[space == "c23", frac_above * n_sets])))
+claim("戦略が上回る対 full", "799", 799,
+      rd("check_norm_gap.csv", function(D)
+         round(D[space == "full", frac_above * n_sets])))
+
+## 大きさ別の内訳（結果節。まとまりが大きさに一様でないこと）
+bsz <- function(bd, col) rd("check_norm_gap_bysize.csv",
+  function(D) D[space == "c23" & band == bd, get(col)])
+for (z in list(c("5-10","61","0.416"), c("11-20","206","0.961"),
+               c("21-30","495","0.975"), c("31-50","177","0.948"),
+               c("51+","6","0.553"))) {
+  claim(sprintf("大きさ %s の戦略数", z[1]), z[2], as.numeric(z[2]),
+        bsz(z[1], "n_sets"))
+  claim(sprintf("大きさ %s の分位", z[1]), z[3], as.numeric(z[3]),
+        bsz(z[1], "med_strategy"), 3) }
+claim("11-50 の戦略数の合計", "878", 878,
+      rd("check_norm_gap_bysize.csv", function(D)
+         sum(D[space == "c23" & band %in% c("11-20","21-30","31-50"), n_sets])))
 
 gap <- function(sp, lab, v) rd("check_control_gaps.csv",
   function(D) D[space == sp & control == lab, share_explained])
@@ -294,6 +326,10 @@ claim("説明割合 プール c23", "5.7%", 0.057, gap("c23", "プール"), 3)
 claim("説明割合 連結性 c23", "6.5%", 0.065, gap("c23", "連結性"), 3)
 claim("説明割合 経路 c23", "62.8%", 0.628, gap("c23", "経路"), 3)
 claim("説明割合 経路 full", "84.4%", 0.844, gap("full", "経路"), 3)
+claim("説明割合 プール full", "8.4%", 0.084, gap("full", "プール"), 3)
+claim("説明割合 連結性 full", "4.3%", 0.043, gap("full", "連結性"), 3)
+claim("説明割合 ノルム c23", "5.1%", 0.051, gap("c23", "ノルム"), 3)
+claim("説明割合 ノルム full", "-18.3%", -0.183, gap("full", "ノルム"), 3)
 
 say("\n===== 第一段階 =====\n")
 claim("独立な標的", "166", 166,

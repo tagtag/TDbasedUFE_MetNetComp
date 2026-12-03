@@ -11,7 +11,9 @@
 ##   しておらず全階数の値なので使わない（経路 0.840 は全階数の値であり、
 ##   成分 2-3 の 0.792 とは別物である）。成分 2-3 の値があるのは
 ##     connectivity_control.csv   space == "c23"   戦略 / 連結性対照 / プール対照
-##     norm_matched.csv           space == "c23"   ノルム対照
+##     norm_matched.csv           space == "c23"   ノルム対照（pct_norm_set。
+##                                                   pct_norm は帰無が違うので
+##                                                   この図には入れない）
 ##     pathway_collapsed_sets.csv rank  == "c23"   戦略 / 経路
 ##   戦略と経路は同じ帰無抽出で比べたいので、両方を
 ##   pathway_collapsed_sets.csv から取る。
@@ -38,7 +40,7 @@ grab <- function(f, cols) {
 
 CC <- grab("connectivity_control.csv",
            c("space","n","pct_strategy","pct_connected","pct_pool"))[space == SP]
-NM <- grab("norm_matched.csv", c("space","n","pct_size","pct_norm"))[space == SP]
+NM <- grab("norm_matched.csv", c("space","n","pct_size","pct_norm_set"))[space == SP]
 PS <- grab("pathway_collapsed_sets.csv",
            c("rank","kind","n","pctile"))[rank == SP]
 
@@ -72,7 +74,7 @@ ROWS <- list(
   list(lab = "size-matched random",  v = rep(0.5, length(STR)), src = "構成上 0.5"),
   list(lab = "pool-matched random",  v = CC$pct_pool,           src = "connectivity_control"),
   list(lab = "connectivity-matched", v = CC$pct_connected,      src = "connectivity_control"),
-  list(lab = "norm-matched",         v = NM$pct_norm,           src = "norm_matched"),
+  list(lab = "norm-matched",         v = NM$pct_norm_set,       src = "norm_matched"),
   list(lab = "annotated pathways",   v = PTH,                   src = "pathway_collapsed_sets"))
 
 M <- rbindlist(lapply(ROWS, function(r) {

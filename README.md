@@ -136,7 +136,7 @@ Rscript run_all.R             取得から全部（数時間）
   - ログ: `logs/connectivity_control_20261130_152454.log`
 - **`norm_matched.R`** — まとまりは「効果の大きい遺伝子を選んでいる」だけで説明がつくか
   - 出力: `norm_matched.csv`
-  - ログ: `logs/norm_matched_20261130_152522.log`
+  - ログ: `logs/norm_matched_20261203_134814_5973143.log`
 - **`rank_sweep.R`** — テンソル分解は仕事をしているか - イオンモードのランク掃引
   - 出力: `rank_sweep.csv`
   - ログ: `logs/rank_sweep_20261130_152712.log`
@@ -233,6 +233,9 @@ Rscript run_all.R             取得から全部（数時間）
   - ログ: `logs/isozyme_alignment_20261130_163526.log`
 - **`check_cos_within.R`** — 群内 cos の確認（既存の collapse_by_group.csv から）
   - ログ: `logs/check_cos_within_20261130_165049.log`
+- **`norm_summary.R`** — 戦略の遺伝子のノルムが母集団よりどれだけ大きいか
+  - 出力: `norm_summary.csv`
+  - ログ: `logs/norm_summary_20261203_140533_5973167.log`
 - **`pathway_collapsed.R`** — 戦略 vs 経路 — アイソザイムを畳んだうえで比べ直す
   - 出力: `pathway_collapsed.csv`
   - ログ: `logs/pathway_collapsed_20261130_171735_5968902.log`
@@ -268,12 +271,13 @@ Rscript run_all.R             取得から全部（数時間）
   - ログ: `logs/check_numbers_20261203_124308.log`
 - **`check_strains.R`** — 株の数が 3 通りある件の確認
   - ログ: `logs/check_strains_20261203_101431.log`
-- **`check_norm_gap.R`** — ノルム対照が戦略にどこまで迫るか
+- **`check_norm_gap.R`** — ノルム対照の 2 つの形を並べる
   - 出力: `check_norm_gap.csv`
   - ログ: `logs/check_norm_gap_20261203_112141.log`
 - **`check_control_gaps.R`** — 対照が隔たりのどこまでを説明するか（ノルム対照以外）
   - 出力: `check_control_gaps.csv`
   - ログ: `logs/check_control_gaps_20261203_124035.log`
+- **`check_terms.R`** — 用語集に照らして本文を点検する
 - **`verify_errata.R`** — 報告書に書いた数値の出典確認 (report_errata.md 節 B)
   - 出力: `verify_errata.txt`
   - ログ: `logs/verify_errata_20261102_185922.log`
@@ -322,8 +326,10 @@ Rscript run_all.R             取得から全部（数時間）
 | 母集団 1,338 株 / 異なる遺伝子 1,333 / iML1515 1,516 遺伝子 | `check_universe.R` | 標準出力 |
 | 本文の数 47 項目の突き合わせ | `check_numbers.R` | `check_numbers.csv` |
 | 株の数 3 通り（生 3,810 / z 値 3,807 / テンソル 3,784）の出どころ | `check_strains.R` | 標準出力 |
-| ノルム対照が隔たりの 94.6% を説明、対ごとの差 +0.0105（p < 2e−16） | `check_norm_gap.R` | `check_norm_gap.csv` |
-| 対照ごとの説明割合（プール 5.7 / 連結性 6.5 / 経路 62.8 / ノルム 94.6%） | `check_control_gaps.R` | `check_control_gaps.csv` |
+| ノルム一致集合 0.523（隔たりの 5.1%）、戦略が上回る対 789/945（p < 2e−16） | `check_norm_gap.R` | `check_norm_gap.csv` |
+| 対照ごとの再現割合（プール 5.7 / 連結性 6.5 / ノルム 5.1 / 経路 62.8%） | `check_control_gaps.R` | `check_control_gaps.csv` |
+| 戦略の遺伝子のノルム比 1.13（成分 2-3）/ 1.11（全階数） | `norm_summary.R` | `norm_summary.csv` |
+| 用語集 §7B に照らした本文の点検 | `check_terms.R` | `check_terms.csv` |
 | 群内 cos と低下量に相関なし（rho = −0.08、p = 0.7） | `collapse_by_group.R` | `collapse_by_group.csv` |
 | 畳んだうえでの戦略 対 経路（0.843 対 0.757、p = 0.15） | `pathway_collapsed.R` | `pathway_collapsed.csv` |
 | 打ち切りの差の差（+0.102、p = 1.8e−8） | `truncation_interaction.R` | `truncation_interaction.csv` |

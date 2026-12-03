@@ -133,9 +133,18 @@ for (sp in c("c23", "full")) {
   for (i in seq_len(NSTR)) {
     v <- replicate(200L, coh(draw_matched(strat[[i]])))
     cm[i] <- median(v); pm[i] <- mean(v < coh(strat[[i]])) }
+  ## 観測側を置き換える形のノルム対照。
+  ## 他の対照（プール無作為・連結無作為・経路）はいずれも
+  ## 「別の集合を母集団の帰無で測る」形なので、ノルムも同じ形を用意する。
+  ## 既存の pm は「戦略をノルム一致帰無で測る」形で、量の意味が違う。
+  pn <- vapply(strat, function(ix) pct(draw_matched(ix)), 0)
+
   cat(sprintf("\n  戦略の分位（大きさのみ一致）   中央値 %.3f  0.5超 %.0f%%\n",
               median(pa), 100*mean(pa>.5)))
-  cat(sprintf("  ノルム一致帰無に対する分位     中央値 %.3f  0.5超 %.0f%%  符号検定 p = %s\n",
+  cat(sprintf("  ノルム一致集合の分位           中央値 %.3f  0.5超 %.0f%%\n",
+              median(pn), 100*mean(pn>.5)))
+  cat(sprintf("    （観測側を置き換える形。プール無作為・連結無作為と同じ量）\n"))
+  cat(sprintf("  戦略をノルム一致帰無で測った分位 中央値 %.3f  0.5超 %.0f%%  符号検定 p = %s\n",
               median(pm), 100*mean(pm>.5),
               format.pval(binom.test(sum(pm>.5), NSTR, alternative="greater")$p.value, digits=3)))
   cat(sprintf("  大きさ別:\n"))
@@ -144,7 +153,8 @@ for (sp in c("c23", "full")) {
     cat(sprintf("    %3d-%4d %5d 件  大きさのみ %.3f  ノルム一致 %.3f\n",
                 l[1], l[2], length(i), median(pa[i]), median(pm[i]))) }
   OUT[[sp]] <- data.table(space=sp, target=U$target_id, n=ns,
-                          pct_size=pa, pct_norm=pm, coh=vapply(strat, coh, 0))
+                          pct_size=pa, pct_norm=pm, pct_norm_set=pn,
+                          coh=vapply(strat, coh, 0))
   PCT[[sp]] <- pm
 }
 
