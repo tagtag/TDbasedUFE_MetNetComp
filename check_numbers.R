@@ -732,6 +732,54 @@ if (file.exists("biplot_core.csv")) {
 } else say("  biplot_core.csv がありません。\n")
 
 ###############################################################################
+## 7e. 方法節と実装の突き合わせで見つかった、照合のない記述（2026-12-03）
+##   methods_audit.md の区分 C。
+###############################################################################
+say("\n===== 方法節の記述（区分 C） =====\n")
+## 反復の対比の大きさ |d| の pos と neg の相関。pair_origin.R の (4)。
+claim("対比の大きさの相関 Spearman", "0.188", 0.188,
+      logval("pair_origin", "対比の大きさ \\|d\\| の相関.*Spearman [0-9.]+"), 3)
+claim("対比の大きさの相関 Pearson", "0.112", 0.112,
+      logval("pair_origin", "対比の大きさ \\|d\\| の相関.*Pearson [0-9.]+"), 3)
+## 全株の反復がファイル上で連続している。分子と分母が一致するときだけ株数を返す。
+claim("反復が連続している株", "3,810", 3810, function() {
+  L <- readLines(newest_log("confound_controls"), warn = FALSE)
+  m <- regmatches(L, regexpr("反復が連続している株: [0-9]+ / [0-9]+", L,
+                             perl = TRUE, useBytes = TRUE))
+  m <- m[nzchar(m)]
+  if (!length(m)) stop("反復の連続を数えた行が見つかりません")
+  v <- as.numeric(regmatches(m[1], gregexpr("[0-9]+", m[1]))[[1]])
+  if (v[1] != v[2]) return(-v[1])
+  v[1] })
+## 成分 1 の有無の影響（rank_sweep.csv）。成分 1 を残す方が良い階数もあるので
+## （2026-12-03、8・20・30）、「どの階数でも悪い」ではなく差の大きさを照合する。
+tryCatch({
+  D <- fread("rank_sweep.csv"); L <- c(3, 5, 8, 12, 20, 30, 50)
+  say("  %-6s %10s %10s %10s %10s\n", "階数", "1:L 分位", "2:L 分位", "1:L 差", "2:L 差")
+  for (l in L) {
+    a <- D[rank == paste0("1:", l)]; b <- D[rank == paste0("2:", l)]
+    if (nrow(a) && nrow(b))
+      say("  %-6d %10.3f %10.3f %+10.3f %+10.3f %s\n", l, a$med_strategy, b$med_strategy,
+          a$diff, b$diff, if (a$diff < b$diff) "" else "<- 成分 1 を残す方が良い") }
+}, error = function(e) say("  rank_sweep.csv が読めません: %s\n", conditionMessage(e)))
+c1 <- function(col) rd("rank_sweep.csv", function(D) { L <- c(3, 5, 8, 12, 20, 30, 50)
+  a <- D[match(paste0("1:", L), rank), get(col)]
+  b <- D[match(paste0("2:", L), rank), get(col)]
+  if (anyNA(a) || anyNA(b)) stop("rank_sweep.csv に階数が揃っていません")
+  max(abs(a - b)) })
+claim("成分 1 の有無による分位の差の最大", "0.005", 0.005, c1("med_strategy"), 3)
+claim("成分 1 の有無による対照との差の最大", "0.020", 0.020, c1("diff"), 3)
+## 同じ遺伝子集合が何個の標的に現れるかの最大。
+## 注意: data.table() の key= は予約引数（キーの設定）なので列名に使わない。
+claim("一つの遺伝子集合の標的数の最大（データベース全体）", "63", 63, function() {
+  d <- data.table(gs = vapply(gb, function(v) paste(sort(unique(v)), collapse = " "), ""),
+                  target = S0$target_id)
+  max(d[, uniqueN(target), by = gs]$V1) })
+claim("一つの遺伝子集合の標的数の最大（細胞質・全測定）", "22", 22, function() {
+  d <- data.table(gs = gkey[okk & isc], target = S0$target_id[okk & isc])
+  max(d[, uniqueN(target), by = gs]$V1) })
+
+###############################################################################
 ## 8. まとめ
 ###############################################################################
 R <- rbindlist(RES)
