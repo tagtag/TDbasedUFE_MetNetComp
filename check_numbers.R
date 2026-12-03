@@ -288,6 +288,13 @@ claim("戦略が上回る割合", "69.4%", 0.694,
 claim("全階数で上回る割合", "24.7%", 0.247,
       rd("check_norm_gap.csv", function(D) D[space == "full", frac_above]), 3)
 
+gap <- function(sp, lab, v) rd("check_control_gaps.csv",
+  function(D) D[space == sp & control == lab, share_explained])
+claim("説明割合 プール c23", "5.7%", 0.057, gap("c23", "プール"), 3)
+claim("説明割合 連結性 c23", "6.5%", 0.065, gap("c23", "連結性"), 3)
+claim("説明割合 経路 c23", "62.8%", 0.628, gap("c23", "経路"), 3)
+claim("説明割合 経路 full", "84.4%", 0.844, gap("full", "経路"), 3)
+
 say("\n===== 第一段階 =====\n")
 claim("独立な標的", "166", 166,
       rd("FINAL_target_level.csv", function(D) nrow(D)))
