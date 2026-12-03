@@ -41,13 +41,14 @@ PHASE <- list(
       "verify_alt_semantics", "core_as_complex", "swap_representative",
       "swap_by_gene", "core_isozymes", "collapse_isozymes", "collapse_controls",
       "collapse_by_group", "isozyme_alignment", "check_cos_within",
-      "norm_summary",
+      "norm_summary", "confound_controls",
       "pathway_collapsed", "truncation_interaction"),
   "図" = c("fig1_overview", "fig2_stage1", "fig3_coherence", "fig4_rank",
       "biplot_core"),
   "点検" = c("check_universe", "check_numbers", "check_strains",
-      "check_norm_gap", "check_control_gaps", "check_terms", "verify_errata"),
-  "作業用" = c("run_all", "run_rest", "run_analysis_stage",
+      "check_norm_gap", "check_control_gaps", "check_terms", "check_coverage",
+      "verify_errata"),
+  "作業用" = c("run_all", "run_rest", "run_analysis_stage", "make_numbers",
       "setup_logging", "make_job", "patch_selection",
       "fix_geneside", "make_readme", "convert_xls"))
 
@@ -185,6 +186,10 @@ NUMS <- '
 | 対照ごとの再現割合（プール 5.7 / 連結性 6.5 / ノルム 5.1 / 経路 62.8%） | `check_control_gaps.R` | `check_control_gaps.csv` |
 | 戦略の遺伝子のノルム比 1.13（成分 2-3）/ 1.11（全階数） | `norm_summary.R` | `norm_summary.csv` |
 | 用語集 §7B に照らした本文の点検 | `check_terms.R` | `check_terms.csv` |
+| 照合のない数値の洗い出し | `check_coverage.R` | `check_coverage.csv` |
+| 取得順が近い対の cos +0.122 対 +0.020（p = 6e−4）、戦略は固まっていない（分位 0.688、28.4%） | `confound_controls.R` | `confound_pairs.csv` |
+| 生育量を揃えた集合 0.480 / 0.466 | `confound_controls.R` | `confound_controls.csv` |
+| 本文が使う数値のマクロ生成 | `make_numbers.R` | `numbers.tex` |
 | 群内 cos と低下量に相関なし（rho = −0.08、p = 0.7） | `collapse_by_group.R` | `collapse_by_group.csv` |
 | 畳んだうえでの戦略 対 経路（0.843 対 0.757、p = 0.15） | `pathway_collapsed.R` | `pathway_collapsed.csv` |
 | 打ち切りの差の差（+0.102、p = 1.8e−8） | `truncation_interaction.R` | `truncation_interaction.csv` |

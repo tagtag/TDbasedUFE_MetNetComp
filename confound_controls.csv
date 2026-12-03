@@ -1,0 +1,5 @@
+stage,property,med_pctile,frac_tighter,p,clustered,space,med_control
+1,取得順,0.688,0.283597883597884,1,FALSE,,
+1,染色体上の位置,0.642,0.300529100529101,1,FALSE,,
+2,生育量,,,,,c23,0.4795
+2,生育量,,,,,full,0.466

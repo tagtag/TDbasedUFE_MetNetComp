@@ -236,6 +236,9 @@ Rscript run_all.R             取得から全部（数時間）
 - **`norm_summary.R`** — 戦略の遺伝子のノルムが母集団よりどれだけ大きいか
   - 出力: `norm_summary.csv`
   - ログ: `logs/norm_summary_20261203_140533_5973167.log`
+- **`confound_controls.R`** — まとまりを作りうる交絡のうち、まだ潰していない 3 つを調べる
+  - 出力: `confound_controls.csv`
+  - ログ: `logs/confound_controls_20261203_160409_5973349.log`
 - **`pathway_collapsed.R`** — 戦略 vs 経路 — アイソザイムを畳んだうえで比べ直す
   - 出力: `pathway_collapsed.csv`
   - ログ: `logs/pathway_collapsed_20261130_171735_5968902.log`
@@ -278,6 +281,7 @@ Rscript run_all.R             取得から全部（数時間）
   - 出力: `check_control_gaps.csv`
   - ログ: `logs/check_control_gaps_20261203_124035.log`
 - **`check_terms.R`** — 用語集に照らして本文を点検する
+- **`check_coverage.R`** — 本文の数値のうち、照合のないものを列挙する
 - **`verify_errata.R`** — 報告書に書いた数値の出典確認 (report_errata.md 節 B)
   - 出力: `verify_errata.txt`
   - ログ: `logs/verify_errata_20261102_185922.log`
@@ -289,6 +293,8 @@ Rscript run_all.R             取得から全部（数時間）
   - ログ: `logs/run_rest_20261130_163525_5968861.log`
 - **`run_analysis_stage.R`** — run_all.R の analysis 段階を呼ぶだけのラッパ。
   - ログ: `logs/run_analysis_stage_20261130_151912_5968745.log`
+- **`make_numbers.R`** — 本文が使う数値を CSV から読み、numbers.tex を生成する
+  - 出力: `numbers.tex`
 - **`setup_logging.R`** — ログを上書きしない仕組みを入れる(ログインノードで一度だけ実行)
 - **`make_job.R`** — 既存のジョブスクリプト一式を雛形にして、別の R スクリプト用の一式を作る
 - **`patch_selection.R`** — 戦略選択ブロックを宣言どおりの設計に戻す
@@ -330,6 +336,10 @@ Rscript run_all.R             取得から全部（数時間）
 | 対照ごとの再現割合（プール 5.7 / 連結性 6.5 / ノルム 5.1 / 経路 62.8%） | `check_control_gaps.R` | `check_control_gaps.csv` |
 | 戦略の遺伝子のノルム比 1.13（成分 2-3）/ 1.11（全階数） | `norm_summary.R` | `norm_summary.csv` |
 | 用語集 §7B に照らした本文の点検 | `check_terms.R` | `check_terms.csv` |
+| 照合のない数値の洗い出し | `check_coverage.R` | `check_coverage.csv` |
+| 取得順が近い対の cos +0.122 対 +0.020（p = 6e−4）、戦略は固まっていない（分位 0.688、28.4%） | `confound_controls.R` | `confound_pairs.csv` |
+| 生育量を揃えた集合 0.480 / 0.466 | `confound_controls.R` | `confound_controls.csv` |
+| 本文が使う数値のマクロ生成 | `make_numbers.R` | `numbers.tex` |
 | 群内 cos と低下量に相関なし（rho = −0.08、p = 0.7） | `collapse_by_group.R` | `collapse_by_group.csv` |
 | 畳んだうえでの戦略 対 経路（0.843 対 0.757、p = 0.15） | `pathway_collapsed.R` | `pathway_collapsed.csv` |
 | 打ち切りの差の差（+0.102、p = 1.8e−8） | `truncation_interaction.R` | `truncation_interaction.csv` |

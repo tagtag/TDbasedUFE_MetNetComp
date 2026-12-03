@@ -215,20 +215,17 @@ claim("経路", "0.792", 0.792,
       rd("fig3_coherence.csv", function(D) D[label == "annotated pathways", med]), 3)
 claim("ノルム対照（全階数）", "0.426", 0.426,
       rd("norm_matched.csv", function(D) median(D[space == "full", pct_norm_set])), 3)
-## 形 B（帰無を取り替える形）。他の対照と並べてはいけない量だが、本文が
-## 「帰無にノルムを持たせても戦略はなお高い」と書くので照合しておく。
-claim("ノルム帰無で測った戦略 c23", "0.940", 0.940,
-      rd("norm_matched.csv", function(D) median(D[space == "c23", pct_norm])), 3)
-claim("ノルム帰無で測った戦略 full", "0.930", 0.930,
-      rd("norm_matched.csv", function(D) median(D[space == "full", pct_norm])), 3)
-claim("ノルム帰無で 0.5 超 c23", "91%", 0.91,
-      rd("norm_matched.csv", function(D) mean(D[space == "c23", pct_norm] > 0.5)), 2)
-claim("ノルム帰無で 0.5 超 full", "89%", 0.89,
-      rd("norm_matched.csv", function(D) mean(D[space == "full", pct_norm] > 0.5)), 2)
+## 形 B（帰無を取り替える形）は本文から削除した。冗長であり、形 A の
+## 0.523 と対比較 789/945 で同じことが言えるため。pct_norm 列は記録として
+## 残してあるが、本文が引用しないので照合の対象にしない。
 claim("ノルム比 c23", "1.13", 1.13,
       rd("norm_summary.csv", function(D) D[space == "c23", ratio]), 2)
 claim("ノルム比 full", "1.11", 1.11,
       rd("norm_summary.csv", function(D) D[space == "full", ratio]), 2)
+claim("ノルム比の p c23", "0.010", 0.010,
+      rd("norm_summary.csv", function(D) D[space == "c23", p_wilcox]), 3)
+claim("ノルム比の p full", "0.0026", 0.0026,
+      rd("norm_summary.csv", function(D) D[space == "full", p_wilcox]), 4)
 claim("プール対照（全階数）", "0.534", 0.534,
       rd("connectivity_control.csv", function(D) median(D[space == "full", pct_pool])), 3)
 claim("連結性対照（全階数）", "0.517", 0.517,
@@ -330,6 +327,34 @@ claim("説明割合 プール full", "8.4%", 0.084, gap("full", "プール"), 3)
 claim("説明割合 連結性 full", "4.3%", 0.043, gap("full", "連結性"), 3)
 claim("説明割合 ノルム c23", "5.1%", 0.051, gap("c23", "ノルム"), 3)
 claim("説明割合 ノルム full", "-18.3%", -0.183, gap("full", "ノルム"), 3)
+
+###############################################################################
+## 7b. 交絡の対照（取得順・染色体上の位置・生育量）
+##   threats.md の #9 #10 #11。2026-12-03 に追加した。
+###############################################################################
+say("\n===== 交絡の対照 =====\n")
+cf <- function(stg, key, col, sp = NA_character_) rd("confound_controls.csv",
+  function(D) if (is.na(sp)) D[stage == stg & grepl(key, property), get(col)]
+              else D[stage == stg & grepl(key, property) & space == sp, get(col)])
+zp <- function(key, col) rd("confound_pairs.csv",
+  function(D) D[grepl(key, property) & space == "c23", get(col)])
+
+claim("生育量対照", "0.480", 0.480, cf(2, "生育量", "med_control", "c23"), 3)
+claim("生育量対照（全階数）", "0.466", 0.466, cf(2, "生育量", "med_control", "full"), 3)
+claim("取得順 集合内距離の分位", "0.688", 0.688, cf(1, "取得順", "med_pctile"), 3)
+claim("座位 集合内距離の分位", "0.642", 0.642, cf(1, "染色体", "med_pctile"), 3)
+claim("取得順 固まっている割合", "28.4%", 0.284, cf(1, "取得順", "frac_tighter"), 3)
+claim("座位 固まっている割合", "30.1%", 0.301, cf(1, "染色体", "frac_tighter"), 3)
+claim("取得順 近い対の cos", "0.122", 0.122, zp("取得順", "med_near"), 3)
+claim("取得順 残りの対の cos", "0.020", 0.020, zp("取得順", "med_far"), 3)
+claim("取得順 近い対の p", "0.0006", 0.0006, zp("取得順", "p_near"), 4)
+claim("座位 近い対の cos", "0.078", 0.078, zp("染色体", "med_near"), 3)
+claim("座位 残りの対の cos", "0.018", 0.018, zp("染色体", "med_far"), 3)
+claim("座位 近い対の p", "0.10", 0.10, zp("染色体", "p_near"), 2)
+claim("取得順 rho", "0.001", 0.001, zp("取得順", "rho"), 3)
+claim("座位 rho", "-0.007", -0.007, zp("染色体", "rho"), 3)
+claim("取得順 rho の p", "0.62", 0.62, zp("取得順", "p_rho"), 2)
+claim("座位 rho の p", "0.0012", 0.0012, zp("染色体", "p_rho"), 4)
 
 say("\n===== 第一段階 =====\n")
 claim("独立な標的", "166", 166,
