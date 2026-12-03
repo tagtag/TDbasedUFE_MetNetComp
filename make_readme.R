@@ -44,7 +44,8 @@ PHASE <- list(
       "pathway_collapsed", "truncation_interaction"),
   "図" = c("fig1_overview", "fig2_stage1", "fig3_coherence", "fig4_rank",
       "biplot_core"),
-  "点検" = c("check_universe", "check_numbers", "check_strains", "verify_errata"),
+  "点検" = c("check_universe", "check_numbers", "check_strains",
+      "check_norm_gap", "verify_errata"),
   "作業用" = c("run_all", "run_rest", "run_analysis_stage",
       "setup_logging", "make_job", "patch_selection",
       "fix_geneside", "make_readme", "convert_xls"))
@@ -179,6 +180,7 @@ NUMS <- '
 | 母集団 1,338 株 / 異なる遺伝子 1,333 / iML1515 1,516 遺伝子 | `check_universe.R` | 標準出力 |
 | 本文の数 47 項目の突き合わせ | `check_numbers.R` | `check_numbers.csv` |
 | 株の数 3 通り（生 3,810 / z 値 3,807 / テンソル 3,784）の出どころ | `check_strains.R` | 標準出力 |
+| ノルム対照が隔たりの 94.6% を説明、対ごとの差 +0.0105（p < 2e−16） | `check_norm_gap.R` | `check_norm_gap.csv` |
 | 群内 cos と低下量に相関なし（rho = −0.08、p = 0.7） | `collapse_by_group.R` | `collapse_by_group.csv` |
 | 畳んだうえでの戦略 対 経路（0.843 対 0.757、p = 0.15） | `pathway_collapsed.R` | `pathway_collapsed.csv` |
 | 打ち切りの差の差（+0.102、p = 1.8e−8） | `truncation_interaction.R` | `truncation_interaction.csv` |

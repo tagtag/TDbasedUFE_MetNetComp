@@ -279,6 +279,15 @@ tryCatch({
 ###############################################################################
 ## 7. 第一段階と図 5
 ###############################################################################
+claim("ノルムで説明される割合", "94.6%", 0.946,
+      rd("check_norm_gap.csv", function(D) D[space == "c23", share_explained]), 3)
+claim("対ごとの差の中央値", "+0.0105", 0.0105,
+      rd("check_norm_gap.csv", function(D) D[space == "c23", med_diff]), 4)
+claim("戦略が上回る割合", "69.4%", 0.694,
+      rd("check_norm_gap.csv", function(D) D[space == "c23", frac_above]), 3)
+claim("全階数で上回る割合", "24.7%", 0.247,
+      rd("check_norm_gap.csv", function(D) D[space == "full", frac_above]), 3)
+
 say("\n===== 第一段階 =====\n")
 claim("独立な標的", "166", 166,
       rd("FINAL_target_level.csv", function(D) nrow(D)))
