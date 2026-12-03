@@ -108,6 +108,36 @@ claim("その割合", "0.922", 0.922,
       function() length(intersect(gc_all, measured_b)) / length(gc_all), 3)
 
 ###############################################################################
+## 2b. 測定データ側の流れ（論文の表 2 用）
+###############################################################################
+say("\n===== 株の数（3 通りあるので別々に照合する） =====\n")
+claim("テンソルの K", "3,784 strains in the tensor", 3784, function() length(strain))
+claim("生データの株", "3,810 strains in the raw files", 3810, function() {
+  if (!file.exists("fuhrer_tensor_index.rds"))
+    stop("fuhrer_tensor_index.rds がありません")
+  length(readRDS("fuhrer_tensor_index.rds")$strain_name) })
+claim("生データのサンプル", "15,540 samples", 15540, function() {
+  if (!file.exists("fuhrer_tensor_index.rds"))
+    stop("fuhrer_tensor_index.rds がありません")
+  sum(readRDS("fuhrer_tensor_index.rds")$strain_nrep) })
+say("  z 値の N = 3,807 は fuhrer_cache.rds を読む必要があるため\n")
+say("  check_strains.R で確かめる。\n")
+
+say("\n===== 測定データ側の流れ =====\n")
+n_strain  <- length(strain)
+n_mapped  <- sum(!is.na(s2b))
+n_in_mod  <- sum(!is.na(s2b) & (s2b %in% all_b))
+n_annot   <- length(univ)
+say("  Keio で測定された株                     %5d\n", n_strain)
+say("  株名が b 番号に解決できる               %5d\n", n_mapped)
+say("  その遺伝子が iML1515 に載っている        %5d\n", n_in_mod)
+say("  その遺伝子に部分系の注釈がある（母集団） %5d\n", n_annot)
+say("  母集団に現れる異なる遺伝子              %5d\n", length(unique(s2b[univ])))
+RES[[length(RES) + 1L]] <- data.table(id = "測定側の流れ",
+  text = sprintf("%d -> %d -> %d -> %d", n_strain, n_mapped, n_in_mod, n_annot),
+  stated = "-", recomputed = "-", verdict = "参考")
+
+###############################################################################
 ## 3. 遺伝子側の集合（isozyme_alignment.R と同じ手順）
 ###############################################################################
 say("\n===== 遺伝子側の集合 =====\n")
@@ -245,7 +275,7 @@ R <- rbindlist(RES)
 fwrite(R, "check_numbers.csv")
 say("\n===== まとめ =====\n")
 print(table(R$verdict))
-bad <- R[verdict != "一致"]
+bad <- R[!(verdict %in% c("一致", "参考"))]
 if (nrow(bad)) { say("\n一致しなかった項目:\n")
   for (i in seq_len(nrow(bad)))
     say("  %-26s 論文 %-10s 再計算 %-10s %s\n",
