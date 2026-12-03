@@ -90,7 +90,7 @@ Rscript run_all.R             取得から全部（数時間）
 ### データの性質
 
 - **`replicate_structure.R`** — 4 本の反復は対等か、それとも 2x2 か
-  - ログ: `logs/replicate_structure_20261130_151913.log`
+  - ログ: `logs/replicate_structure_20261203_164757_5973430.log`
 - **`pair_origin.R`** — 反復 1,2 と 3,4 を分けているものは何か
   - ログ: `logs/pair_origin_20261130_151931.log`
 - **`ion_quality.R`** — イオンごとの品質を全数で出す
@@ -239,6 +239,10 @@ Rscript run_all.R             取得から全部（数時間）
 - **`confound_controls.R`** — まとまりを作りうる交絡のうち、まだ潰していない 3 つを調べる
   - 出力: `confound_controls.csv`
   - ログ: `logs/confound_controls_20261203_160409_5973349.log`
+- **`ion_collapse.R`** — イオンの重複がまとまりを作っていないか（threats.md の #12）
+  - ログ: `logs/ion_collapse_20261203_162554_5973401.log`
+- **`ion_collapse_merge.R`** — ion_collapse_*.csv を 1 本にまとめる
+  - 出力: `ion_collapse.csv`
 - **`pathway_collapsed.R`** — 戦略 vs 経路 — アイソザイムを畳んだうえで比べ直す
   - 出力: `pathway_collapsed.csv`
   - ログ: `logs/pathway_collapsed_20261130_171735_5968902.log`
@@ -307,7 +311,7 @@ Rscript run_all.R             取得から全部（数時間）
 | 数値 | スクリプト | 出力 |
 | --- | --- | --- |
 | 戦略 26,792 件・443 標的、区画別 `_c` 20,967 / `_p` 3,998 / `_e` 1,827 | `00_download.R` | `metnetcomp/iML1515_all_minimal_strategies.csv` |
-| 反復の 2x2 構造（対内 +0.518 / +0.757、交差 −0.759 / −0.878、最良分割 92.7% / 98.6%） | `replicate_structure.R` | ログ |
+| 反復の 2x2 構造（対内 +0.518 / +0.757、交差 −0.759 / −0.878、最良分割 92.7% / 98.6%） | `replicate_structure.R` | `replicate_structure.csv` |
 | 対効果は技術的（pos と neg の相関 −0.012、同符号率 51.3% / 50.9%） | `pair_origin.R` | ログ |
 | 反復間信頼性の中央値 0.233 / 0.388 | `ion_quality.R` | `ion_quality_{pos,neg}.csv` |
 | 第一段階：166 標的中 p<0.05 が 14（期待 8.3）、BH 後 q<0.1 は 0 件、最小 q = 0.302。クラスタレベルで `succ_c` のみ q = 0.082 | `analysis_final.R` | `FINAL_{target,cluster}_level.csv` |
@@ -339,6 +343,7 @@ Rscript run_all.R             取得から全部（数時間）
 | 照合のない数値の洗い出し | `check_coverage.R` | `check_coverage.csv` |
 | 取得順が近い対の cos +0.122 対 +0.020（p = 6e−4）、戦略は固まっていない（分位 0.688、28.4%） | `confound_controls.R` | `confound_pairs.csv` |
 | 生育量を揃えた集合 0.480 / 0.466 | `confound_controls.R` | `confound_controls.csv` |
+| 相関 0.9 以上のイオンを畳むと 0.965 → 0.907。同数を無作為に落とすより 0.059 余計に下がる（96 回中 90 回、ブートストラップ区間は 0 を含まない） | `ion_collapse.R` → `ion_collapse_merge.R` | `ion_collapse.csv` |
 | 本文が使う数値のマクロ生成 | `make_numbers.R` | `numbers.tex` |
 | 群内 cos と低下量に相関なし（rho = −0.08、p = 0.7） | `collapse_by_group.R` | `collapse_by_group.csv` |
 | 畳んだうえでの戦略 対 経路（0.843 対 0.757、p = 0.15） | `pathway_collapsed.R` | `pathway_collapsed.csv` |

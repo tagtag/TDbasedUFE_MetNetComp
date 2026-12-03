@@ -21,6 +21,10 @@ SUB <- 2000L      # 相関の推定に使うイオン数(全部は要らない)
 
 pairs6 <- list(c(1,2), c(3,4), c(1,3), c(1,4), c(2,3), c(2,4))
 
+## 本文（方法節）が引用する量を CSV にも残す。ログに出すだけだと、
+## 転記が正しいかを機械で照合できない（norm_summary.R と同じ理由）。
+OUT <- list()
+
 analyse <- function(tag) {
   D  <- readRDS(sprintf("tensor_%s.rds", tag))
   TT <- D$T; NI <- dim(TT)[1]; NS <- dim(TT)[3]
@@ -35,9 +39,11 @@ analyse <- function(tag) {
   A <- sweep(TT, 1, prof, "-")
   cat("\n----- (a) イオン平均プロファイルを抜いた残差の対相関 -----\n")
   cat("   (株間の違いを含む。対等なら全対がほぼ同じ値になるはず)\n")
-  for (p in pairs6)
-    cat(sprintf("  cor(rep%d, rep%d) = %+.4f\n", p[1], p[2],
-                cor(as.vector(A[, p[1], ]), as.vector(A[, p[2], ]))))
+  ca <- numeric(length(pairs6))
+  for (k in seq_along(pairs6)) {
+    p <- pairs6[[k]]
+    ca[k] <- cor(as.vector(A[, p[1], ]), as.vector(A[, p[2], ]))
+    cat(sprintf("  cor(rep%d, rep%d) = %+.4f\n", p[1], p[2], ca[k])) }
   rm(A); gc(verbose = FALSE)
 
   ## --- (b) 株内残差 = 反復構造だけを見る ----------------------------------
@@ -91,10 +97,27 @@ analyse <- function(tag) {
   print(tb)
   cat(sprintf("  最頻の分割が %.1f%% の株で最大 (対等なら 33%%)\n",
               100*max(tb)/NS))
+
+  OUT[[length(OUT)+1L]] <<- data.frame(
+    tag = tag, n_ions = nb, n_strains = NS,
+    ## (a) イオン平均を抜いた残差。本文は対内の 1-2 と 3-4 の値を引く。
+    cor_a_12 = ca[1], cor_a_34 = ca[2],
+    cor_a_cross = mean(ca[3:6]),
+    ## (b) 株内残差。対内と交差、およびその差。
+    cor_b_within = within_pair, cor_b_cross = cross,
+    cor_b_diff = within_pair - cross,
+    ## 株ごとの最頻分割が最大になる割合。
+    best_split = names(tb)[which.max(tb)], best_frac = max(tb)/NS,
+    stringsAsFactors = FALSE)
   rm(R); gc(verbose = FALSE)
 }
 
 for (tg in c("pos", "neg")) analyse(tg)
+
+RS <- do.call(rbind, OUT)
+write.csv(RS, "replicate_structure.csv", row.names = FALSE)
+cat("\nreplicate_structure.csv を書きました。\n")
+print(RS)
 
 cat("\n判定の目安:\n")
 cat("  対内と交差の差 > 0.05、かつ株ごとの最頻分割が 50%% を超えるなら、\n")

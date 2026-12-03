@@ -100,6 +100,46 @@ def("rhoPosP",     zp("染色体", "p_rho"), 4)
 def("rhoRun",      zp("取得順", "rho"))
 def("rhoPos",      zp("染色体", "rho"))
 
+cat("== 複製の 2x2 構造（方法節）==\n")
+RP <- rd("replicate_structure.csv")
+rp <- function(tg, col) RP[tag == tg, get(col)]
+def("repPosWithin", rp("pos", "cor_b_within"))
+def("repNegWithin", rp("neg", "cor_b_within"))
+def("repPosCross",  rp("pos", "cor_b_cross"))
+def("repNegCross",  rp("neg", "cor_b_cross"))
+def("repPosFrac",   rp("pos", "best_frac"), 1, "pct")
+def("repNegFrac",   rp("neg", "best_frac"), 1, "pct")
+
+cat("== イオンの信頼性（序論）==\n")
+## 株平均の分散のうち生物学的な割合。中央値と、中央 90% の範囲。
+## 本文は以前これを「最小から最大」と書いていたが、実際は 5% 点と 95% 点
+## である（最小は 0、最大は pos 0.79 / neg 0.94）。説明を直した。
+relq <- function(tag, q) {
+  r <- rd(sprintf("ion_quality_%s.csv", tag))$reliability
+  unname(quantile(r[is.finite(r)], q)) }
+def("ionRelPos",   relq("pos", 0.50), 3)
+def("ionRelPosLo", relq("pos", 0.05), 2)
+def("ionRelPosHi", relq("pos", 0.95), 2)
+def("ionRelNeg",   relq("neg", 0.50), 3)
+def("ionRelNegLo", relq("neg", 0.05), 2)
+def("ionRelNegHi", relq("neg", 0.95), 2)
+
+cat("== イオンの重複 ==\n")
+IC <- rd("ion_collapse.csv")
+ic <- function(t, sp, col) IC[abs(thr - t) < 1e-9 & space == sp, get(col)]
+el <- g3("deletion strategies") - 0.5          # 0.500 からの隔たり
+def("ionKeep",     ic(0.9, "c23", "n_ions"), 0, "int")
+def("ionKeepLo",   ic(0.7, "c23", "n_ions"), 0, "int")
+def("ionColl",     ic(0.9, "c23", "med_collapsed"))
+def("ionRand",     ic(0.9, "c23", "med_random"))
+def("ionNet",      ic(0.9, "c23", "net"))
+def("ionNetLo",    ic(0.9, "c23", "boot_lo"))
+def("ionNetHi",    ic(0.9, "c23", "boot_hi"))
+def("ionNeg",      ic(0.9, "c23", "n_neg"), 0, "int")
+def("ionNetLow",   ic(0.7, "c23", "net"))
+def("shareIon",    -ic(0.9, "c23", "net") / el, 1, "pct")
+def("shareIonLow", -ic(0.7, "c23", "net") / el, 1, "pct")
+
 cat("== ノルム対照の内訳 ==\n")
 NG <- rd("check_norm_gap.csv"); NS <- rd("norm_summary.csv")
 def("normPairs",     NG[space == "c23",  frac_above * n_sets], 0, "int")

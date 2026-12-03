@@ -356,6 +356,73 @@ claim("座位 rho", "-0.007", -0.007, zp("染色体", "rho"), 3)
 claim("取得順 rho の p", "0.62", 0.62, zp("取得順", "p_rho"), 2)
 claim("座位 rho の p", "0.0012", 0.0012, zp("染色体", "p_rho"), 4)
 
+###############################################################################
+## 7c. CSV はあるが照合していなかった量
+##   coherence_same_ground.csv（まとまりの一次出典）
+##   ion_quality_pos/neg.csv（イオンの信頼性。序論）
+##   angles.csv（平均方向と平均合成長。結果節）
+###############################################################################
+say("\n===== まとまりの一次出典（全階数）=====\n")
+## coherence_same_ground.R は別の種で自分の帰無を引くので、
+## pathway_collapsed.R が出す 0.906 とは引き直しのぶんだけずれる。
+## 一致を求めるのではなく、ずれが小さいことを確かめる。
+## 差そのものは引き直すたびに変わるので、特定の値を照合するのは脆い。
+## 小数 2 桁に丸めて 0.00、つまり差が 0.005 未満であることを確かめる。
+claim("独立計算どうしの差（全階数、2 桁）", "0.00", 0.00,
+      function() abs(median(fread("coherence_same_ground.csv")[kind == "strategy", pctile]) -
+                     fread("pathway_collapsed.csv")[rank == "full", strat_base]), 2)
+claim("戦略の数（一次出典）", "945", 945,
+      rd("coherence_same_ground.csv", function(D) nrow(D[kind == "strategy"])))
+claim("経路の数（一次出典）", "28", 28,
+      rd("coherence_same_ground.csv", function(D) nrow(D[kind == "pathway"])))
+
+say("\n===== 複製の 2x2 構造 =====\n")
+rpc <- function(tg, col) rd("replicate_structure.csv",
+  function(D) D[tag == tg, get(col)])
+claim("対内相関 pos", "0.518", 0.518, rpc("pos", "cor_b_within"), 3)
+claim("対内相関 neg", "0.757", 0.757, rpc("neg", "cor_b_within"), 3)
+claim("交差相関 pos", "-0.759", -0.759, rpc("pos", "cor_b_cross"), 3)
+claim("交差相関 neg", "-0.878", -0.878, rpc("neg", "cor_b_cross"), 3)
+claim("12|34 が最大の株の割合 pos", "92.7%", 0.927, rpc("pos", "best_frac"), 3)
+claim("12|34 が最大の株の割合 neg", "98.6%", 0.986, rpc("neg", "best_frac"), 3)
+
+say("\n===== イオンの信頼性 =====\n")
+rel <- function(tag, f) rd(sprintf("ion_quality_%s.csv", tag),
+  function(D) f(D$reliability[is.finite(D$reliability)]))
+claim("pos 信頼性の中央値", "0.233", 0.233, rel("pos", median), 3)
+claim("neg 信頼性の中央値", "0.388", 0.388, rel("neg", median), 3)
+## 本文は中央 90% の範囲を引用する。最小・最大ではない（最小は 0）。
+qrel <- function(tag, q) rd(sprintf("ion_quality_%s.csv", tag),
+  function(D) { r <- D$reliability[is.finite(D$reliability)]
+                unname(quantile(r, q)) })
+claim("pos 信頼性の 5% 点", "0.06", 0.06, qrel("pos", 0.05), 2)
+claim("pos 信頼性の 95% 点", "0.60", 0.60, qrel("pos", 0.95), 2)
+claim("neg 信頼性の 5% 点", "0.07", 0.07, qrel("neg", 0.05), 2)
+claim("neg 信頼性の 95% 点", "0.74", 0.74, qrel("neg", 0.95), 2)
+claim("イオン数 pos", "4,365", 4365,
+      rd("ion_quality_pos.csv", function(D) nrow(D)))
+claim("イオン数 neg", "3,169", 3169,
+      rd("ion_quality_neg.csv", function(D) nrow(D)))
+
+say("\n===== 角度（平均方向と平均合成長）=====\n")
+## 平均方向は角度の円周平均、R は平均合成長。度で扱う。
+ang <- function(k, what) rd("angles.csv", function(D) {
+  a <- D[kind == k, angle] * pi/180
+  cx <- mean(cos(a)); sy <- mean(sin(a))
+  switch(what,
+    dir = { d <- atan2(sy, cx) * 180/pi; if (d < 0) d + 360 else d },
+    R   = sqrt(cx^2 + sy^2),
+    n   = length(a)) })
+claim("戦略の平均方向", "310", 310, ang("strategy", "dir"), 0)
+claim("標的の平均方向", "232", 232, ang("target", "dir"), 0)
+claim("非標的の平均方向", "217", 217, ang("metabolite", "dir"), 0)
+claim("戦略の R", "0.74", 0.74, ang("strategy", "R"), 2)
+claim("標的の R", "0.76", 0.76, ang("target", "R"), 2)
+claim("非標的の R", "0.63", 0.63, ang("metabolite", "R"), 2)
+claim("戦略の数（角度）", "1,153", 1153, ang("strategy", "n"))
+claim("標的の数（角度）", "111", 111, ang("target", "n"))
+claim("非標的の数（角度）", "808", 808, ang("metabolite", "n"))
+
 say("\n===== 第一段階 =====\n")
 claim("独立な標的", "166", 166,
       rd("FINAL_target_level.csv", function(D) nrow(D)))

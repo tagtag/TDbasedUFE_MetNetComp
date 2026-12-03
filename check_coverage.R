@@ -51,7 +51,13 @@ stated <- sub('"$', "", stated)
 norm <- function(x) {
   x <- gsub(",", "", x); x <- gsub("%", "", x)
   x <- sub("^[+-]", "", x); sub("\\.$", "", x) }
-COV <- unique(norm(stated))
+## 照合側の文字列は "28 pathways" や "26,792 strategies" のように語を含む
+## ことがある。文字列全体ではなく、含まれる数値の字句をすべて取り出す。
+tok <- function(x) {
+  x <- gsub(",", "", x)
+  m <- gregexpr("[0-9][0-9]*(\\.[0-9]+)?", x)
+  unlist(regmatches(x, m)) }
+COV <- unique(c(norm(stated), unlist(lapply(stated, tok))))
 say("check_numbers.R の照合 %d 件（相異なる値 %d 種）\n", length(stated), length(COV))
 
 OUT <- list()
