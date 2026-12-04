@@ -184,6 +184,13 @@ MetNetComp が `alternativeGenes` ファイルで与える置き換え候補。
 
 ---
 
+### 3.6 信頼性 / reliability 〔本研究〕〔2026-12-04 追加〕
+
+イオンごとに、log2 強度で、株平均の分散 s²_b と、株内の 4 反復の分散を株で
+プールした s²_w から (s²_b − s²_w/4)/s²_b を求め、0〜1 に丸めたもの。
+株平均の分散のうち、反復のばらつきでは説明できない割合。実装は `ion_quality.R`。
+方法節 Metabolome Data で定義する。
+
 ## 4. テンソル分解
 
 ### 4.1 3階テンソル 〔既存〕
@@ -557,6 +564,7 @@ iML1515 の subsystem 注釈から作った遺伝子集合。5 遺伝子以上�
 \bcore units?\b	\\emph\{core units?\}	5A.2
 \badditive part\b	\\emph\{additive part\}	5A.4
 \bnorm-matched\b	\\emph\{norm-matched\}	5A.5
+\breliability\b	\\emph\{reliability\}	3.6
 ```
 
 ### 7E 英語の辞書にないが使ってよい語（`check_words.R` が読む）〔2026-12-04 追加〕
