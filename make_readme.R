@@ -35,7 +35,7 @@ PHASE <- list(
   "成分の同定" = c("component_readout", "component_readout2", "component_sanity",
       "component_2_3"),
   "標的の位置" = c("interaction_test", "angles", "controllability",
-      "controllability_angle", "controllability_test", "consume_hypothesis",
+      "controllability_angle", "controllability_test", "points_table", "consume_hypothesis",
       "target_direction", "target_shortlist"),
   "等価遺伝子・複合体・アイソザイム" = c("isozyme_census", "fetch_alternatives",
       "verify_alt_semantics", "core_as_complex", "swap_representative",
@@ -173,9 +173,10 @@ NUMS <- '
 | 中核 13 遺伝子 | `core_genes.R` | `core_genes.csv` |
 | 中核 / 固有 / 全体 = 0.920 / 0.701 / 0.965 | `core_vs_specific.R` | `core_vs_specific.csv` |
 | 第 3 成分 = de novo ピリミジン合成 | `component_2_3.R` | `component_2_3_ions.csv` |
-| 標的は戦略の向く方向に偏る（80.0 度 対 95.9 度、オッズ比 1.83、p = 0.0038） | `controllability_angle.R` | `controllability_angle_dedup.csv` |
+| 標的は戦略の向く方向に偏る（78.6 度 対 97.1 度、オッズ比 1.99、p = 0.0055） | `controllability_angle.R` | `controllability_angle_dedup.csv` |
+| 代謝物から点へ（細胞質 1,071 → KEGG 755 → イオン 485 → 点 371 = 標的 104 + 非標的 202 + 除外 65） | `points_table.R` | `points_table.csv` |
 | 個別特異性は検出されない（すべて null） | `interaction_test.R` | `interaction_test.csv` |
-| 等価遺伝子は AND 群（22 群中 OR 群 0 件、同一群から 2 つ以上を含む戦略 0 件） | `verify_alt_semantics.R` | `alt_semantics.csv` |
+| 等価遺伝子の群（22 群中、単独で止める群 19、複合体どうしの OR 3、同一群から 2 つ以上を含む戦略 0 件） | `verify_alt_semantics.R` | `alt_semantics.csv` |
 | 変種展開 26,792 → 295,438（11.03 倍） | `fetch_alternatives.R` | `alternatives.csv`, `expansion.csv` |
 | 代表を差し替えても 0.956 → 0.924 | `swap_representative.R` | `swap_representative.csv` |
 | 差し替え先ごとの内訳（`nuoA` の逸脱） | `swap_by_gene.R` | `swap_by_gene.csv` |
@@ -183,7 +184,7 @@ NUMS <- '
 | アイソザイム群内の対の cos +0.032（無作為な対 +0.029、p = 0.82） | `isozyme_alignment.R` | `isozyme_alignment.csv` |
 | 群ごとの群内 cos 中央値 −0.104（26 群、符号検定 p = 0.076） | `check_cos_within.R` | 標準出力 |
 | 母集団 1,338 株 / 異なる遺伝子 1,333 / iML1515 1,516 遺伝子 | `check_universe.R` | 標準出力 |
-| 本文の数 47 項目の突き合わせ | `check_numbers.R` | `check_numbers.csv` |
+| 本文の数値の突き合わせ（項目数と結果は `check_numbers.csv`） | `check_numbers.R` | `check_numbers.csv` |
 | 株の数 3 通り（生 3,810 / z 値 3,807 / テンソル 3,784）の出どころ | `check_strains.R` | 標準出力 |
 | ノルム一致集合 0.523（隔たりの 5.1%）、戦略が上回る対 789/945（p < 2e−16） | `check_norm_gap.R` | `check_norm_gap.csv` |
 | 対照ごとの再現割合（プール 5.7 / 連結性 6.5 / ノルム 5.1 / 経路 62.8%） | `check_control_gaps.R` | `check_control_gaps.csv` |

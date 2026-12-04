@@ -815,13 +815,13 @@ b2name <- setNames(gi$gene_name, gi$locus_tag)
 b_of   <- function(g) unname(name2b[g])
 frq1   <- function(b) mean(vapply(sb, function(v) b %in% v, TRUE))
 occ    <- function(gs) function() round(100 * max(vapply(b_of(gs), frq1, 0)))
-## 表 4 の出現率（単位の中の遺伝子の最大）
-claim("表 4 focA/focB",  "91%", 91, occ(c("focA", "focB")))
-claim("表 4 aceE",       "90%", 90, occ("aceE"))
-claim("表 4 L-セリンデアミナーゼ", "87%", 87, occ(c("sdaA", "sdaB", "tdcB", "tdcG", "tnaA")))
-claim("表 4 deoD/xapA",  "74%", 74, occ(c("deoD", "xapA")))
-claim("表 4 acs",        "65%", 65, occ("acs"))
-claim("表 4 amn",        "60%", 60, occ("amn"))
+## 中核単位の表の出現率（単位の中の遺伝子の最大）
+claim("中核単位の表 focA/focB",  "91%", 91, occ(c("focA", "focB")))
+claim("中核単位の表 aceE",       "90%", 90, occ("aceE"))
+claim("中核単位の表 L-セリンデアミナーゼ", "87%", 87, occ(c("sdaA", "sdaB", "tdcB", "tdcG", "tnaA")))
+claim("中核単位の表 deoD/xapA",  "74%", 74, occ(c("deoD", "xapA")))
+claim("中核単位の表 acs",        "65%", 65, occ("acs"))
+claim("中核単位の表 amn",        "60%", 60, occ("amn"))
 ## 「一緒に現れる」: 単位の遺伝子のどれかを含む集合の数と、全部を含む集合の数が同じであること
 n_any <- function(gs) function() { b <- b_of(gs)
   sum(vapply(sb, function(v) any(b %in% v), TRUE)) }
@@ -832,7 +832,7 @@ claim("focA か focB を含む集合", "861 strategies that contain either", 861
 claim("focA と focB を両方含む集合", "together in all 861", 861, n_all(c("focA", "focB")))
 claim("L-セリンデアミナーゼのどれかを含む集合", "all 820", 820, n_any(SDA))
 claim("L-セリンデアミナーゼの 5 遺伝子を全部含む集合", "together in all 820", 820, n_all(SDA))
-## deoD・xapA（表 4 の単位 5）は、いつも一緒には現れない（2026-12-04 に確認）。
+## deoD・xapA（中核単位の表の単位 5）は、いつも一緒には現れない（2026-12-04 に確認）。
 claim("deoD か xapA を含む集合", "640 of the 714", 714, n_any(c("deoD", "xapA")))
 claim("deoD と xapA を両方含む集合", "640 of the 714", 640, n_all(c("deoD", "xapA")))
 claim("半数以上の集合に現れる遺伝子", "13", 13, function() {
@@ -919,6 +919,13 @@ claim("標的の点（同じ行）", "104 targets", 104,
       logval("controllability_angle", "（標的 [0-9]+"), NA)
 claim("非標的の点（同じ行）", "202 non-targets", 202,
       logval("controllability_angle", "非標的 [0-9]+ / 除外"), NA)
+
+## 方法節の表（tab:points）の上の二段（points_table.R）
+ptab <- function(st) rd("points_table.csv", function(D) D[step == st, n])
+claim("iML1515 の細胞質の代謝物", "1,071", 1071, ptab("iML1515 の細胞質の代謝物"))
+claim("KEGG 番号がある細胞質の代謝物", "755", 755, ptab("KEGG 番号がある"))
+claim("イオンが注釈された細胞質の代謝物（表）", "485", 485, ptab("注釈されたイオンが一つ以上ある"))
+claim("点の数（表）", "371", 371, ptab("同じイオンの組をまとめた点"))
 
 ###############################################################################
 ## 8. まとめ
