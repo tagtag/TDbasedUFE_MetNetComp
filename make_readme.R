@@ -50,7 +50,7 @@ PHASE <- list(
   "点検" = c("check_universe", "check_numbers", "check_strains",
       "check_norm_gap", "check_control_gaps", "check_terms", "check_coverage",
       "check_figrefs", "check_methods", "check_selection", "check_methods_map",
-      "check_defs",
+      "check_defs", "check_words",
       "verify_errata"),
   "作業用" = c("run_all", "run_rest", "run_analysis_stage", "make_numbers",
       "relink_logs",
@@ -205,6 +205,7 @@ NUMS <- '
 | 照合のない数値の洗い出し | `check_coverage.R` | `check_coverage.csv` |
 | 用語集 §7B に照らした本文の点検 | `check_terms.R` | `check_terms.csv` |
 | 本研究で導入した語が初出で定義されているか（用語集 §7D） | `check_defs.R` | 標準出力 |
+| 英語の辞書にも用語集の一覧（§7E）にもない語の洗い出し | `check_words.R` | 標準出力 |
 | 使っている手法が方法節に定義されているか | `check_methods.R` | 標準出力 |
 | 図表とパネルが本文から参照されているか | `check_figrefs.R` | 標準出力 |
 | 各スクリプトが方法節どおりの戦略集合を使っているか | `check_selection.R` | 標準出力 |

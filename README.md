@@ -295,6 +295,7 @@ Rscript run_all.R             取得から全部（数時間）
 - **`check_selection.R`** — 論文の数値を出すスクリプトが、方法節どおりの戦略集合を使っているか
 - **`check_methods_map.R`** — 方法節の各単位に、実装の対応が書いてあるかを確かめる
 - **`check_defs.R`** — 本研究で導入した語が、初出で定義されているかを点検する（2026-12-04）
+- **`check_words.R`** — 英語の辞書にない語を本文から洗い出す（2026-12-04）
 - **`verify_errata.R`** — 報告書に書いた数値の出典確認 (report_errata.md 節 B)
   - 出力: `verify_errata.txt`
   - ログ: `logs/verify_errata_20261102_185922.log`
@@ -370,6 +371,7 @@ Rscript run_all.R             取得から全部（数時間）
 | 照合のない数値の洗い出し | `check_coverage.R` | `check_coverage.csv` |
 | 用語集 §7B に照らした本文の点検 | `check_terms.R` | `check_terms.csv` |
 | 本研究で導入した語が初出で定義されているか（用語集 §7D） | `check_defs.R` | 標準出力 |
+| 英語の辞書にも用語集の一覧（§7E）にもない語の洗い出し | `check_words.R` | 標準出力 |
 | 使っている手法が方法節に定義されているか | `check_methods.R` | 標準出力 |
 | 図表とパネルが本文から参照されているか | `check_figrefs.R` | 標準出力 |
 | 各スクリプトが方法節どおりの戦略集合を使っているか | `check_selection.R` | 標準出力 |

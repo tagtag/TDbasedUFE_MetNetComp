@@ -559,6 +559,62 @@ iML1515 の subsystem 注釈から作った遺伝子集合。5 遺伝子以上�
 \bnorm-matched\b	\\emph\{norm-matched\}	5A.5
 ```
 
+### 7E 英語の辞書にないが使ってよい語（`check_words.R` が読む）〔2026-12-04 追加〕
+
+`check_words.R` は本文の語を hunspell の en_US 辞書で引き、辞書にない語のうち
+ここに載っていないものを報告する。専門用語として標準の語、固有名、本研究の語だけを
+理由とともに載せる。**造語をここに載せて通してはならない。本文を直す。**
+書式は `語<TAB>認める理由`。
+
+```words
+# 生化学・微生物学の標準語
+metabolome	代謝物の総体。標準語
+cytosol	細胞質基質。標準語
+cytosolic	同上の形容詞
+periplasm	ペリプラズム。標準語
+periplasmic	同上の形容詞
+porin	外膜の孔タンパク質。標準語
+isozyme	アイソザイム。標準語（用語集 §2）
+isozymes	同上の複数
+cofactors	補因子。標準語
+centrifugation	遠心分離。標準語
+deaminase	脱アミノ酵素。標準語
+deamination	脱アミノ。標準語
+nucleosidase	ヌクレオシダーゼ。酵素名
+synthetase	合成酵素。酵素名
+murein	ペプチドグリカン。標準語
+polyamines	ポリアミン。標準語
+aspartate	アスパラギン酸。化合物名
+chorismate	コリスミ酸。化合物名
+anthranilate	アントラニル酸。化合物名
+prephenate	プレフェン酸。化合物名
+enterobactin	エンテロバクチン。化合物名
+menaquinone	メナキノン。化合物名
+ubiquinone	ユビキノン。化合物名
+orotate	オロト酸。化合物名
+dihydroorotate	ジヒドロオロト酸。化合物名
+carbamoyl	カルバモイル。化合物名の一部
+dicarboxylate	ジカルボン酸。化合物名の一部
+CoA	補酵素 A（acetyl-CoA）
+novo	de novo（ラテン語の定型句）
+Da	ダルトン（質量の単位）
+mDa	ミリダルトン
+# 統計・計算の標準語
+exponentiated	指数をとった。数学の標準語
+deduplication	重複除去。計算機の標準語
+namespace	名前空間。計算機の標準語
+# 固有名
+MetNetComp	田村のデータベース名
+Keio	Keio collection（単一遺伝子欠損株のコレクション）
+BiGG	BiGG Models（代謝モデルのデータベース）
+Wilcoxon	人名（検定の名）
+Benjamini	人名（多重検定の補正）
+Hochberg	人名（同上）
+Jaccard	人名（係数の名）
+McNemar	人名（検定の名）
+Schwarz	人名（Cauchy--Schwarz の不等式）
+```
+
 ## 8. 使わないと決めた語
 
 - **「制御する」「操作する」**：実験的介入を連想させる。本研究に介入はない。
