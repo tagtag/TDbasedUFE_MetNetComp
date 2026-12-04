@@ -8,7 +8,7 @@
 ##   ならないので、段落ごとに出どころへの参照（\ref、\cite）を求める。
 ##
 ## 仕組み:
-##   空行で段落に分け、注釈・節の見出し・図表の環境を除く。段落に数値
+##   空行で段落に分け（箇条書きは項目ごと）、注釈・節の見出し・図表の環境を除く。段落に数値
 ##   （数字、または numbers.tex で定義した数値の命令）があり、\ref も \cite も
 ##   なければ報告する。数字を数える前に、参照の名前（\ref{fig:...} など）と
 ##   遺伝子名（\gene{}）は消す。
@@ -31,9 +31,11 @@ bad <- 0L
 for (f in FILES) {
   L <- readLines(file.path(TEXDIR, f), warn = FALSE)
   L <- sub("(?<!\\\\)%.*$", "", L, perl = TRUE)
-  ## 空行で段落に分ける
+  ## 空行で段落に分ける。箇条書きは \\item ごとに一つの段落として扱う
+  ## （箇条書き全体を一段落にすると、どこか一項目の参照で全項目が通ってしまう）
   blank  <- !nzchar(trimws(L))
-  grp    <- cumsum(c(TRUE, blank[-length(blank)] & !blank[-1]))
+  item   <- grepl("^\\s*\\\\item\\b", L)
+  grp    <- cumsum(c(TRUE, blank[-length(blank)] & !blank[-1]) | item)
   for (g in unique(grp[!blank])) {
     ii <- which(grp == g & !blank); p <- paste(L[ii], collapse = " ")
     if (grepl("^\\s*\\\\(sub)*section|\\\\begin\\{(figure|table)", p)) next
