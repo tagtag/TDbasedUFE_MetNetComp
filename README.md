@@ -190,6 +190,9 @@ Rscript run_all.R             取得から全部（数時間）
 - **`points_table.R`** — 図 5 と角度の検定の「代謝物の点」が、iML1515 の代謝物からどう絞られるか（2026-12-04）
   - 出力: `points_table.csv`
   - ログ: `logs/points_table_20261204_090024.log`
+- **`points_chem.R`** — 標的の点と非標的の点は、イオンの性質で違うか（2026-12-04）
+  - 出力: `points_chem.csv`
+  - ログ: `logs/points_chem_20261204_102346.log`
 - **`consume_hypothesis.R`** — 当たる戦略は「標的を分解する酵素を潰す」戦略か
   - 出力: `consume_hypothesis.csv`
   - ログ: `logs/consume_hypothesis_20261019_155439_5194184.log`
@@ -296,6 +299,7 @@ Rscript run_all.R             取得から全部（数時間）
 - **`check_methods_map.R`** — 方法節の各単位に、実装の対応が書いてあるかを確かめる
 - **`check_defs.R`** — 本研究で導入した語が、初出で定義されているかを点検する（2026-12-04）
 - **`check_words.R`** — 英語の辞書にない語を本文から洗い出す（2026-12-04）
+- **`check_discref.R`** — 考察と序論の段落のうち、数値があるのに出どころへの参照がないものを洗い出す（2026-12-04）
 - **`verify_errata.R`** — 報告書に書いた数値の出典確認 (report_errata.md 節 B)
   - 出力: `verify_errata.txt`
   - ログ: `logs/verify_errata_20261102_185922.log`
@@ -347,6 +351,7 @@ Rscript run_all.R             取得から全部（数時間）
 | 成分 3 のイオンの読み取り | `component_2_3.R` | `component_2_3_ions.csv` |
 | 標的と非標的の向きの比較 | `controllability_angle.R`、`controllability_test.R` | `controllability_angle_dedup.csv` |
 | 代謝物から点への絞り込み（方法節の表） | `points_table.R` | `points_table.csv` |
+| 標的の点と非標的の点のイオンの性質の比較 | `points_chem.R` | `points_chem.csv` |
 | 戦略と標的の個別の対応（交互作用） | `interaction_test.R` | `interaction_test.csv` |
 | 等価遺伝子の群の判定 | `verify_alt_semantics.R` | `alt_semantics.csv` |
 | 等価遺伝子による変種の展開 | `fetch_alternatives.R` | `alternatives.csv`、`expansion.csv` |
@@ -372,6 +377,7 @@ Rscript run_all.R             取得から全部（数時間）
 | 用語集 §7B に照らした本文の点検 | `check_terms.R` | `check_terms.csv` |
 | 本研究で導入した語が初出で定義されているか（用語集 §7D） | `check_defs.R` | 標準出力 |
 | 英語の辞書にも用語集の一覧（§7E）にもない語の洗い出し | `check_words.R` | 標準出力 |
+| 序論と考察の段落のうち、数値があるのに出どころの参照がないものの洗い出し | `check_discref.R` | 標準出力 |
 | 使っている手法が方法節に定義されているか | `check_methods.R` | 標準出力 |
 | 図表とパネルが本文から参照されているか | `check_figrefs.R` | 標準出力 |
 | 各スクリプトが方法節どおりの戦略集合を使っているか | `check_selection.R` | 標準出力 |

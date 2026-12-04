@@ -930,6 +930,25 @@ claim("KEGG 番号がある細胞質の代謝物", "755", 755, ptab("KEGG 番号
 claim("イオンが注釈された細胞質の代謝物（表）", "485", 485, ptab("注釈されたイオンが一つ以上ある"))
 claim("点の数（表）", "371", 371, ptab("同じイオンの組をまとめた点"))
 
+## 考察: nuoE -> nuoA の差し替えが、調べたどの差し替えよりも大きくずれる（成分 2-3）
+claim("最も大きくずれる差し替えが nuoA", "more than any other substitution", 1,
+      rd("swap_by_gene.csv", function(D) {
+        E <- D[rank == "c23" & is_listed == FALSE][order(-abs(delta))]
+        say("  ずれの大きい差し替え: %s\n", paste(sprintf("%s->%s %+.3f", E$gene, E$to, E$delta)[1:3], collapse = ", "))
+        as.numeric(E$gene[1] == "nuoE" && E$to[1] == "nuoA") }))
+
+## 結果節 3.9: 標的の点と非標的の点の比較（points_chem.R）
+pc <- function(v, col) rd("points_chem.csv", function(D) D[var == v, get(col)])
+claim("イオンの数の中央値（標的の点）", "5 and 5", 5, pc("n_ion", "med_target"))
+claim("イオンの数の中央値（非標的の点）", "5 and 5", 5, pc("n_ion", "med_nontarget"))
+claim("イオンの数の p", "0.24", 0.24, sg2(pc("n_ion", "p_wilcox")), NA)
+claim("候補の化合物の数の中央値（標的の点）", "5 and 5", 5, pc("n_cand", "med_target"))
+claim("候補の化合物の数の中央値（非標的の点）", "5 and 5", 5, pc("n_cand", "med_nontarget"))
+claim("候補の化合物の数の p", "0.36", 0.36, sg2(pc("n_cand", "p_wilcox")), NA)
+claim("負荷量の大きさ（標的の点）", "0.087", 0.087, pc("r", "med_target"), 3)
+claim("負荷量の大きさ（非標的の点）", "0.075", 0.075, pc("r", "med_nontarget"), 3)
+claim("負荷量の大きさの p", "0.072", 0.072, sg2(pc("r", "p_wilcox")), NA)
+
 ###############################################################################
 ## 8. まとめ
 ###############################################################################

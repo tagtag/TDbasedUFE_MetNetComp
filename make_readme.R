@@ -37,7 +37,7 @@ PHASE <- list(
   "成分の同定" = c("component_readout", "component_readout2", "component_sanity",
       "component_2_3"),
   "標的の位置" = c("interaction_test", "angles", "controllability",
-      "controllability_angle", "controllability_test", "points_table", "consume_hypothesis",
+      "controllability_angle", "controllability_test", "points_table", "points_chem", "consume_hypothesis",
       "target_direction", "target_shortlist"),
   "等価遺伝子・複合体・アイソザイム" = c("isozyme_census", "fetch_alternatives",
       "verify_alt_semantics", "core_as_complex", "swap_representative",
@@ -50,7 +50,7 @@ PHASE <- list(
   "点検" = c("check_universe", "check_numbers", "check_strains",
       "check_norm_gap", "check_control_gaps", "check_terms", "check_coverage",
       "check_figrefs", "check_methods", "check_selection", "check_methods_map",
-      "check_defs", "check_words",
+      "check_defs", "check_words", "check_discref",
       "verify_errata"),
   "作業用" = c("run_all", "run_rest", "run_analysis_stage", "make_numbers",
       "relink_logs",
@@ -181,6 +181,7 @@ NUMS <- '
 | 成分 3 のイオンの読み取り | `component_2_3.R` | `component_2_3_ions.csv` |
 | 標的と非標的の向きの比較 | `controllability_angle.R`、`controllability_test.R` | `controllability_angle_dedup.csv` |
 | 代謝物から点への絞り込み（方法節の表） | `points_table.R` | `points_table.csv` |
+| 標的の点と非標的の点のイオンの性質の比較 | `points_chem.R` | `points_chem.csv` |
 | 戦略と標的の個別の対応（交互作用） | `interaction_test.R` | `interaction_test.csv` |
 | 等価遺伝子の群の判定 | `verify_alt_semantics.R` | `alt_semantics.csv` |
 | 等価遺伝子による変種の展開 | `fetch_alternatives.R` | `alternatives.csv`、`expansion.csv` |
@@ -206,6 +207,7 @@ NUMS <- '
 | 用語集 §7B に照らした本文の点検 | `check_terms.R` | `check_terms.csv` |
 | 本研究で導入した語が初出で定義されているか（用語集 §7D） | `check_defs.R` | 標準出力 |
 | 英語の辞書にも用語集の一覧（§7E）にもない語の洗い出し | `check_words.R` | 標準出力 |
+| 序論と考察の段落のうち、数値があるのに出どころの参照がないものの洗い出し | `check_discref.R` | 標準出力 |
 | 使っている手法が方法節に定義されているか | `check_methods.R` | 標準出力 |
 | 図表とパネルが本文から参照されているか | `check_figrefs.R` | 標準出力 |
 | 各スクリプトが方法節どおりの戦略集合を使っているか | `check_selection.R` | 標準出力 |
