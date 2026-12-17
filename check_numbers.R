@@ -950,6 +950,65 @@ claim("負荷量の大きさ（非標的の点）", "0.075", 0.075, pc("r", "med
 claim("負荷量の大きさの p", "0.072", 0.072, sg2(pc("r", "p_wilcox")), NA)
 
 ###############################################################################
+## 7g. まとまりは戦略を見分けるか（2026-12-18、結果節 3.11 と方法節 2.12）
+##   出典: search_value.R（ふるいの採算・貪欲法）、subset_ceiling.R（部分集合と天井効果）
+###############################################################################
+say("\n===== まとまりは戦略を見分けるか =====\n")
+## データベースの相異なる遺伝子集合（新しいスクリプトに依存せず S0 から数える）
+claim("データベースの相異なる遺伝子集合", "18,566", 18566, function()
+  length(unique(vapply(gb, function(v) paste(sort(unique(v)), collapse = " "), ""))))
+
+## ふるいの採算（成分 2-3、母集団無作為）
+sv <- function(r, col) rd("search_value_screen.csv",
+  function(D) D[rank == "c23" & null == "univ" & recall == r, get(col)])
+claim("ふるいで残す割合の設定", "95%", 95, function()
+  100 * rd("search_value_screen.csv", function(D)
+    max(D[rank == "c23" & null == "univ" & recall < 0.99, recall]))())
+claim("95% を残すときの偽陽性率", "83%", 83, function()
+  round(100 * sv(0.95, "fpr")()))
+claim("95% を残すときの加速率", "1.2", 1.2, sv(0.95, "speedup"), 1)
+claim("50% を残すときの偽陽性率", "3.6%", 3.6, function()
+  round(100 * sv(0.50, "fpr")(), 1))
+claim("50% を残すときの加速率", "28", 28, function() round(sv(0.50, "speedup")()))
+
+## 貪欲法で組んだ集合
+gv <- function(f) rd("search_value_greedy.csv", f)
+claim("貪欲集合の総数", "56,619", 56619, gv(nrow))
+claim("貪欲集合の 1 組あたりの最小", "39", 39,
+      gv(function(D) min(D[, .N, by = .(rank, source, n)]$N)))
+claim("貪欲集合の 1 組あたりの最大", "974", 974,
+      gv(function(D) max(D[, .N, by = .(rank, source, n)]$N)))
+claim("貪欲集合の分位", "1.000", 1, gv(function(D) median(D$pct_univ)), 3)
+claim("貪欲集合とデータベースの一致", "None of them coincides", 0, gv(function(D) sum(D$in_db)))
+claim("貪欲集合と 945 戦略の最大 Jaccard", "0.40", 0.40, gv(function(D) max(D$jac)), 2)
+ip <- function(f) gv(function(D)
+  round(100 * f(D[rank == "c23" & source == "universe", median(in_pool), by = n]$V1)))
+claim("母集団から組んだ集合のプール率の最小", "11%", 11, ip(min))
+claim("母集団から組んだ集合のプール率の最大", "20%", 20, ip(max))
+
+## 極小戦略の部分集合と、天井効果の対照
+sc <- function(a, f) rd("subset_ceiling.csv",
+  function(D) f(D[rank == "c23" & null == "pool" & arm == a]))
+up <- function(a) sc(a, function(Z)
+  round(100 * sum(Z$pct_sub > Z$pct_parent) / sum(Z$pct_sub != Z$pct_parent)))
+md <- function(a) sc(a, function(Z) median(Z$pct_sub - Z$pct_parent))
+claim("1 個抜いた集合の件数", "22,881", 22881, sc("戦略", nrow))
+claim("親より分位が高い割合（戦略）", "40%", 40, up("戦略"))
+claim("分位差の中央値（戦略）", "-0.005", -0.005, md("戦略"), 3)
+claim("親の分位の中央値", "0.929", 0.929, sc("戦略", function(Z) median(Z$pct_parent)), 3)
+claim("親より分位が高い割合（対照）", "38%", 38, up("対照"))
+claim("分位差の中央値（対照）", "-0.0052", -0.0052, md("対照"), 4)
+claim("戦略と対照の Wilcoxon p", "0.23", 0.23, sg2(rd("subset_ceiling.csv", function(D) {
+  g <- function(a) { Z <- D[rank == "c23" & null == "pool" & arm == a]; Z$pct_sub - Z$pct_parent }
+  wilcox.test(g("戦略"), g("対照"))$p.value })), NA)
+claim("分位を合わせる許容幅", "0.02", 0.02,
+      logval("subset_ceiling", "±[0-9.]+、最大"), 2)
+
+## 探索空間（方法節・結果節で使う組み合わせの数）
+claim("戦略の大きさの中央値", "25", 25,
+      rd("search_value_strategies.csv", function(D) median(D[rank == "c23", n])))
+
+###############################################################################
 ## 8. まとめ
 ###############################################################################
 R <- rbindlist(RES)

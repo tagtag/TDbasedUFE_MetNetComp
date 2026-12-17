@@ -609,6 +609,7 @@ Da	ダルトン（質量の単位）
 mDa	ミリダルトン
 # 統計・計算の標準語
 exponentiated	指数をとった。数学の標準語
+quantile	分位点。統計の標準語
 deduplication	重複除去。計算機の標準語
 namespace	名前空間。計算機の標準語
 # 固有名

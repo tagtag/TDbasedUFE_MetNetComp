@@ -37,7 +37,8 @@ PHASE <- list(
   "成分の同定" = c("component_readout", "component_readout2", "component_sanity",
       "component_2_3"),
   "標的の位置" = c("interaction_test", "angles", "controllability",
-      "controllability_angle", "controllability_test", "points_table", "points_chem", "consume_hypothesis",
+      "controllability_angle", "controllability_test", "points_table", "points_chem",
+      "search_value", "subset_decoys", "subset_ceiling", "consume_hypothesis",
       "target_direction", "target_shortlist"),
   "等価遺伝子・複合体・アイソザイム" = c("isozyme_census", "fetch_alternatives",
       "verify_alt_semantics", "core_as_complex", "swap_representative",
@@ -182,6 +183,9 @@ NUMS <- '
 | 標的と非標的の向きの比較 | `controllability_angle.R`、`controllability_test.R` | `controllability_angle_dedup.csv` |
 | 代謝物から点への絞り込み（方法節の表） | `points_table.R` | `points_table.csv` |
 | 標的の点と非標的の点のイオンの性質の比較 | `points_chem.R` | `points_chem.csv` |
+| まとまりが戦略を見分けるか（ふるいの採算・貪欲法） | `search_value.R` | `search_value_{screen,greedy,strategies}.csv` |
+| 極小戦略の部分集合を比較対象にした場合 | `subset_decoys.R` | `subset_decoys_{pairs,screen}.csv` |
+| 分位の天井効果の対照 | `subset_ceiling.R` | `subset_ceiling.csv` |
 | 戦略と標的の個別の対応（交互作用） | `interaction_test.R` | `interaction_test.csv` |
 | 等価遺伝子の群の判定 | `verify_alt_semantics.R` | `alt_semantics.csv` |
 | 等価遺伝子による変種の展開 | `fetch_alternatives.R` | `alternatives.csv`、`expansion.csv` |

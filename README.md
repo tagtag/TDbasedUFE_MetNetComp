@@ -65,7 +65,7 @@ Rscript run_all.R             取得から全部（数時間）
 ---
 ## スクリプト一覧
 
-最終更新: 2026-12-04
+最終更新: 2026-12-18
 
 ### データ取得
 
@@ -193,6 +193,15 @@ Rscript run_all.R             取得から全部（数時間）
 - **`points_chem.R`** — 標的の点と非標的の点は、イオンの性質で違うか（2026-12-04）
   - 出力: `points_chem.csv`
   - ログ: `logs/points_chem_20261204_102346.log`
+- **`search_value.R`** — コヒーレンスは戦略の探索に使えるか（2026-12-17）
+  - 出力: `search_value_screen.csv`, `search_value_greedy.csv`
+  - ログ: `logs/search_value_20261217_094322_5991979.log`
+- **`subset_decoys.R`** — 極小戦略の部分集合を偽物として、まとまりが見分けられるかを測る（2026-12-17）
+  - 出力: `subset_decoys_pairs.csv`, `subset_decoys_screen.csv`
+  - ログ: `logs/subset_decoys_20261217_141610_5992403.log`
+- **`subset_ceiling.R`** — 「部分集合は親より分位が下がる」は天井効果か（2026-12-17）
+  - 出力: `subset_ceiling.csv`
+  - ログ: `logs/subset_ceiling_20261217_142444_5992410.log`
 - **`consume_hypothesis.R`** — 当たる戦略は「標的を分解する酵素を潰す」戦略か
   - 出力: `consume_hypothesis.csv`
   - ログ: `logs/consume_hypothesis_20261019_155439_5194184.log`
@@ -352,6 +361,9 @@ Rscript run_all.R             取得から全部（数時間）
 | 標的と非標的の向きの比較 | `controllability_angle.R`、`controllability_test.R` | `controllability_angle_dedup.csv` |
 | 代謝物から点への絞り込み（方法節の表） | `points_table.R` | `points_table.csv` |
 | 標的の点と非標的の点のイオンの性質の比較 | `points_chem.R` | `points_chem.csv` |
+| まとまりが戦略を見分けるか（ふるいの採算・貪欲法） | `search_value.R` | `search_value_{screen,greedy,strategies}.csv` |
+| 極小戦略の部分集合を比較対象にした場合 | `subset_decoys.R` | `subset_decoys_{pairs,screen}.csv` |
+| 分位の天井効果の対照 | `subset_ceiling.R` | `subset_ceiling.csv` |
 | 戦略と標的の個別の対応（交互作用） | `interaction_test.R` | `interaction_test.csv` |
 | 等価遺伝子の群の判定 | `verify_alt_semantics.R` | `alt_semantics.csv` |
 | 等価遺伝子による変種の展開 | `fetch_alternatives.R` | `alternatives.csv`、`expansion.csv` |

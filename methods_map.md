@@ -59,6 +59,11 @@
 | Tests and Intervals | `binom.test`・`wilcox.test`・`p.adjust("BH")` の各呼び出し、`ion_collapse_merge.R` `boot_med`、`fig3_coherence.R` `bmed` | 2026-12-03 |
 | Directions in the Plane of Components 2 and 3 | `met_points.R`（`build_points`、`match_strategies`）を `angles.R`・`controllability_angle.R`・`biplot_core.R` が共通に使う。検定は `controllability_angle.R` の `orr`、感度分析は `controllability_test.R` | 2026-12-04 |
 | Deletion gene sets counted once per target | `angles.R`・`controllability_angle.R`・`interaction_test.R` の選択行 `!duplicated(paste(target_id, gkey))` | 2026-12-03 |
+| Whether Coherence Identifies Deletion Gene Sets | `search_value.R`（採算の算術・貪欲法）、`subset_decoys.R`（極小性による比較対象）、`subset_ceiling.R`（分位を合わせた対照） | 2026-12-18 |
+| Screening | `search_value.R` 第 2b 節（`econ`：分位がそのまま偽陽性率、加速率は 1/alpha） | 2026-12-18 |
+| Sets assembled to be coherent | `search_value.R` 第 2c 節（`greedy`、`mk`） | 2026-12-18 |
+| Sets that are not deletion gene sets | `search_value.R`（無作為集合）、`subset_decoys.R`（部分集合の生成と `db_key` による除外） | 2026-12-18 |
+| Control for the bounded scale | `subset_ceiling.R`（分位を ±TOL で合わせた無作為集合、同じ 1 個抜き） | 2026-12-18 |
 
 --- | --- | --- |
 | Gene-Deletion Strategies | 要確認 | |
@@ -100,3 +105,6 @@
 - 2026-12-03 リポジトリ最新版（git archive HEAD）に写しを入れ替え、全 24 単位を
   最新版と突き合わせ直した。食い違い（methods_audit.md 区分 A・C）は本文を
   実装に合わせて直し、表をすべて埋めた。
+- 2026-12-18 結果節 3.11（まとまりが戦略を見分けるか）を追加したため、方法節に
+  Whether Coherence Identifies Deletion Gene Sets を足し、対応する実装
+  （search_value.R、subset_decoys.R、subset_ceiling.R）を記載した。
