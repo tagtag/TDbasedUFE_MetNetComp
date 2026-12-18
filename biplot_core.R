@@ -272,6 +272,14 @@ draw <- function() {
       segments(0, 0, cos(rad(a)), sin(rad(a)),
                col = adjustcolor("red3", 0.30), lwd = 0.9)
 
+  ## focA と focB は本文が名指しで 134 度離れていると述べるので、
+  ## どの細い線がどちらかを読めるように名札を付ける。円の内側に置くのは
+  ## 外側が点の環と単位の名札で埋まっているため。
+  for (g in c("focA", "focB")) if (!is.na(gth[g])) { a <- unname(gth[g])
+    text(0.78*cos(rad(a)), 0.78*sin(rad(a)), g, cex = 0.55, col = "red3",
+         adj = c(if (cos(rad(a)) < -0.3) 1 else if (cos(rad(a)) > 0.3) 0 else 0.5,
+                 0.5)) }
+
   ## 中核の 7 単位 + 平均方向
   for (i in seq_along(uth)) arrow_to(uth[i], adjustcolor("red3", 0.9), 2.0)
   arrow_to(MU_O, "forestgreen", 2.6)
