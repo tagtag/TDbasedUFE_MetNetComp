@@ -1,0 +1,918 @@
+% =============================================================================
+% Methods — draft 1 (2026-11-30)
+% 骨子 §4。用語は glossary.md に従う。
+% 数値は通し実行の確定後に再照合すること（母集団 1,338 / プール 245 / 戦略 945）。
+% =============================================================================
+\section{Materials and Methods}
+
+\subsection{Gene-Deletion Strategies}
+\label{sec:strategies}
+
+MetNetComp~\cite{tamura2023} was used as the source of gene-deletion
+strategies. A \emph{strategy} is one row of the database: a target metabolite,
+a set of genes whose simultaneous deletion imposes growth coupling for the
+target, the predicted maximal growth rate, and the predicted minimal production
+rate. A strategy is \emph{minimal} in the sense that no proper subset of the
+gene set imposes growth coupling, so every gene in the set is required in the
+sense that restoring the gene breaks the coupling. Whether a single gene deletion
+reduces growth on its own is a separate question; a gene that blocks a bypass
+may be harmless alone.
+
+The model used for \emph{E.~coli} is iML1515~\cite{monk2017}, a genome-scale
+reconstruction of \emph{E.~coli} metabolism that lists the metabolites, the
+reactions and their stoichiometry, and the gene--protein--reaction rules that
+state which genes each reaction needs. Metabolites are named by BiGG
+identifiers, in which a suffix gives the compartment. MetNetComp computes its
+strategies on that model and introduces nothing of its own: every gene named
+in a strategy is a gene of iML1515, carried over with its b~number, and every
+target is one of its metabolites. A strategy is a subset of the genes of
+iML1515, chosen so that deleting the subset imposes growth coupling. For
+iML1515 the database holds 26,792 minimal
+strategies over 443 target metabolites, of which 20,967 strategies have
+cytosolic (\gene{\_c}) targets, 3,998 periplasmic (\gene{\_p}), and 1,827
+extracellular (\gene{\_e}). The analysis is restricted to cytosolic targets,
+because the measurement reflects mainly the cytosol. Fuhrer
+et al.~\cite{fuhrer2017} extracted cell pellets after removing the medium by
+centrifugation. The outer membrane passes small hydrophilic solutes through
+porin channels that stay open in intact cells, while a solute as large as
+raffinose (505~Da) does not pass at a useful rate~\cite{nikaido2003}; the
+periplasmic content of a small metabolite is therefore not held apart from the
+medium that is discarded, and a target produced in the periplasm or secreted
+to the medium is not represented in the measurement as a cytosolic target is.
+
+One technical point affects the extraction. Links on the index pages carry the
+HTML entity \verb|&amp;|. Applying a regular expression without first resolving
+the entity produces a malformed key and silently drops every strategy whose
+target is \gene{amp\_c}. The acquisition script resolves entities first and
+asserts the resulting counts.
+
+The same gene set frequently serves several targets---up to 63 in the whole
+database, and up to 22 among the cytosolic strategies whose genes are all
+measured---so the number of strategies and the number of distinct gene sets are
+not interchangeable. The term \emph{deletion gene set} is used below when the gene
+set alone is meant.
+
+\subsection{Two Kinds of Redundancy Among Alternative Genes}
+\label{sec:redundancy}
+
+MetNetComp lists, for each strategy, \emph{alternative genes}: genes that
+may replace a listed gene. The
+semantics of the list follow from the gene--protein--reaction (GPR) rules of
+iML1515, which state when a reaction \emph{proceeds}. A gene-deletion strategy
+needs the condition under which a reaction \emph{stops}, so the rule is
+negated:
+\begin{itemize}
+\item For an enzyme complex, \verb|A and B|, stopping the reaction requires
+      $\lnot(A \land B) = \lnot A \lor \lnot B$. Deleting either subunit
+      suffices, so the subunits are interchangeable within a strategy.
+\item For isozymes, \verb|A or B|, stopping the reaction requires
+      $\lnot(A \lor B) = \lnot A \land \lnot B$. Both must be deleted, so
+      isozymes appear together in a strategy and are never interchangeable.
+\end{itemize}
+Only complex subunits can therefore appear as alternative genes. The
+expectation was checked directly against the GPR strings of iML1515: each rule
+was parsed as a Boolean expression (\texttt{and} binding before \texttt{or})
+and evaluated with one gene deleted at a time, and a group was classified by
+the verdict that holds in most of the reactions containing two or more of its
+genes. The alternative genes listed beside one gene of one strategy form a group, and
+the database holds 22 distinct groups over all its strategies. Of the 22, 19
+consist of genes that each stop the reaction on their own. The remaining three have the form of one
+complex in disjunction with another, for example
+\begin{center}
+\texttt{\small (fdoH and fdoG and fdoI) or}\\
+\texttt{\small (fdnG and fdnI and fdnH)},
+\end{center}
+which is internally conjunctive. No group of isozymes appears among the alternative genes, and no
+strategy in the database contains two members of one group.
+
+The two kinds of redundancy act on different axes. Complexes multiply the
+number of ways to write one strategy: choosing one subunit from each group
+expands the 26,792 strategies into 295,438 variants, a factor of 11.03.
+Isozymes multiply the number of genes within one strategy, because all members
+must be deleted. The first affects which strategy is written down; the second
+affects how many genes a strategy contains. Both are examined in
+Section~\ref{sec:redundancy-results}.
+
+\subsection{Metabolome Data}
+\label{sec:data}
+
+The metabolome data of Fuhrer et al.~\cite{fuhrer2017} comprise 15,540
+flow-injection mass spectrometry samples over 3,810 strains of the Keio
+collection~\cite{baba2006}, with 4,365 positive and 3,169 negative ions,
+7,534 in total. An \emph{ion} is one $m/z$ feature and is not a compound: one
+compound maps to several ions and one ion to several compounds.
+
+The published $z$-scores collapse the replicates. The raw intensity files
+retain them: 3,784 strains have four replicates, 22 have eight, three have
+twelve, and the wild type has 192.
+
+The four replicates of a strain are not exchangeable, and the departure has a
+definite shape. Subtracting the strain mean of each ion leaves a residual for
+each ion in each replicate. For each of the six pairs of replicates, the
+residuals of the two replicates were correlated over 2,000 randomly chosen ions
+and all strains taken together. The correlation is positive within the pairs
+1--2 and 3--4 (the mean of the two is $+\repPosWithin$ for positive ions and
+$+\repNegWithin$ for negative) and negative for the four pairings that cross
+them (mean $\repPosCross$ and $\repNegCross$), against $-1/3$ for four
+exchangeable residuals. The split 1--2 against 3--4 also dominates within single strains: of
+the three ways to divide four replicates into two pairs, $12|34$ carries the
+most residual variance in \repPosFrac{} of strains for positive ions and
+\repNegFrac{} for negative.
+
+The design of the measurement accounts for the structure. Fuhrer
+et al.~\cite{fuhrer2017} grew two clones of every mutant, taken from separate
+plates of the library and processed on different days, and recorded each
+extract by double injection. The $2\times2$ structure is what this design
+produces if replicates 1--2 are the two injections of one clone and replicates
+3--4 the two injections of the other; the order of the replicates in the
+files is not documented, so the correspondence is an inference from the
+structure, not a fact stated with the data. For each strain, the mean of
+replicates 1--2 minus the mean of replicates 3--4 is a contrast vector over
+the ions, and under this reading it compares two clones grown and measured on
+different days. The contrast vectors point in no shared direction: projected on
+their leading singular vector, estimated from 2,000 randomly chosen ions, the
+majority sign covers only 51.3\% of strains for positive ions and 50.9\% for
+negative, and the projections obtained from the two ion modes are uncorrelated
+($-0.012$). The length of the contrast vector, however, is shared by the two
+modes: across the 3,784 strains, the length correlates between positive and
+negative ions (Spearman $\rho = 0.188$, Pearson $0.112$). A strain whose two
+clones differ in one ion mode thus tends to show a difference in the other as
+well, which a difference between clones or between days would produce and
+which the design does not allow to be split further. The analysis does not
+depend on the split. The contrast between the pairs sums to zero over the four
+replicates and therefore contributes nothing to the replicate mean, whatever
+its origin. A monotone drift across replicate number, detected by a sign test
+over the ions, is another contrast among the replicates and likewise
+contributes nothing to the replicate mean.
+
+Ions differ in how much of their variation reflects the strains. For each ion,
+on $\log_2$ intensities, let $s^2_{\mathrm{b}}$ be the variance of the strain
+means over the 3,784 strains and $s^2_{\mathrm{w}}$ the variance among the
+four replicates of a strain, pooled over the strains. The reliability of the
+ion is $(s^2_{\mathrm{b}} - s^2_{\mathrm{w}}/4)/s^2_{\mathrm{b}}$,
+the fraction of the variance of strain means that exceeds what
+replicate-to-replicate variation would produce, truncated to the interval from
+0 to 1. Over the ions, its median is $\ionRelPos$ for positive ions, with the
+central $90\%$ between $\ionRelPosLo$ and $\ionRelPosHi$, and $\ionRelNeg$ for
+negative ions, with the central $90\%$ between $\ionRelNegLo$ and
+$\ionRelNegHi$.
+
+\subsection{Analysis Set}
+
+
+Gene identifiers were mapped between MetNetComp (b~numbers) and the metabolome
+data (gene names) using the annotation table of
+PRECISE-1K~\cite{lamoureux2023}. The \texttt{synonyms} column is essential, because
+matching on \texttt{gene\_name} alone leaves most strategies unusable.
+iML1515 contains 1,516 genes, of which 1,515 have a reaction that names a
+subsystem. Of the 1,516 genes, 1,333 are measured in the Keio collection
+(0.879).
+
+Only 373 of the 1,516 appear in any strategy with a cytosolic target, so
+growth coupling calls on a small part of metabolism: most genes of iML1515
+are never deleted by any strategy, because deleting them opens no coupling or
+stops growth altogether. Of those 373, 344 are measured (0.922). Only 245 of
+the 344 remain in the 945 deletion gene sets: a strategy is kept only when
+every one of its genes is measured, so a gene disappears when every strategy
+that deletes it also deletes some gene that was not measured.
+
+The minimum of five genes in Table~\ref{tab:filter} applies to the annotated
+pathways of Section~\ref{sec:truncation} as well, so that the two are
+compared on the same footing.
+
+Table~\ref{tab:universe} follows the measured strains to the set that every
+random comparison is drawn from. Table~\ref{tab:filter} follows the
+strategies from the whole database to the sets that are tested. The two
+chains are built separately, from the measurement and from the database, and
+meet only where Table~\ref{tab:filter} requires every gene of a strategy to
+be measured, which is decided against the strains of
+Table~\ref{tab:universe}.
+
+Every quantity below is computed on strains, because each measurement belongs to a
+strain. A Keio strain is the deletion of one gene, so a set of strains is also
+a set of genes, and the two readings differ only where one gene has more than
+one strain. Two sets of strains are named. The \emph{universe} (Table~\ref{tab:universe}) holds
+the \textbf{1,338 strains} whose deleted gene appears in a reaction of
+iML1515 that names a subsystem and is measured in the Keio collection. The
+subsystem condition is how membership in iML1515 is decided here, and the two
+are equivalent in effect: 1,515 of the 1,516 genes of iML1515 appear in a
+reaction that names a subsystem, and the one that does not was not measured. A
+subsystem is a property of a reaction and is unrelated to the KEGG identifier
+that Section~\ref{sec:strongtest} requires of a target, which is a property of
+a metabolite; the two conditions act on different objects and in different
+parts of the analysis. The universe covers 1,333 distinct genes, because five genes are
+each represented by two Keio strains (\gene{b1397}, \gene{b2414},
+\gene{b3040}, \gene{b3412}, \gene{b4055}). The pool (Table~\ref{tab:filter}) is
+the union of the 945 deletion gene sets and holds \textbf{245 strains},
+covering 245 genes; here the two counts agree, since none of the five doubled
+genes occurs in a strategy. The pool is not obtained by filtering the
+universe: it is whatever the strategies happen to touch, which is $18\%$ of
+the universe. Asking whether that $18\%$ is itself unusual is the purpose of
+the pool control.
+
+\begin{table}[t]
+\caption{From the measured strains to the universe. Each row applies one
+condition to what the row above it leaves. The last two rows are equivalent in
+effect, since all but one gene of iML1515 appears in a reaction that names a
+subsystem and that one gene was not measured.}
+\label{tab:universe}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lr}
+\toprule
+Condition & Remaining \\
+\midrule
+Strains measured in exactly four replicates & 3,784 \\
+Strain name resolves to a b~number          & 3,755 \\
+The gene is in iML1515                      & 1,338 \\
+The gene has a reaction with a subsystem    & \textbf{1,338} \\
+\multicolumn{2}{l}{\quad These 1,338 strains are the universe.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{From the database to the deletion gene sets, and from those sets to
+the pool. Each row above the second rule applies one condition to what the
+row above it leaves; the last row is not a further condition but the union of
+the 945 sets, which is the pool.}
+\label{tab:filter}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lr}
+\toprule
+Condition & Remaining \\
+\midrule
+All minimal strategies for iML1515            & 26,792 \\
+Target is cytosolic                           & 20,967 \\
+Every gene of the strategy is measured        & 1,217 \\
+Identical gene sets collapsed                 & 965 \\
+At least five genes                           & \textbf{945} \\
+\multicolumn{2}{l}{\quad These 945 sets are the deletion gene sets.} \\
+\midrule
+Distinct strains in the union of the 945 sets & \textbf{245} \\
+\multicolumn{2}{l}{\quad These 245 strains are the pool.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three counts are of different things and are nested. Each of the 945
+deletion gene sets is a set of strains, and every one of them is a subset of
+the 245-strain pool, which is in turn a subset of the 1,338-strain universe.
+A deletion gene set of size $n$ is tested against random subsets of $n$
+strains drawn from the universe, so 945 counts the sets that are tested while
+1,338 is the size of the universe each test draws its null from. Random sets
+are drawn from the universe unless the pool is named.
+
+Deduplication differs by the side being tested. For tests about genes, one gene
+set is counted once globally, because counting the same set once per target is
+pseudo-replication. For tests about targets, one gene set is counted once per
+target.
+
+\subsection{Testing the Strong Demand}
+\label{sec:strongtest}
+
+The strong demand is that the additive part reproduce the predicted outcome:
+that the target metabolite accumulate in the single-gene-deletion strains of a
+strategy. Testing the strong demand needs the measured value of the target
+itself, which narrows the strategies that can be used. The test reads that
+value from the published $z$-scores of Fuhrer et al.~\cite{fuhrer2017}. The
+tensor representation introduced below is not needed here, because the
+quantity asked for is the level of one named compound rather than the
+direction in which a strain moved.
+
+The ions are tied to compounds by the annotation that Fuhrer
+et al.~\cite{fuhrer2017} distribute with the data, in which an ion is matched
+to a compound of the KEGG \emph{E.~coli} database when the masses agree to
+within 3~mDa, allowing for the ionization and adduct forms that they list. One ion is matched
+to several compounds whenever several compounds fall inside the window.
+Compounds whose annotated ions are the same cannot be told apart: merging them
+reduces the 2,472 compounds that have at least one annotated ion to 1,402
+distinct ion patterns, a reduction of 1,070 compounds (43.3\%), and the
+largest group that shares one pattern holds 21 compounds. Compound names given for ions below rest
+on that annotation and are not claims of independent identification.
+
+Three conditions were imposed on the strategies. The target must be cytosolic,
+for the reason given in Section~\ref{sec:strategies}. The target must be
+locatable in the data: the measured ions carry KEGG annotations and iML1515
+annotates its metabolites with KEGG identifiers, so KEGG is the only namespace
+the two sides share, and a target enters the test only if iML1515 gives it a
+KEGG identifier that also appears among the annotated ions. A metabolite that
+exists only inside iML1515, and one whose compound was not measured, both
+fail the condition. Every gene of the strategy must be measured in the Keio
+collection. Among the strategies that satisfy all three conditions, two that
+pair the same KEGG compound with the same gene set are counted once, and the
+strategies that remain cover 170 distinct targets.
+
+Flow-injection mass spectrometry does not separate compounds of equal $m/z$,
+and four groups among the 170 targets share an identical ion pattern, so the
+170 targets give \textbf{\nTargets{} independent observations}.
+
+In each strain, the \emph{compound median} of a compound is the median of the
+$z$-scores of the ions annotated to the compound, and the value of the
+compound in the strain is its compound median minus the median of all
+compound medians in the strain. Where iML1515 gives a metabolite several KEGG
+identifiers, only the first KEGG identifier listed that occurs among the
+annotated ions is used.
+For a strategy with $n$ genes and a compound $c$, let $\bar{z}_{c}$ be the mean
+of the value of $c$ over the $n$ single-gene-deletion strains of the strategy,
+and let $\mu_c$ and $\sigma_c$ be the mean and the standard deviation of the
+value of $c$ over all $N = 3{,}807$ strains, which is the number of strains the published
+$z$-scores cover, three fewer than the 3,810 strains of the raw files: Fuhrer
+et al.\ removed \gene{flhC}, \gene{hrpB} and \gene{yhfW} because their
+replicates gave inconsistent $z$-scores~\cite{fuhrer2017}. None of the three
+absent strains carries a gene of iML1515, so the difference does not
+reach the analysis set. The statistic is
+\begin{equation}
+t_c \;=\; \frac{\bar{z}_{c} - \mu_c}
+                {\sigma_c \sqrt{\dfrac{1}{n}\cdot\dfrac{N-n}{N-1}}},
+\label{eq:stage1}
+\end{equation}
+whose denominator is the standard error of the mean of a simple random sample
+of $n$ strains drawn without replacement from the $N$ strains, the second
+factor under the root being the finite-population correction. No resampling is
+performed: the dependence of $t_c$ on $n$ is carried entirely by the
+denominator of \eqref{eq:stage1}, and no permutation or bootstrap enters the
+test at any point.
+
+A target served by several strategies takes the median of $t_c$ over those
+strategies. The $p$ value of a target is the rank of the target's own compound
+among all compounds.
+
+Targets are not independent either, because different targets are reached by
+overlapping gene sets. The targets were therefore clustered by the same rule
+used for the gene sets---average linkage on $1 - J$, cut at height
+$0.5$---which leaves 32 clusters. A cluster is tested by drawing, for each of
+its members, a random compound in place of the target compound, 20{,}000 times,
+and comparing the observed median of $t_c$ and the observed smallest $p$ value
+with the distributions so obtained; a Monte Carlo $p$ value is
+$(\#\{\text{at least as extreme}\} + 1)/(20{,}001)$. The null is therefore a random \emph{compound}, and the
+question is whether the target compound is raised more than any other compound
+in the strains of the strategy.
+
+\subsection{Tensor Representation and Decomposition}
+
+
+The analysis is outlined in Fig.~\ref{fig:overview}.
+
+\textbf{The tensor.} Let $y_{i,(r,k)}$ be the raw intensity of ion $i$ in
+replicate $r$ of strain $k$, with $i = 1,\dots,I$, $r = 1,\dots,4$ and
+$k = 1,\dots,K$. No logarithm is taken and negative intensities are kept.
+Each sample is standardized across ions,
+\begin{equation}
+x_{irk} \;=\; \frac{y_{i,(r,k)} - m_{rk}}{s_{rk}},
+\label{eq:norm}
+\end{equation}
+where $m_{rk}$ and $s_{rk}$ are the mean and the standard deviation of
+$y_{\cdot,(r,k)}$ over the $I$ ions, so that every sample has mean $0$ and
+variance $1$. Positive-mode and negative-mode ions are standardized
+separately and then concatenated along the ion mode, giving
+$I = 4{,}365 + 3{,}169 = 7{,}534$ and $K = 3{,}784$. The replicate mode has a
+fixed length of four, so the tensor holds only the strains measured in exactly
+four replicates: the 22 strains with eight replicates, the three with twelve
+and the wild type with 192 are left out, which is why $K$ is 3,784 rather than
+the 3,810 strains of the data set. The result is the
+third-order tensor $\mathcal{X} = (x_{irk}) \in
+\mathbb{R}^{I \times 4 \times K}$ (Fig.~\ref{fig:overview}A). The replicate
+mode is kept; no averaging over $r$ is performed at this stage.
+
+\textbf{The decomposition.} Higher-order singular value
+decomposition~\cite{delathauwer2000} writes
+\begin{equation}
+\mathcal{X} \;=\; \mathcal{G}
+  \times_1 U^{(1)} \times_2 U^{(2)} \times_3 U^{(3)},
+\label{eq:hosvd}
+\end{equation}
+with $\mathcal{G}$ the core tensor and each $U^{(m)}$ orthogonal. The factor
+$U^{(m)}$ is obtained from the mode-$m$ unfolding of $\mathcal{X}$: for the
+ion mode, $X_{(1)} \in \mathbb{R}^{I \times 4K}$ places $(r,k)$ in the
+columns, and $U^{(1)}$ diagonalizes the Gram matrix of $X_{(1)}$,
+\begin{equation}
+X_{(1)} X_{(1)}^{\top} \;=\; U^{(1)} \Lambda^{(1)} U^{(1)\top},
+\label{eq:mode1}
+\end{equation}
+with $\Lambda^{(1)} = \mathrm{diag}(\lambda_1 \ge \lambda_2 \ge \cdots)$
+holding the eigenvalues in decreasing order (Fig.~\ref{fig:overview}B).
+The core tensor and the factors $U^{(2)}$ and $U^{(3)}$ are computed as well
+but are not used below; only $U^{(1)}$ enters the analysis, and its first 50
+columns are stored. Write
+$\boldsymbol{u}_j$ for the $j$th column of $U^{(1)}$. The index $j$ runs over
+the ion-mode singular vectors, $j = 1,\dots,I$, ordered by decreasing
+$\lambda_j$; $\boldsymbol{u}_j$ is referred to as \emph{component $j$}. The
+\emph{loading} of ion $i$ on component $j$ is the $i$th entry of
+$\boldsymbol{u}_j$, written $U^{(1)}_{ij}$; the ions of largest absolute
+loading are the ones whose variation across strains the component follows.
+The second and third components taken together are written
+\emph{components 2--3}; why
+these two are kept is explained in Section~\ref{sec:truncation-method}.
+
+\textbf{Profiles and coefficients.} Let $\mathcal{U}$ denote the universe of
+$1{,}338$ strains defined above. The \emph{profile} of strain
+$k \in \mathcal{U}$ is the replicate mean, centered per ion over all $K$
+strains of the tensor:
+\begin{equation}
+p_{ik} \;=\; \frac{1}{4}\sum_{r=1}^{4} x_{irk}
+  \;-\; \frac{1}{K} \sum_{k'=1}^{K}
+        \frac{1}{4}\sum_{r=1}^{4} x_{irk'} .
+\label{eq:profile}
+\end{equation}
+The center is taken over the $K$ strains rather than over $\mathcal{U}$, so the
+profiles of the strains of $\mathcal{U}$ need not sum to zero.
+Collecting the $\boldsymbol{p}_k$ as columns gives
+$P \in \mathbb{R}^{I \times |\mathcal{U}|}$, and the coefficients are
+\begin{equation}
+A \;=\; U^{(1)\top} P,
+\qquad
+a_{jk} \;=\; \boldsymbol{u}_j^{\top} \boldsymbol{p}_k .
+\label{eq:coef}
+\end{equation}
+Two points follow from \eqref{eq:coef}. First, $U^{(1)}$ is computed from the
+tensor before any centering, with all $K$ strains and all four replicates, whereas $P$ is
+replicate-averaged, centered over the $K$ strains, and restricted to
+$\mathcal{U}$. $U^{(1)}$ is
+therefore not the matrix of left singular vectors of $P$, and the $a_{jk}$ are
+not the entries of a strain-mode singular vector.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_overview.pdf}
+\caption{Outline of the analysis. (A) Raw intensities form a third-order
+tensor over ions, replicates, and strains; replicates are retained as a mode.
+(B) Higher-order singular value decomposition gives ion-mode singular vectors;
+component~1 carries overall intensity and is discarded. (C) Profiles are
+projected onto components 2 and 3, one point per single-gene-deletion strain.
+(D) The profiles of the genes of one strategy are added, and the length of the
+sum, relative to the lengths of the profiles themselves, is the coherence of
+the strategy; the coherence is calibrated against random gene sets of the
+same size.}
+\label{fig:overview}
+\end{figure*}
+
+Second, $U^{(1)}$ is orthonormal, so that
+\begin{equation}
+\sum_{j=1}^{I} a_{jk}^{2}
+  \;=\; \boldsymbol{p}_k^{\top}
+     \Big(\sum_{j=1}^{I}\boldsymbol{u}_j\boldsymbol{u}_j^{\top}\Big)
+     \boldsymbol{p}_k
+  \;=\; \|\boldsymbol{p}_k\|^{2},
+\label{eq:parseval}
+\end{equation}
+and the coefficient vector of a strain has the same length as the profile
+itself. A strain-mode singular vector is normalized to unit length and
+therefore says nothing about how far a gene deletion moved the metabolome,
+whereas the coefficients do, which is what the coherence of
+Section~\ref{sec:coherence} requires. Keeping only the components in a subset
+$J \subseteq \{1,\dots,I\}$ replaces the left-hand side of
+\eqref{eq:parseval} by a sum over $J$, which is the squared length of the
+orthogonal projection of $\boldsymbol{p}_k$ onto
+$\mathrm{span}\{\boldsymbol{u}_j : j \in J\}$. Truncation of the ion mode
+is exactly that projection.
+
+\subsection{Construction of the Controls}
+\label{sec:controlmethods}
+
+Each control replaces the deletion gene sets by sets built to share one
+property with them. \textbf{Only the observed set changes.} The null is the
+same throughout: a set of $n$ strains is always compared with random sets of
+$n$ strains drawn from the universe, as in Section~\ref{sec:coherence}, so
+the \emph{percentile} of a set, the position of its coherence among those of
+random sets of the same size, is on the same scale for every control as the
+$\cohStrat$ of the deletion gene sets. Results are in Section~\ref{sec:controls}.
+
+\textbf{Pool.} A set of $n$ strains is drawn from the pool rather than from
+the universe, where $n$ is the size of the deletion gene set being matched.
+
+\textbf{Adjacency in the metabolic network.} Two strains of the universe are
+joined when a reaction of one deleted gene and a reaction of the other share a
+metabolite. Metabolites
+occurring in more than 30 reactions are first removed, because water, protons
+and the common cofactors would otherwise join almost every pair. A random
+connected set of size $n$ is grown inside the largest connected component: a
+seed strain is drawn, a neighbor of the current set is added at random, and
+the growth is restarted from a new seed whenever it stalls before reaching
+size $n$.
+
+\textbf{Magnitude of the individual effects.} The strains of the universe are
+ranked by the length $m_k$ of their profile in the representation at hand, the
+effect magnitude, which is $\|\boldsymbol{p}_k\|$ at full rank and
+$\sqrt{a_{2k}^2 + a_{3k}^2}$ at components 2--3, and cut into ten groups of equal count. A
+matched random set draws from each group the same number of strains that the
+deletion gene set contributes to that group, so the deletion gene set and the
+matched random set have the same distribution of effect magnitude and differ
+in everything else.
+
+\textbf{Growth.} The coefficient $a_{1k}$ of component~1 measures how intense
+the whole spectrum of strain $k$ is, and the intensity reflects how much
+material reached the instrument, so $a_{1k}$ stands for how well the strain
+grew. The strains of the universe are ranked by $a_{1k}$ and cut into ten
+groups of equal count, and a matched random set draws from each group the same
+number of strains that the deletion gene set contributes to that group, as for
+the magnitude of the individual effects.
+
+\textbf{Acquisition order and position on the chromosome.} Two further
+properties are examined in a different way, because a property that makes
+strains resemble one another can only inflate the coherence of a deletion gene
+set if the deletion gene set collects strains that share the property. Strains
+measured close together in one run of the instrument may resemble one another
+for technical reasons, and genes close together on the chromosome may belong
+to one operon. The samples of Fuhrer et al.~\cite{fuhrer2017} are stored in
+one order, and the replicates of every one of the 3,810 strains, the 192 of
+the wild type included, occupy a contiguous block in that order, which is
+consistent with the order being the order of acquisition; the position of the
+first sample of a strain in the file is taken as its acquisition order, and the assumption is stated here because it is not proved
+by the data. Position on the chromosome is taken from the b~number, which is
+assigned in map order. Each property is examined in two steps. The first step
+asks whether strains close in the property resemble one another, over 200,000
+random pairs of the universe. Resemblance is the cosine between the two
+profiles after each ion is centered again over the universe, and the pairs in
+the closest percentile of the property are compared with the rest. The second step asks whether the strains of a deletion gene set
+are closer together in the property than random strains of the same number,
+measured as the median distance between pairs of the set and calibrated
+against 2,000 random sets of that size; the percentile is the fraction of
+random sets that are tighter than the deletion gene set. A matched set is built
+only for a property whose deletion gene sets are tighter than random, judged
+by a median percentile below $0.45$ in the second step. A property that fails
+the second step cannot have produced the coherence whatever the first step
+shows, and the first step is reported alongside as a check.
+
+\textbf{Annotated pathways.} Gene sets are formed from the subsystem
+annotation of iML1515. Subsystems holding fewer than five measured genes are
+dropped, as are the four transport subsystems, extracellular exchange, biomass
+and maintenance functions, murein recycling, and the unassigned group, which
+are collections rather than pathways. Twenty-eight pathways remain.
+
+\textbf{Redundancy among the ions.} One compound reaches the instrument as
+several ions, through isotopes, adducts and fragments, so a direction carried
+by one compound can be counted more than once and the coherence of any set can
+be raised by the repetition alone. The KEGG annotation does not settle which
+ions belong to one compound, because one ion matches several compounds; that
+ambiguity is described in Section~\ref{sec:strongtest}.
+Redundancy is therefore defined from the data. Two ions are called redundant
+when the absolute correlation of their profiles across the universe reaches
+a threshold. Ions are taken in random order, each ion not yet
+absorbed becomes a representative, and every ion correlated with the
+representative at or above the threshold is absorbed by it. The coherence is
+then recomputed from the representatives alone: at full rank from the profiles
+restricted to the representatives, and at components 2--3 from columns 2 and 3
+of $U^{(1)}$ restricted to the representatives. The decomposition is not repeated. Discarding ions lowers the
+coherence whether or not the discarded ions were redundant, so the same number
+of ions is also discarded at random and the two are compared. The random order
+and the random discard are drawn afresh 96 times, and two thresholds are used,
+$0.9$ and $0.7$.
+
+\textbf{Choice of complex representative.} Every gene of a deletion gene set
+that belongs to a group of alternative genes is replaced by another member of
+that group, drawn at random from the members that are in the universe; a gene
+that belongs to several groups is replaced from the largest of them. A group
+is usually the subunits of one complex, and in three cases two complexes
+joined by a disjunction (Section~\ref{sec:redundancy}). The whole comparison
+is repeated 200 times.
+
+\subsection{Truncation of the Ion Mode}
+\label{sec:truncation-method}
+
+Each strain is measured on 7,534 ions, so each profile $\boldsymbol{p}_k$ is a
+point in a space of 7,534 dimensions. \emph{Truncation of the ion mode} means
+keeping only the coefficients $a_{jk}$ for a chosen few $j$ and discarding the
+rest, so that each strain is described by a few numbers instead of 7,534. The
+representation used throughout keeps $j = 2$ and $j = 3$, that is
+$J = \{2,3\}$, which is components 2--3; computing with the
+profiles $\boldsymbol{p}_k$ themselves, which is the case $J = \{1,\dots,I\}$,
+is written \emph{full rank}.
+
+Truncation is chosen rather than avoided for three reasons.
+
+First, the ion-mode singular vectors are ordered, and component~1 is not
+informative for the present question. The loadings of component~1 have one
+sign on almost every ion, so the coefficient $a_{1k}$ measures how intense the
+whole spectrum of strain $k$ is. Overall intensity varies with how much material
+reached the instrument, and two strains with similar intensity are not thereby
+similar in metabolism. Component~1 is therefore discarded, and the first
+component retained is component~2. The choice rests on what component~1
+measures, not on the result, and the result does not contradict it:
+component~1 alone places the deletion gene sets at a median percentile of
+$\rankOneMed$, below the null median of $0.500$, while once other components
+are kept, retaining or discarding component~1 changes the median percentile of
+the deletion gene sets by at most $0.005$ at the seven ranks examined
+(Section~\ref{sec:truncation}).
+
+Second, agreement in a space of 7,534 dimensions is weak by construction. Two
+independent directions in $d$ dimensions have an expected squared cosine of
+$1/d$, so at full rank the agreement among the genes of one strategy is spread
+over thousands of directions, most of which carry measurement noise rather
+than biology. Restricting the comparison to a few directions that the
+decomposition identifies as carrying variation shared across strains
+concentrates whatever agreement exists.
+
+Third, and most important for what may be concluded, \textbf{truncation is a
+linear operation}: by \eqref{eq:parseval}, keeping the components in $J$ is
+the orthogonal projection of each profile onto
+$\mathrm{span}\{\boldsymbol{u}_j : j \in J\}$. A projection removes
+information and adds none. Truncation therefore cannot produce a quantity that the
+additive part of the response does not already contain, and in particular
+cannot recover the non-additive part that single-gene-deletion data never
+measured. What truncation changes is which directions of the additive part are
+examined. Any effect of truncation reported below is a statement about where
+in the measured space the agreement among gene deletions lies, never a claim
+that the decomposition has extracted something the measurement did not hold.
+
+The number of components to retain is not fitted. Results are reported for
+components 2--3 and for full rank throughout, and a sweep over seventeen
+choices of retained components is given in Section~\ref{sec:truncation}.
+
+What truncation does to a set of strains is measured by the change in the
+percentile of the set. For a set $S$, write $\mathrm{pct}_{2\text{--}3}(S)$
+for the percentile of $S$ at components 2--3 and $\mathrm{pct}_{\mathrm{full}}(S)$
+for the percentile of $S$ at full rank, both against random sets of the same
+size drawn from the universe, and put
+\begin{equation}
+\Delta(S) \;=\; \mathrm{pct}_{2\text{--}3}(S) \;-\;
+                 \mathrm{pct}_{\mathrm{full}}(S).
+\label{eq:delta}
+\end{equation}
+A positive $\Delta(S)$ means that the set $S$ stands higher against its null
+when only components 2 and 3 are kept. The quantity is defined for one set, so
+the deletion gene sets and the annotated pathways each give a distribution of
+$\Delta$, and the two distributions are compared by the difference of their
+medians. Comparing
+$\Delta$ rather than the percentiles themselves removes whatever differs
+between the two kinds of set, because every term of \eqref{eq:delta} is
+computed on the same set.
+
+\subsection{Coherence and Its Calibration}
+\label{sec:coherence}
+
+For a set $S$ of $n$ strains,
+\begin{equation}
+\mathrm{coh}(S) \;=\;
+  \frac{\bigl\|\sum_{k \in S}\boldsymbol{p}_k\bigr\|^{2}}
+       {n \sum_{k \in S}\|\boldsymbol{p}_k\|^{2}} .
+\label{eq:coh}
+\end{equation}
+The set $S$ is always a set of strains. For a deletion gene set, $S$ holds the
+strains whose deleted gene is one of the genes of that set, so the 945
+deletion gene sets of Table~\ref{tab:filter} give 945 choices of $S$; the
+annotated pathways, the controls of
+Section~\ref{sec:controlmethods} and the random comparison sets give further
+choices of $S$ in the same way.
+
+By the Cauchy--Schwarz inequality $\mathrm{coh} \in [0,1]$, with equality at 1
+when the profiles share a direction and a length. Writing
+$\boldsymbol{p}_k = r_k \boldsymbol{e}_k$, where $r_k$ is the length of the
+profile and $\boldsymbol{e}_k$ its direction, and expanding the numerator of
+\eqref{eq:coh} gives
+\begin{equation}
+\mathrm{coh}(S) \;=\;
+  \frac{\sum_{k,l \in S} r_k r_l \cos\theta_{kl}}
+       {n \sum_{k \in S} r_k^{2}},
+\label{eq:coh-pairs}
+\end{equation}
+where $\theta_{kl}$ is the angle between the profiles of $k$ and $l$. When
+every $r_k$ takes the same value, the lengths cancel between numerator and
+denominator and \eqref{eq:coh-pairs} becomes
+$\sum_{k,l} \cos\theta_{kl} / n^{2}$, the squared order parameter used for
+coupled oscillators. When the $r_k$ differ, the agreement $\cos\theta_{kl}$
+of a pair of genes enters with weight $r_k r_l$, so a pair in which both
+deletions move the metabolome far dominates the value, whether the pair agrees
+or disagrees, while a pair of small-effect gene deletions barely changes it. When
+the directions are independent the cross terms vanish in expectation, so
+$\mathbb{E}[\mathrm{coh}] = 1/n$ and the raw value depends on set size.
+
+Set size is therefore removed by calibration rather than by correction. For a
+set of size $n$, random sets of the same size are drawn from the universe and
+the percentile of the observed value within the resulting distribution
+is reported. A percentile of $0.5$ is the null median, and sets of different
+sizes become comparable.
+
+The number of draws per size differs between analyses, and each script
+records its own value: 4{,}000 for the test repeated on one representative per
+cluster of nested gene sets and for the independent recomputation of the
+coherence of the deletion gene sets; 3{,}000 for the frequently used genes;
+2{,}000 for the comparison with annotated pathways, the pool and adjacency
+controls, the controls on effect magnitude and on growth, and the difference
+in differences; 1{,}500 for the sweep over retained components, the
+decomposition of the drop produced by collapsing, the contribution of each
+isozyme group taken separately, and the replacement of complex
+representatives; and 1{,}000 in each repetition of the collapse of redundant
+ions. A percentile is therefore resolved to between $1/4{,}000$ and
+$1/1{,}000$, which is finer than any difference reported below.
+
+The choice of the universe as the source fixes what a deletion gene set is
+being compared with. Drawing from the universe asks whether the genes of a
+strategy agree more than measured metabolic genes taken at random, which is
+why the 1,093 strains that never appear in a strategy are needed: a reference
+class built only from strategy genes would not be a comparison. Drawing the
+null from the pool instead would ask the narrower question of whether the
+particular combination matters, given the genes that strategies draw on, and
+that question is answered separately by the pool control of
+Section~\ref{sec:controls}. The pool is in any case too small to serve as a
+reference class, since a set of 50 strains drawn from 245 occupies a fifth of
+it and successive draws overlap heavily.
+
+Strategies are nested within one another and are not independent. The gene
+sets were clustered by average linkage on the distance $1 - J$, where $J$ is
+the Jaccard coefficient of two sets, and the tree was cut at height $0.5$, so
+that two sets sharing more than half of their genes fall in one cluster. The
+test was repeated with each cluster as one observation: the percentiles of
+its member sets were averaged, the same was done for random sets of the same
+sizes drawn from the pool, and the cluster averages were compared by a
+one-sided Wilcoxon rank-sum test.
+
+Where an isozyme group is collapsed to a single representative, the
+representative is drawn at random from the group and the whole procedure is
+repeated: 200 times for the comparison with annotated pathways, for the
+decomposition of the drop produced by collapsing, and for the difference in
+differences, and 50 times for the contribution of each group taken separately.
+An interval quoted for a collapsed value is the interval between the
+$2.5$th and the $97.5$th percentile over those repetitions, not a confidence
+interval for the underlying quantity.
+
+\subsection{Tests and Intervals}
+\label{sec:tests}
+
+The tests used below are stated once here. A test is two-sided unless a
+direction was fixed before the data were seen; the one-sided tests are the tests
+of deletion gene sets above $0.5$ or above a control, of the genes of
+strategies above other genes in effect magnitude, of strategies more connected
+than random sets, and of targets closer than non-targets to the mean direction
+of the deletion gene sets (Section~\ref{sec:anglemethod}).
+
+A \emph{sign test} is the binomial test of the hypothesis that a quantity is
+as often above a reference value as below it, applied to the number of cases
+above against the total number of cases in which the two differ. It is used for the fraction of deletion gene sets whose percentile
+exceeds $0.5$, for the sign of a change produced by collapsing, and for the
+direction of the difference between a deletion gene set and the set matched
+to it.
+
+A \emph{Wilcoxon rank-sum test} compares two independent collections. A
+\emph{paired Wilcoxon signed-rank test} compares two numbers computed on the
+same object, which is how a deletion gene set is compared with the set matched
+to it: the matching is carried out for each deletion gene set separately, so
+the two percentiles form a pair.
+
+A \emph{Spearman correlation} is the Pearson correlation of ranks and is
+written $\rho$. Where a third quantity is held fixed, the partial Spearman
+correlation is the Pearson correlation of the residuals of the two rank
+vectors after regression on the rank of the third.
+
+A \emph{bootstrap interval for a median} is the interval between the
+$2.5$th and the $97.5$th percentile of the medians of $20{,}000$ samples drawn
+with replacement from the values at hand. It is used for the median of a
+quantity over repetitions, where the spread of the repetitions themselves is
+not the uncertainty of their median. The intervals of Fig.~\ref{fig:coherence}B
+are bootstrap intervals for a median as well, but the samples are drawn from
+the deletion gene sets, or from the sets of a control, and number
+$2{,}000$. Intervals of the other kind, quoted
+as the range of the repetitions, are identified as such where they appear.
+
+\emph{Median polish} removes the additive row and column effects of a matrix
+by subtracting row medians and column medians in turn until they stop
+changing; what remains is the interaction.
+
+Where many hypotheses are tested at once, $p$ values are converted to $q$
+values by the procedure of Benjamini and Hochberg~\cite{benjamini1995}, which
+controls the false discovery rate. A $q$ value is reported in place of a
+corrected $p$ value throughout.
+
+\subsection{Directions in the Plane of Components 2 and 3}
+\label{sec:anglemethod}
+
+Two kinds of object have a direction in the plane of components 2 and 3, in
+which each single-gene-deletion strain is a point (Fig.~\ref{fig:overview}C). A
+deletion gene set points along the sum of the profiles of its members
+(Fig.~\ref{fig:overview}D). A
+metabolite points along the mean, over the ions annotated to it, of the pair
+of loadings on components 2 and 3, each loading divided by the standard
+deviation of the profile of its ion over the universe, which places the
+metabolite at a point $(w_2, w_3)$ in the same plane.
+
+The metabolites are restricted to the cytosol, as the targets are
+(Section~\ref{sec:strategies}): only the cytosolic metabolites of iML1515
+that have at least one annotated ion enter. A metabolite with several KEGG
+identifiers is given the ions annotated with any of them, not only with the
+first as in Section~\ref{sec:strongtest}. Metabolites whose annotated ions
+are the same set, such as isomers of equal mass, cannot be told apart by the
+measurement and are merged into one point. A point is a \emph{target} when it
+contains the target of one of the deletion gene sets counted once per target;
+a point that contains only cytosolic metabolites that MetNetComp lists as
+targets but whose strategies were all removed by the conditions of
+Table~\ref{tab:filter} is neither a target nor a non-target and is left out;
+every other point is a \emph{non-target}. Table~\ref{tab:points} follows the
+cytosolic metabolites of iML1515 to these points: of the 485 cytosolic
+metabolites with annotated ions, merging leaves 371 points, of which 104 are
+targets, 202 are non-targets, and 65 are left out. The mean direction of the deletion
+gene sets is taken over the sets whose target is a point, so that the sets and
+the targets they are compared with are the same collection. The same
+definitions serve the figure and the tests.
+
+\begin{table}[t]
+\caption{From the cytosolic metabolites of iML1515 to the points of
+Fig.~\ref{fig:biplot}. Each row above the rule applies one condition to what
+the row above it leaves; the rows below the rule divide the 371 points.}
+\label{tab:points}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lr}
+\toprule
+Condition & Remaining \\
+\midrule
+Cytosolic metabolites of iML1515                 & 1,071 \\
+The metabolite has a KEGG identifier             & 755 \\
+At least one ion is annotated with one of them   & 485 \\
+Metabolites with the same ions merged into one   & \textbf{371} \\
+\midrule
+Contains the target of a deletion gene set       & 104 \\
+\multicolumn{2}{l}{\quad These 104 points are the targets.} \\
+Contains only targets whose strategies were      & \\
+\quad all removed (Table~\ref{tab:filter})       & 65 \\
+\multicolumn{2}{l}{\quad These 65 points are left out.} \\
+Any other point                                  & 202 \\
+\multicolumn{2}{l}{\quad These 202 points are the non-targets.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Directions are summarized as circular quantities. The mean direction of a
+collection is the direction of the sum of the unit vectors; the mean direction
+of the deletion gene sets is called their \emph{common direction}. The mean
+resultant length $R$ is the length of that sum divided by the number of
+directions, so that $R = 1$ when every direction agrees and $R = 0$ when the
+directions cancel. The angular distance between two directions is the smaller
+of the two arcs between them, and therefore lies between $0^\circ$ and
+$180^\circ$.
+
+Targets and non-targets are compared in two ways. The medians of their angular
+distances from the mean direction of the deletion gene sets are compared by
+the Wilcoxon rank-sum test. Separately, each metabolite is scored by whether
+its angular distance is below $90^\circ$, which is the distance at which a
+direction stops being closer to the mean direction than to its opposite, and
+the resulting $2\times2$ table is tested by Fisher's exact test. The odds
+ratio quoted with that test is the conditional maximum-likelihood estimate
+that the test returns, not the ratio of the observed counts, and the
+$95\%$ CI quoted with it is the exact interval of the same test.
+
+The three quantities used below for adjustment, the number of ions annotated to
+a point, the median number of KEGG compounds those ions could be, and the
+magnitude $\sqrt{w_2^2 + w_3^2}$, were first compared between target and
+non-target points by the Wilcoxon rank-sum test.
+
+The direction of the difference was checked in four further ways. Logistic
+regression of the $90^\circ$ split on the target indicator was adjusted for
+the number of ions annotated to a point and the median number of KEGG
+compounds those ions could be, and then additionally for the magnitude
+$\sqrt{w_2^2 + w_3^2}$ of the point; the odds ratios quoted for these are the
+exponentiated regression coefficients. A linear regression of
+$\cos$ of the angular distance replaces the $90^\circ$ split by a continuous
+quantity. Finally, each target is matched one to one to a non-target on the
+same three quantities, and the paired outcomes are compared by McNemar's
+test, which counts the pairs in which only one member lies within $90^\circ$.
+
+\textbf{Deletion gene sets counted once per target.} Figures and tests that
+treat strategies as directions count a strategy once for each target it
+serves, because the direction is a property of the pairing rather than of the
+gene set alone; the gene-side tests elsewhere count each distinct gene set
+once. The two counts are stated wherever they are used.
+
+
+\subsection{Whether Coherence Identifies Deletion Gene Sets}
+\label{sec:searchmethod}
+
+The tests above ask how coherent the deletion gene sets are. A procedure that
+used coherence to \emph{find} gene sets would need the converse: that sets of
+high coherence are deletion gene sets. The converse is examined in
+Section~\ref{sec:search} with the quantities defined here.
+
+\textbf{Screening.} Because the percentile of a set is the fraction of random
+sets of the same size that it exceeds, a threshold placed at percentile $t$
+admits a fraction $1-t$ of random sets. Writing $r$ for the fraction of the 945
+deletion gene sets that a threshold retains, the threshold is the $(1-r)$
+quantile of their percentiles and the false-positive rate is $1$ minus that
+quantile. A list of candidates screened at that threshold shrinks by the
+reciprocal of the false-positive rate, which is the factor by which the number
+of growth-coupling tests would fall.
+
+\textbf{Sets assembled to be coherent.} Starting from each gene in turn, the
+gene that raises the coherence of the current set by the most is added, up to
+the largest size among the deletion gene sets. The sets so produced are nested,
+so one pass gives a set at every size. Genes are drawn either from the universe
+or from the pool, and the procedure is run in both representations.
+
+\textbf{Sets that are not deletion gene sets.} Three kinds are used. Random
+sets of the same size, drawn from the universe or from the pool, are the
+easiest. Proper subsets of the 945 deletion gene sets are the hardest: the
+database holds minimal strategies, so removing any gene from one of them leaves
+a set that does not couple growth to its target, while the set still shares
+almost all of its genes with a strategy. Subsets were formed by removing one
+gene in every possible way and by removing two or three genes in at most 20 ways
+per set; a subset that is itself a gene set of the database is not a negative
+and was discarded.
+
+\textbf{Control for the bounded scale.} A percentile cannot exceed 1, so a set
+whose percentile is near 1 has more room to fall than to rise, and a symmetric
+change in coherence becomes an asymmetric change in percentile. To separate the
+bound from any property of the strategies, each deletion gene set was matched to
+a random set of the same size whose percentile lies within $0.02$ of its own,
+and the same single-gene removal was applied to the matched set.
