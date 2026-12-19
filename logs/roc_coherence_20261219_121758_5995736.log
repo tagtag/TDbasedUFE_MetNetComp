@@ -1,0 +1,70 @@
+### start 2026-12-19 12:17:58
+### host   cl11
+### job    5995736
+### script roc_coherence.R  (mtime 2026-12-19 11:38:24.000000000 +0900)
+### args   
+###
+Warning message:
+package ‘jsonlite’ was built under R version 4.6.1 
+母集団 1338 遺伝子
+戦略 945 件 / プール 245 遺伝子 / 大きさ 5〜61（中央値 25）
+データベースの相異なる遺伝子集合 18566
+
+tensor_all.rds を読み込み中...
+グラム行列 2 つ（1338 x 1338）
+
+陰性: 母集団無作為 4725 / プール無作為 4725 / 部分集合 4677
+
+帯ごとの AUC（帰無はプール、成分 2-3）
+  陰性     帯      陽性  陰性     AUC
+  rand_univ  <=10         61     305   0.483
+  rand_univ  11-20       206    1030   0.797
+  rand_univ  21-30       495    2475   0.946
+  rand_univ  31-50       177     885   0.867
+  rand_univ  >50           6      30   0.600
+  rand_univ  11-50       878    4390   0.895
+  rand_pool  <=10         61     305   0.454
+  rand_pool  11-20       206    1030   0.777
+  rand_pool  21-30       495    2475   0.920
+  rand_pool  31-50       177     885   0.837
+  rand_pool  >50           6      30   0.483
+  rand_pool  11-50       878    4390   0.868
+  subset     <=10         61     264   0.482
+  subset     11-20       206    1025   0.506
+  subset     21-30       495    2474   0.528
+  subset     31-50       177     884   0.516
+  subset     >50           6      30   0.533
+  subset     11-50       878    4383   0.520
+  greedy     <=10         61     305   0.000
+  greedy     11-20       206    1030   0.000
+  greedy     21-30       495    2475   0.000
+  greedy     31-50       177     885   0.000
+  greedy     >50           6      30   0.000
+  greedy     11-50       878    4390   0.000
+
+AUC（陽性 1 個と陰性 1 個を取って陽性が上に来る確率）
+  表現 帰無 陰性     陽性  陰性     AUC
+  c23   univ  rand_univ     945    4725   0.866
+  c23   univ  rand_pool     945    4725   0.840
+  c23   univ  subset        945    4677   0.519
+  c23   univ  greedy        945    4725   0.001
+  c23   pool  rand_univ     945    4725   0.865
+  c23   pool  rand_pool     945    4725   0.839
+  c23   pool  subset        945    4677   0.515
+  c23   pool  greedy        945    4725   0.000
+  full  univ  rand_univ     945    4725   0.808
+  full  univ  rand_pool     945    4725   0.789
+  full  univ  subset        945    4677   0.516
+  full  univ  greedy        945    4725   0.000
+  full  pool  rand_univ     945    4725   0.807
+  full  pool  rand_pool     945    4725   0.788
+  full  pool  subset        945    4677   0.515
+  full  pool  greedy        945    4725   0.000
+null device 
+          1 
+null device 
+          1 
+
+roc_coherence_{auc,band,points}.csv と roc_coherence.{pdf,png} を書きました。
+帰無はプールからの引きを図にしている（探索が候補を絞った後の土俵）。
+### exit=0  2026-12-19 12:18:31

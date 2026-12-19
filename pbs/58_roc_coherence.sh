@@ -1,7 +1,7 @@
 #!/bin/bash
 #PBS -N mnc_roc_coheren
 #PBS -j oe
-#PBS -o pbs/56_roc_coherence.log
+#PBS -o pbs/58_roc_coherence.log
 # Resources come from pbs/site.conf via pbs/submit_enrich.sh -- do not put
 # -l or -q here, or they will override it.
 

@@ -6,8 +6,8 @@ q() { [ -n "$QUEUE" ] && echo "-q $QUEUE" || true; }
 
 [ -s hosvd.rds ] || { echo "hosvd.rds がありません。先に pbs/submit_hosvd.sh を。" >&2; exit 1; }
 
-J=$(qsub $(q) -l "$SELECT_ANALYSIS" -l "walltime=$WALL_ANALYSIS" pbs/56_roc_coherence.sh)
-echo "56_roc_coherence  $J"
+J=$(qsub $(q) -l "$SELECT_ANALYSIS" -l "walltime=$WALL_ANALYSIS" pbs/58_roc_coherence.sh)
+echo "58_roc_coherence  $J"
 echo
 echo "watch: qstat -u \"$USER\""
-echo "log  : cat pbs/56_roc_coherence.log"
+echo "log  : cat pbs/58_roc_coherence.log"

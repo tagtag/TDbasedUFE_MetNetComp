@@ -278,7 +278,8 @@ draw <- function() {
       d <- PTS[rank == lab & null == "pool" & class == cl][order(fpr, tpr)]
       if (nrow(d)) lines(d$fpr, d$tpr, col = CLS[cl], lwd = 2) }
     if (lab == "c23")
-      legend("bottomright", bty = "n", cex = 0.7, lwd = 2, col = CLS,
+      legend("bottomright", inset = c(0.10, 0.10), bg = "white",
+             box.col = "white", cex = 0.7, lwd = 2, col = CLS,
              legend = vapply(names(CLS), function(cl) {
                a <- AUC[rank == lab & null == "pool" & class == cl]$auc
                sprintf("%s  AUC=%.3f", cl, a) }, "")) } }
