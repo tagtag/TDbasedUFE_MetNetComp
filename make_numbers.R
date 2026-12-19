@@ -177,6 +177,31 @@ def("cosRand", IA[rank == "c23", cos_rand])
 def("looIn",   IA[rank == "c23", lo_in])
 def("looOut",  IA[rank == "c23", lo_out])
 
+cat("== まとまりで選り分けられるか（ROC）==\n")
+## 点数は母集団帰無に対する分位（論文の分位と同じ意味）。表現は成分 2-3 を
+## 本文の既定とし、全成分も並べる。帯は結果節の帯と同じ切り方。
+RA <- rd("roc_coherence_auc.csv")
+RB <- rd("roc_coherence_band.csv")
+ga <- function(lab, cls) RA[rank == lab & null == "univ" & class == cls, auc]
+gb <- function(cls, bd)  RB[rank == "c23" & null == "univ" & class == cls &
+                            band == bd, auc]
+def("aucUniv",     ga("c23",  "rand_univ"))
+def("aucPool",     ga("c23",  "rand_pool"))
+def("aucUnivFull", ga("full", "rand_univ"))
+def("aucPoolFull", ga("full", "rand_pool"))
+def("aucSubset",   ga("c23",  "subset"))
+def("aucGreedy",   ga("c23",  "greedy"), 4)
+def("aucSizeI",    gb("rand_pool", "<=10"))
+def("aucSizeII",   gb("rand_pool", "11-20"))
+def("aucSizeIII",  gb("rand_pool", "21-30"))
+def("aucSizeIV",   gb("rand_pool", "31-50"))
+def("aucSizeV",    gb("rand_pool", ">50"))
+def("aucMid",      gb("rand_pool", "11-50"))
+def("aucSubsetLo", min(RB[rank == "c23" & null == "univ" & class == "subset" &
+                          band != "11-50", auc]))
+def("aucSubsetHi", max(RB[rank == "c23" & null == "univ" & class == "subset" &
+                          band != "11-50", auc]))
+
 cat("== 第一段階 ==\n")
 FT <- rd("FINAL_target_level.csv")
 def("nTargets", nrow(FT), 0, "int")

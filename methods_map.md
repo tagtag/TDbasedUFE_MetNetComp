@@ -46,7 +46,7 @@
 | The decomposition | `hosvd.R` 第 2 節（`tcrossprod(TT)` の固有分解） | 2026-12-03 |
 | Profiles and coefficients | `norm_matched.R` 第 1 節ほか、各スクリプトの `P[s:e,] <- blk[, univ] - rowMeans(blk)` と `A <- crossprod(H$U1, P)` | 2026-12-03 |
 | Construction of the Controls | `fig3_coherence.R`（表 3 成分 2–3 の出どころ）、`make_numbers.R` | 2026-12-03 |
-| Pool | `connectivity_control.R` `pb <- ... sample(POOL, n)` | 2026-12-03 |
+| Pool membership | `connectivity_control.R` `pb <- ... sample(POOL, n)` | 2026-12-03 |
 | Adjacency in the metabolic network | `connectivity_control.R` 第 1 節（`HUB`、`adj`、`rand_conn`） | 2026-12-03 |
 | Magnitude of the individual effects | `norm_matched.R` `nrm <- sqrt(dg)`、`draw_matched`、`pn` | 2026-12-03 |
 | Growth | `confound_controls.R` 第 3 節（`grow <- A[1, ]`、`qg`、`draw_decile`） | 2026-12-03 |
@@ -63,6 +63,7 @@
 | Screening | `search_value.R` 第 2b 節（`econ`：分位がそのまま偽陽性率、加速率は 1/alpha） | 2026-12-18 |
 | Sets assembled to be coherent | `search_value.R` 第 2c 節（`greedy`、`mk`） | 2026-12-18 |
 | Sets that are not deletion gene sets | `search_value.R`（無作為集合）、`subset_decoys.R`（部分集合の生成と `db_key` による除外） | 2026-12-18 |
+| Ranking and the area under the curve | `roc_coherence.R` 第 2 節（`auc_mw`、`roc_points`、帯ごとの突き合わせ） | 2026-12-19 |
 | Control for the bounded scale | `subset_ceiling.R`（分位を ±TOL で合わせた無作為集合、同じ 1 個抜き） | 2026-12-18 |
 
 --- | --- | --- |

@@ -1008,6 +1008,30 @@ claim("分位を合わせる許容幅", "0.02", 0.02,
 claim("戦略の大きさの中央値", "25", 25,
       rd("search_value_strategies.csv", function(D) median(D[rank == "c23", n])))
 
+## 順位づけ（roc_coherence.R）。点数は母集団帰無に対する分位。
+ra <- function(lab, cls) rd("roc_coherence_auc.csv",
+  function(D) D[rank == lab & null == "univ" & class == cls, auc])
+rb <- function(cls, bd) rd("roc_coherence_band.csv",
+  function(D) D[rank == "c23" & null == "univ" & class == cls & band == bd, auc])
+claim("AUC 母集団無作為",           "0.866",  0.866,  ra("c23",  "rand_univ"), 3)
+claim("AUC プール無作為",           "0.840",  0.840,  ra("c23",  "rand_pool"), 3)
+claim("AUC 母集団無作為（全成分）", "0.808",  0.808,  ra("full", "rand_univ"), 3)
+claim("AUC プール無作為（全成分）", "0.789",  0.789,  ra("full", "rand_pool"), 3)
+claim("AUC 部分集合",               "0.519",  0.519,  ra("c23",  "subset"),    3)
+claim("AUC 貪欲集合",               "0.0005", 0.0005, ra("c23",  "greedy"),    4)
+claim("AUC 帯 10 以下",  "0.453", 0.453, rb("rand_pool", "<=10"),  3)
+claim("AUC 帯 11-20",    "0.777", 0.777, rb("rand_pool", "11-20"), 3)
+claim("AUC 帯 21-30",    "0.919", 0.919, rb("rand_pool", "21-30"), 3)
+claim("AUC 帯 31-50",    "0.837", 0.837, rb("rand_pool", "31-50"), 3)
+claim("AUC 帯 51 以上",  "0.461", 0.461, rb("rand_pool", ">50"),   3)
+claim("AUC 帯 11-50",    "0.868", 0.868, rb("rand_pool", "11-50"), 3)
+claim("AUC 部分集合の帯の下限", "0.483", 0.483, rd("roc_coherence_band.csv",
+  function(D) min(D[rank == "c23" & null == "univ" & class == "subset" &
+                    band != "11-50", auc])), 3)
+claim("AUC 部分集合の帯の上限", "0.528", 0.528, rd("roc_coherence_band.csv",
+  function(D) max(D[rank == "c23" & null == "univ" & class == "subset" &
+                    band != "11-50", auc])), 3)
+
 ###############################################################################
 ## 8. まとめ
 ###############################################################################
