@@ -61,7 +61,7 @@
 | Deletion gene sets counted once per target | `angles.R`・`controllability_angle.R`・`interaction_test.R` の選択行 `!duplicated(paste(target_id, gkey))` | 2026-12-03 |
 | Whether Coherence Identifies Deletion Gene Sets | `search_value.R`（採算の算術・貪欲法）、`subset_decoys.R`（極小性による比較対象）、`subset_ceiling.R`（分位を合わせた対照） | 2026-12-18 |
 | Screening | `search_value.R` 第 2b 節（`econ`：分位がそのまま偽陽性率、加速率は 1/alpha） | 2026-12-18 |
-| Sets assembled to be coherent | `search_value.R` 第 2c 節（`greedy`、`mk`） | 2026-12-18 |
+| Sets assembled to maximize coherence | `search_value.R` 第 2c 節（`greedy`、`mk`） | 2026-12-18 |
 | Sets that are not deletion gene sets | `search_value.R`（無作為集合）、`subset_decoys.R`（部分集合の生成と `db_key` による除外） | 2026-12-18 |
 | Ranking and the area under the curve | `roc_coherence.R` 第 2 節（`auc_mw`、`roc_points`、帯ごとの突き合わせ） | 2026-12-19 |
 | Control for the bounded scale | `subset_ceiling.R`（分位を ±TOL で合わせた無作為集合、同じ 1 個抜き） | 2026-12-18 |
