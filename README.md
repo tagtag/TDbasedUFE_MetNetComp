@@ -1,408 +1,438 @@
 
-# MetNetComp をメタボロームで検証する
+# Validating MetNetComp against a single-deletion metabolome
 
-田村健之先生の [MetNetComp](https://metnetcomp.github.io/database1/indexFiles/index.html)
-（成長共役生産のための最小遺伝子欠損戦略のデータベース）を、
-Fuhrer ら 2017 の大腸菌単一欠損メタボロームで検証した一式である。
-テンソル分解にもとづく教師なし特徴抽出（TD-UFE）を用いる。
+Code for *What Single-Deletion Metabolomics Can and Cannot Validate in a
+Growth-Coupling Gene-Deletion Database*. It tests
+[MetNetComp](https://metnetcomp.github.io/database1/indexFiles/index.html), a
+database of minimal gene-deletion strategies for growth-coupled production,
+against the single-gene-deletion metabolome of *Escherichia coli* measured by
+Fuhrer et al. (2017), using tensor-decomposition-based unsupervised feature
+extraction.
 
-**公開データのみで完結する。** 取得から図表まで、手元で再実行できる。
+**Everything rests on public data.** Acquisition, analysis and figures all run
+again on another machine.
+
+> The comments inside the scripts, the messages they print and the files under
+> `notes/` are in Japanese. This README, the figures and every result file are
+> in English.
 
 ---
 
-## データの入手
+## Getting the data
 
-四つの公開資源を用いる。`00_download.R` がすべて取得し、件数を検証する。
+Four public resources are used. `00_download.R` fetches all of them and
+verifies the counts.
 
-| 資源 | 内容 | 出典 |
+| Resource | Contents | Source |
 | --- | --- | --- |
-| EBI BioStudies S-BSST5 | 大腸菌 Keio 単一欠損株のメタボローム。生強度 540 MB、z 値 215 MB | Fuhrer T, Zampieri M, Sevin DC, Sauer U, Zamboni N (2017) *Mol Syst Biol* 13:907 |
-| MetNetComp | iML1515 の最小遺伝子欠損戦略 26,792 件・443 標的、および等価遺伝子 | Tamura T (2023) *IEEE/ACM TCBB* 20(6):3748-3758 |
-| BiGG | iML1515 モデル（GPR 規則と subsystem 注釈） | King ZA et al. (2016) *Nucleic Acids Res* 44:D515-D522 |
-| PRECISE-1K | 遺伝子注釈表 `gene_info.csv`（b 番号と遺伝子名・同義語） | Lamoureux CR et al. (2023) *Nucleic Acids Res* 51(19):10176-10193 — [SBRG/precise1k](https://github.com/SBRG/precise1k) (MIT) |
+| EBI BioStudies S-BSST5 | Metabolome of the *E. coli* Keio single-deletion collection. Raw intensities 540 MB, z-scores 215 MB | Fuhrer T, Zampieri M, Sevin DC, Sauer U, Zamboni N (2017) *Mol Syst Biol* 13:907 |
+| MetNetComp | 26,792 minimal gene-deletion strategies over 443 targets for iML1515, and the alternative genes | Tamura T (2023) *IEEE/ACM TCBB* 20(6):3748-3758 |
+| BiGG | The iML1515 model: GPR rules and subsystem annotation | King ZA et al. (2016) *Nucleic Acids Res* 44:D515-D522 |
+| PRECISE-1K | Gene annotation table `gene_info.csv`, mapping b numbers to gene names and synonyms | Lamoureux CR et al. (2023) *Nucleic Acids Res* 51(19):10176-10193 — [SBRG/precise1k](https://github.com/SBRG/precise1k) (MIT) |
 
-取得データはリポジトリに含めない（`.gitignore`）。`00_download.R` で再取得する。
+The downloaded data are not kept in the repository (see `.gitignore`);
+`00_download.R` fetches them again.
 
 ```
 Rscript 00_download.R
 ```
 
-初回は 540 MB の取得と 443 回のアクセスで 15 分程度、二回目以降は取得済みを飛ばすので数秒で終わる。
+The first run takes about 15 minutes: 540 MB to download and 443 pages to
+visit. Later runs skip what is already there and finish in seconds.
 
-### 取得時の注意
+### One trap in the acquisition
 
-MetNetComp の index ページのリンクは HTML 実体参照 `&amp;` を含む。
-素朴に正規表現を当てると `&_c` という不正なキーが混入し、
-`amp_c` を標的とする 78 戦略が欠落する。実体参照を先に戻すこと。
-`00_download.R` は取得件数（26,792 / 443 / `amp_c` 78）を `stopifnot` で検証する。
+The links on the MetNetComp index pages carry the HTML entity `&amp;`.
+Applying a regular expression without resolving the entity first produces the
+malformed key `&_c` and silently drops the 78 strategies whose target is
+`amp_c`. `00_download.R` resolves entities first and asserts the resulting
+counts (26,792 strategies, 443 targets, 78 for `amp_c`).
 
 ---
 
-## 再現手順
+## Reproducing the analysis
 
 ```
-Rscript run_all.R list        実行されるスクリプトを並べる（実行しない）
-Rscript run_all.R figures     既存の csv から図だけ（数分）
-Rscript run_all.R analysis    hosvd.rds がある前提で解析（1 時間程度）
-Rscript run_all.R             取得から全部（数時間）
+Rscript run_all.R list        list the scripts that would run, and stop
+Rscript run_all.R figures     redraw the figures from the existing csv (minutes)
+Rscript run_all.R analysis    run the analysis, given hosvd.rds (about an hour)
+Rscript run_all.R             everything from the download on (hours)
 ```
 
-一本でも失敗したらそこで止まり、ログの末尾を表示する。
-各スクリプトの出力は `logs/<名前>_<時刻>.log` に残る。
+The run stops at the first script that fails and prints the tail of its log.
+Each script writes to `logs/<name>_<timestamp>.log`.
 
-### 実行環境
+### Environment
 
-確認済みの環境は次のとおり（`logs/sessionInfo.txt` も参照）。
+The analysis has been run in the following environment; see also
+`logs/sessionInfo.txt`.
 
 - R 4.2.0
-- `data.table` 1.14.2、`jsonlite` 2.0.0、`readxl` 1.4.3
-- テンソル構成と HOSVD はメモリを 32 GB 見込む
-- 取得はネットワークの出る場所で実行する
+- `data.table` 1.14.2, `jsonlite` 2.0.0, `readxl` 1.4.3
+- Building and decomposing the tensor needs about 32 GB of memory
+- The download step needs a host with network access
 
-`pbs/` は京都大学化学研究所の計算機のジョブスクリプトである。
-再現には不要で、`Rscript` で直接実行できる。
-
----
-## スクリプト一覧
-
-最終更新: 2026-12-19
-
-### データ取得
-
-- **`00_download.R`** — 00_download.R — 再現に必要な公開データをすべて取得する
-  - 出力: `metnetcomp/iML1515_all_minimal_strategies.csv`
-  - ログ: `logs/00_download_20261130_150542_5968728.log`
-- **`get_raw.R`** — 生強度ファイルの取得。ネットワークの出る場所(ログインノード等)で実行。
-- **`download_fuhrer_metnetcomp.R`** — Fuhrer et al. 2017 (Mol Syst Biol) メタボローム × MetNetComp 戦略
-- **`check_raw_labels.R`** — 生データ側のサンプルラベルを調べる
-
-### テンソル構成と分解
-
-- **`build_raw_tensor.R`** — 生強度をテンソル用にそのまま保存する  [畳み込みなし]
-  - 出力: `fuhrer_raw_pos.rds`, `fuhrer_raw_neg.rds`, `fuhrer_tensor_index.rds`
-- **`build_tensor.R`** — テンソルを組む  [変換なし / 生強度のまま]
-  - 出力: `tensor_pos.rds`, `tensor_neg.rds`
-- **`assemble_tensor.R`** — pos と neg を連結して、分解にかけるテンソルを作る
-  - 出力: `tensor_all.rds`
-- **`hosvd.R`** — HOSVD
-  - 出力: `hosvd_mode1.rds`, `hosvd_mode3.rds`, `hosvd.rds`
-
-### データの性質
-
-- **`replicate_structure.R`** — 4 本の反復は対等か、それとも 2x2 か
-  - ログ: `logs/replicate_structure_20261203_164757_5973430.log`
-- **`pair_origin.R`** — 反復 1,2 と 3,4 を分けているものは何か
-  - ログ: `logs/pair_origin_20261130_151931.log`
-- **`ion_quality.R`** — イオンごとの品質を全数で出す
-  - ログ: `logs/ion_quality_20261130_151943.log`
-- **`choose_transform.R`** — 変換を実測で決める
-  - ログ: `logs/choose_transform_20261130_151954.log`
-- **`variance_components.R`** — イオンごとの分散成分 (株 / 対 / 対内)
-- **`ion_side_resolution.R`** — イオン側の集合は、そもそも subsystem を区別できるのか
-- **`resolution_vs_rank.R`** — 特異性が出ないのは、生物学の問題か、測定の分解能の問題か
-
-### 第一段階：加法部分に予測結果の再現を求める
-
-- **`check_and_first_test.R`** — 単独で動く版。Rscript check_and_first_test.R で実行できます。
-- **`analysis_main.R`** — MetNetComp 予測 × Fuhrer 2017 単一欠損メタボローム
-- **`analysis_main2.R`** — analysis_main.R の修正版
-- **`analysis_block.R`** — ブロック保存シャッフル + 標的単位の集計
-- **`analysis_exact.R`** — 厳密な帰無による標的単位の検定
-- **`analysis_controls.R`** — 交絡の検証
-- **`analysis_cluster_calibrated.R`** — 較正されたクラスタ検定
-- **`analysis_final.R`** — 確定版
-  - ログ: `logs/analysis_final_20261130_152028.log`
-- **`metabolite_direct.R`** — 代謝物側を正しく見る
-  - 出力: `metabolite_direct.csv`, `tensor_all.rds`
-- **`auc_validation.R`** — 効果量(AUC)でやり直す
-  - 出力: `auc_validation.csv`
-
-### 第二段階：まとまり
-
-- **`strategy_enrichment.R`** — 第一段: MetNetComp の戦略の遺伝子集合が、株特異ベクトルに揃って乗っているか
-  - 出力: `strategy_enrichment.csv`
-- **`strategy_enrichment2.R`** — 第一段(修正版): 帰無の母集団を直す
-  - 出力: `strategy_enrichment2.csv`
-- **`strategy_enrichment3.R`** — 第一段(確定版): 株モードのランクを上位 20 に絞り、入れ子の集合を畳む
-  - 出力: `strategy_enrichment3.csv`
-- **`coherence_same_ground.R`** — 経路と戦略を同じ土俵で測る
-  - 出力: `coherence_same_ground.csv`
-  - ログ: `logs/coherence_same_ground_20261130_152415.log`
-- **`pool_control.R`** — 戦略のまとまりは、戦略そのものの性質か、プールの性質か
-  - 出力: `pool_control.csv`
-  - ログ: `logs/pool_control_20261130_152433.log`
-- **`connectivity_control.R`** — 留保 3 — まとまりは「戦略だから」か「繋がっているから」か
-  - 出力: `connectivity_control.csv`
-  - ログ: `logs/connectivity_control_20261130_152454.log`
-- **`norm_matched.R`** — まとまりは「効果の大きい遺伝子を選んでいる」だけで説明がつくか
-  - 出力: `norm_matched.csv`
-  - ログ: `logs/norm_matched_20261203_134814_5973143.log`
-- **`rank_sweep.R`** — テンソル分解は仕事をしているか - イオンモードのランク掃引
-  - 出力: `rank_sweep.csv`
-  - ログ: `logs/rank_sweep_20261130_152712.log`
-- **`caveats_1_2.R`** — 留保 1(多重度)と 2(小さい戦略の逆転)
-  - 出力: `caveats_1_2.csv`
-- **`caveat_1_revised.R`** — 留保 1 の作り直し + 大きさ依存性を結果として定量する
-  - 出力: `caveat_1_revised.csv`
-  - ログ: `logs/caveat_1_revised_20261130_152753.log`
-- **`recheck_cyto.R`** — 宣言した設計に戻して、結果が保つか
-  - 出力: `recheck_cyto.csv`
-  - ログ: `logs/recheck_cyto_20261130_152807.log`
-- **`core_vs_specific.R`** — 戦略の揃いは「中核」の揃いに還元されるか
-  - 出力: `core_vs_specific.csv`
-  - ログ: `logs/core_vs_specific_20261130_152832.log`
-- **`core_genes.R`** — 繰り返し使われる遺伝子レパートリーの特定
-  - 出力: `core_genes.csv`
-  - ログ: `logs/core_genes_20261130_152823.log`
-- **`subsystem_validation.R`** — subsystem の濃縮は、その subsystem の実体と対応しているか
-- **`what_moves.R`** — 経路の遺伝子を欠損させたとき、実際に何が動くのか
-  - 出力: `what_moves.csv`
-
-### 成分の同定
-
-- **`component_readout.R`** — 成分の読み出し、および符号付き／絶対値の不整合の修正
-  - 出力: `component_readout.txt`, `strategy_abs.csv`
-- **`component_readout2.R`** — 上位に来ているのは何か
-  - 出力: `component_readout2.csv`
-- **`component_sanity.R`** — 分解そのものが機能しているかの確認
-  - 出力: `component_sanity.csv`
-- **`component_2_3.R`** — 第2・第3成分は何か
-  - 出力: `component_2_3_ions.csv`, `component_2_3_strains.csv`, `component_2_3_sets.csv`
-  - ログ: `logs/component_2_3_20261130_152857.log`
-
-### 標的の位置
-
-- **`interaction_test.R`** — 戦略に、標的ごとの情報はあるか（交互作用の検定）
-  - 出力: `interaction_test.csv`
-  - ログ: `logs/interaction_test_20261204_001110.log`
-- **`angles.R`** — 低次元表現の中で、標的はどこにいるか
-  - 出力: `angles.csv`
-  - ログ: `logs/angles_20261204_001043.log`
-- **`controllability.R`** — 標的の制御性と、代謝物データの標的主効果は繋がるか
-  - 出力: `controllability.csv`
-  - ログ: `logs/controllability_test_20261204_001419.log`
-- **`controllability_angle.R`** — 制御性を角度で測り直す
-  - 出力: `controllability_angle.csv`
-  - ログ: `logs/controllability_angle_20261204_001058.log`
-- **`controllability_test.R`** — 制御性 — 事前に決めた一つの検定
-  - 出力: `controllability_test.csv`
-  - ログ: `logs/controllability_test_20261204_001419.log`
-- **`points_table.R`** — 図 5 と角度の検定の「代謝物の点」が、iML1515 の代謝物からどう絞られるか（2026-12-04）
-  - 出力: `points_table.csv`
-  - ログ: `logs/points_table_20261204_090024.log`
-- **`points_chem.R`** — 標的の点と非標的の点は、イオンの性質で違うか（2026-12-04）
-  - 出力: `points_chem.csv`
-  - ログ: `logs/points_chem_20261204_102346.log`
-- **`search_value.R`** — コヒーレンスは戦略の探索に使えるか（2026-12-17）
-  - 出力: `search_value_screen.csv`, `search_value_greedy.csv`
-  - ログ: `logs/search_value_20261217_094322_5991979.log`
-- **`subset_decoys.R`** — 極小戦略の部分集合を偽物として、まとまりが見分けられるかを測る（2026-12-17）
-  - 出力: `subset_decoys_pairs.csv`, `subset_decoys_screen.csv`
-  - ログ: `logs/subset_decoys_20261217_141610_5992403.log`
-- **`subset_ceiling.R`** — 「部分集合は親より分位が下がる」は天井効果か（2026-12-17）
-  - 出力: `subset_ceiling.csv`
-  - ログ: `logs/subset_ceiling_20261217_142444_5992410.log`
-- **`consume_hypothesis.R`** — 当たる戦略は「標的を分解する酵素を潰す」戦略か
-  - 出力: `consume_hypothesis.csv`
-  - ログ: `logs/consume_hypothesis_20261019_155439_5194184.log`
-- **`target_direction.R`** — 戦略が向いている方向に、その戦略の標的化合物が乗っているか
-  - 出力: `target_direction.csv`
-  - ログ: `logs/target_direction_20261019_153410_5194161.log`
-- **`target_shortlist.R`** — 当たりを名指しする - 戦略ごとの候補リスト
-  - 出力: `target_shortlist.csv`, `target_shortlist_top.csv`
-  - ログ: `logs/target_shortlist_20261019_154607_5194173.log`
-
-### 等価遺伝子・複合体・アイソザイム
-
-- **`isozyme_census.R`** — iML1515 のアイソザイム構成と、戦略の展開倍率の上界
-  - 出力: `isozyme_census_reactions.csv`, `isozyme_census_genes.csv`, `isozyme_census_strategies.csv`
-  - ログ: `logs/isozyme_census_20261130_152956.log`
-- **`fetch_alternatives.R`** — MetNetComp の「等価な遺伝子」を取得し、戦略の展開倍率を確定する
-  - 出力: `alternatives.csv`, `expansion.csv`
-  - ログ: `logs/fetch_alternatives_20261130_153002.log`
-- **`verify_alt_semantics.R`** — MetNetComp の alternativeGenes は AND 群か OR 群か
-  - 出力: `alt_semantics.csv`
-  - ログ: `logs/verify_alt_semantics_20261130_153013.log`
-- **`core_as_complex.R`** — 中核遺伝子は複合体の代表か
-  - 出力: `core_as_complex.csv`
-  - ログ: `logs/core_as_complex_20261130_153017.log`
-- **`swap_representative.R`** — 代表の選び方に結果は依存するか
-  - 出力: `swap_representative.csv`
-  - ログ: `logs/swap_representative_20261130_153022.log`
-- **`swap_by_gene.R`** — 代表の差し替えで下がるのは、どのサブユニットのせいか
-  - 出力: `swap_by_gene.csv`
-  - ログ: `logs/swap_by_gene_20261130_153059.log`
-- **`core_isozymes.R`** — 中核 13 遺伝子にアイソザイムは混じっているか
-  - 出力: `core_isozymes.csv`
-  - ログ: `logs/core_isozymes_20261130_153112.log`
-- **`collapse_isozymes.R`** — アイソザイムを畳んでも戦略は揃っているか
-  - 出力: `collapse_isozymes.csv`
-  - ログ: `logs/collapse_isozymes_20261130_153116.log`
-- **`collapse_controls.R`** — アイソザイムを畳んだときの低下は、何によるものか
-  - 出力: `collapse_controls.csv`
-  - ログ: `logs/collapse_controls_20261130_153308.log`
-- **`collapse_by_group.R`** — 畳んだときの低下は、どの群によるものか
-  - 出力: `collapse_by_group.csv`
-  - ログ: `logs/collapse_by_group_20261130_153652.log`
-- **`isozyme_alignment.R`** — アイソザイムを畳むと分位が下がるのはなぜか
-  - 出力: `isozyme_alignment.csv`
-  - ログ: `logs/isozyme_alignment_20261130_163526.log`
-- **`check_cos_within.R`** — 群内 cos の確認（既存の collapse_by_group.csv から）
-  - ログ: `logs/check_cos_within_20261130_165049.log`
-- **`norm_summary.R`** — 戦略の遺伝子のノルムが母集団よりどれだけ大きいか
-  - 出力: `norm_summary.csv`
-  - ログ: `logs/norm_summary_20261203_140533_5973167.log`
-- **`confound_controls.R`** — まとまりを作りうる交絡のうち、まだ潰していない 3 つを調べる
-  - 出力: `confound_controls.csv`
-  - ログ: `logs/confound_controls_20261203_160409_5973349.log`
-- **`ion_collapse.R`** — イオンの重複がまとまりを作っていないか（threats.md の #12）
-  - ログ: `logs/ion_collapse_20261203_162554_5973401.log`
-- **`ion_collapse_merge.R`** — ion_collapse_*.csv を 1 本にまとめる
-  - 出力: `ion_collapse.csv`
-- **`pathway_collapsed.R`** — 戦略 vs 経路 — アイソザイムを畳んだうえで比べ直す
-  - 出力: `pathway_collapsed.csv`
-  - ログ: `logs/pathway_collapsed_20261130_171735_5968902.log`
-- **`truncation_interaction.R`** — 打ち切りは戦略と経路に逆向きに効くか（差の差の検定）
-  - 出力: `truncation_interaction.csv`
-  - ログ: `logs/truncation_interaction_20261130_163801.log`
-
-### 図
-
-- **`fig1_overview.R`** — 図 1：解析の流れ（IEEE TCBB の二段ぶち抜き figure*）
-  - 出力: `fig1_overview.pdf`, `fig1_overview.png`
-  - ログ: `logs/fig1_overview_20261130_163911.log`
-- **`fig2_stage1.R`** — 図 2：第一段階の結果（IEEE TCBB の単段幅）
-  - 出力: `fig2_stage1.pdf`, `fig2_stage1.png`
-  - ログ: `logs/fig2_stage1_20261130_152824.log`
-- **`fig3_coherence.R`** — 図 3: まとまりの分位の分布と 5 つの対照
-  - 出力: `fig3_coherence.pdf`, `fig3_coherence.csv`
-  - ログ: `logs/fig3_coherence_20261130_172053.log`
-- **`fig4_rank.R`** — 図 4: イオンモードの打ち切りと、打ち切りの差の差
-  - 出力: `fig4_rank.pdf`
-  - ログ: `logs/fig4_rank_20261130_170504.log`
-- **`biplot_core.R`** — 中核 13 遺伝子の「位置」— 成分 2-3 平面のバイプロット
-  - 出力: `biplot_core.pdf`, `biplot_core.png`, `biplot_core.csv`
-  - ログ: `logs/biplot_core_20261218_173441_5994220.log`
-
-### 点検
-
-- **`check_universe.R`** — 母集団の数え方の確認
-  - 出力: `hosvd.rds`, `aux/gene_info.csv`, `tensor_all.rds`
-  - ログ: `logs/check_universe_20261130_173205.log`
-- **`check_numbers.R`** — 論文に書いた数を、一次資料と出力 CSV から機械的に出し直して突き合わせる
-  - 出力: `check_numbers.csv`
-  - ログ: `logs/check_numbers_20261203_124308.log`
-- **`check_strains.R`** — 株の数が 3 通りある件の確認
-  - ログ: `logs/check_strains_20261203_101431.log`
-- **`check_norm_gap.R`** — ノルム対照の 2 つの形を並べる
-  - 出力: `check_norm_gap.csv`
-  - ログ: `logs/check_norm_gap_20261203_112141.log`
-- **`check_control_gaps.R`** — 対照が隔たりのどこまでを説明するか（ノルム対照以外）
-  - 出力: `check_control_gaps.csv`
-  - ログ: `logs/check_control_gaps_20261203_124035.log`
-- **`check_terms.R`** — 用語集に照らして本文を点検する
-- **`check_coverage.R`** — 本文の数値のうち、照合のないものを列挙する
-- **`check_figrefs.R`** — 図と表のパネルが本文から参照されているかを確かめる
-- **`check_methods.R`** — 結果・考察で使っている手法が方法節に定義されているかを確かめる
-- **`check_selection.R`** — 論文の数値を出すスクリプトが、方法節どおりの戦略集合を使っているか
-- **`check_methods_map.R`** — 方法節の各単位に、実装の対応が書いてあるかを確かめる
-- **`check_defs.R`** — 本研究で導入した語が、初出で定義されているかを点検する（2026-12-04）
-- **`check_words.R`** — 英語の辞書にない語を本文から洗い出す（2026-12-04）
-- **`check_discref.R`** — 考察と序論の段落のうち、数値があるのに出どころへの参照がないものを洗い出す（2026-12-04）
-- **`verify_errata.R`** — 報告書に書いた数値の出典確認 (report_errata.md 節 B)
-  - 出力: `verify_errata.txt`
-  - ログ: `logs/verify_errata_20261102_185922.log`
-
-### 作業用
-
-- **`run_all.R`** — run_all.R — 解析を順に実行する
-- **`run_rest.R`** — 通し実行が途中で止まったときの再開用ラッパ
-  - ログ: `logs/run_rest_20261130_163525_5968861.log`
-- **`run_analysis_stage.R`** — run_all.R の analysis 段階を呼ぶだけのラッパ。
-  - ログ: `logs/run_analysis_stage_20261130_151912_5968745.log`
-- **`make_numbers.R`** — 本文が使う数値を CSV から読み、numbers.tex を生成する
-  - 出力: `numbers.tex`
-- **`relink_logs.R`** — logs/<script>_latest.log を最新の実行に張り替える
-- **`setup_logging.R`** — ログを上書きしない仕組みを入れる(ログインノードで一度だけ実行)
-- **`make_job.R`** — 既存のジョブスクリプト一式を雛形にして、別の R スクリプト用の一式を作る
-- **`patch_selection.R`** — 戦略選択ブロックを宣言どおりの設計に戻す
-- **`fix_geneside.R`** — 遺伝子側のスクリプトを設計 (b) に戻す
-
-### その他
-
-- **`met_points.R`** — 図 5 と角度の検定で使う「代謝物の点」と「標的」の定義（2026-12-04）
-- **`roc_coherence.R`** — まとまりで戦略をどれだけ選び分けられるか — ROC と AUC（2026-12-19）
-  - ログ: `logs/roc_coherence_20261219_115018_5995658.log`
-- **`run_fig5.R`** — 図 5 と角度の解析だけをやり直す（2026-12-04）
-  - ログ: `logs/run_fig5_20261204_001043_5973906.log`
+`pbs/` holds the job scripts for the cluster of the Institute for Chemical
+Research, Kyoto University. They are not needed to reproduce anything: every
+script runs under plain `Rscript`.
 
 ---
+## The scripts
 
-## 論文の量とスクリプトの対応
+Last updated: 2026-12-22
 
-この README には数値を書かない。同じ数値を二か所に書くと片方だけが古くなるためである。
-論文に載る数値と、それを出したスクリプト・出力・照合の結果は、`check_numbers.R` を
-走らせて得られる `check_numbers.csv` にまとめてある。結果の解釈は論文本文を参照のこと。
+### Acquiring the data
 
-| 量 | スクリプト | 出力 |
+- **`00_download.R`** — Downloads every public data set the reproduction needs
+  - Outputs: `metnetcomp/iML1515_all_minimal_strategies.csv`
+  - Log: `logs/00_download_20261130_150542_5968728.log`
+- **`get_raw.R`** — Fetches the raw intensity files; run where the network is reachable
+- **`download_fuhrer_metnetcomp.R`** — Fuhrer et al. 2017 metabolome against MetNetComp strategies
+- **`check_raw_labels.R`** — Inspects the sample labels of the raw files
+
+### Building and decomposing the tensor
+
+- **`build_raw_tensor.R`** — Stores the raw intensities for the tensor without collapsing
+  - Outputs: `fuhrer_raw_pos.rds`, `fuhrer_raw_neg.rds`, `fuhrer_tensor_index.rds`
+- **`build_tensor.R`** — Assembles the tensor from the raw intensities, untransformed
+  - Outputs: `tensor_pos.rds`, `tensor_neg.rds`
+- **`assemble_tensor.R`** — Concatenates positive and negative ions into the tensor to decompose
+  - Outputs: `tensor_all.rds`
+- **`hosvd.R`** — Higher-order singular value decomposition
+  - Outputs: `hosvd_mode1.rds`, `hosvd_mode3.rds`, `hosvd.rds`
+
+### Properties of the data
+
+- **`replicate_structure.R`** — Whether the four replicates are exchangeable or 2x2
+  - Log: `logs/replicate_structure_20261203_164757_5973430.log`
+- **`pair_origin.R`** — What separates replicates 1,2 from replicates 3,4
+  - Log: `logs/pair_origin_20261130_151931.log`
+- **`ion_quality.R`** — Reliability of every ion
+  - Log: `logs/ion_quality_20261130_151943.log`
+- **`choose_transform.R`** — Chooses the transform from the data
+  - Log: `logs/choose_transform_20261130_151954.log`
+- **`variance_components.R`** — Variance components per ion: strain, pair, within pair
+- **`ion_side_resolution.R`** — Whether the ion-side sets can distinguish subsystems at all
+- **`resolution_vs_rank.R`** — Whether the lack of specificity is biology or measurement resolution
+
+### Demanding reproduction of the predicted outcome
+
+- **`check_and_first_test.R`** — Self-contained version of the first test
+- **`analysis_main.R`** — MetNetComp predictions against the Fuhrer 2017 metabolome
+- **`analysis_main2.R`** — Revised version of analysis_main.R
+- **`analysis_block.R`** — Block-preserving shuffle and aggregation by target
+- **`analysis_exact.R`** — Target-level test against an exact null
+- **`analysis_controls.R`** — Checks on possible confounders
+- **`analysis_cluster_calibrated.R`** — Calibrated cluster-level test
+- **`analysis_final.R`** — Final version of the strong-demand test
+  - Log: `logs/analysis_final_20261130_152028.log`
+- **`metabolite_direct.R`** — Reads the metabolite side directly
+  - Outputs: `metabolite_direct.csv`, `tensor_all.rds`
+- **`auc_validation.R`** — Repeats the analysis with an effect size (AUC)
+  - Outputs: `auc_validation.csv`
+
+### Coherence
+
+- **`strategy_enrichment.R`** — First attempt: whether the genes of a strategy align on the strain-mode vectors
+  - Outputs: `strategy_enrichment.csv`
+- **`strategy_enrichment2.R`** — First attempt, revised: corrects the null population
+  - Outputs: `strategy_enrichment2.csv`
+- **`strategy_enrichment3.R`** — First attempt, final: top 20 strain-mode ranks, nested sets collapsed
+  - Outputs: `strategy_enrichment3.csv`
+- **`coherence_same_ground.R`** — Measures pathways and strategies on the same footing
+  - Outputs: `coherence_same_ground.csv`
+  - Log: `logs/coherence_same_ground_20261130_152415.log`
+- **`pool_control.R`** — Whether the coherence is a property of the strategies or of the pool
+  - Outputs: `pool_control.csv`
+  - Log: `logs/pool_control_20261130_152433.log`
+- **`connectivity_control.R`** — Caveat 3: coherence from being strategies, or from being connected
+  - Outputs: `connectivity_control.csv`
+  - Log: `logs/connectivity_control_20261130_152454.log`
+- **`norm_matched.R`** — Whether coherence follows from selecting genes of large effect
+  - Outputs: `norm_matched.csv`
+  - Log: `logs/norm_matched_20261203_134814_5973143.log`
+- **`rank_sweep.R`** — Does the decomposition do work: a sweep over the ion-mode rank
+  - Outputs: `rank_sweep.csv`
+  - Log: `logs/rank_sweep_20261130_152712.log`
+- **`caveats_1_2.R`** — Caveat 1 (multiplicity) and caveat 2 (reversal in small strategies)
+  - Outputs: `caveats_1_2.csv`
+- **`caveat_1_revised.R`** — Reworking of caveat 1, with the dependence on set size quantified
+  - Outputs: `caveat_1_revised.csv`
+  - Log: `logs/caveat_1_revised_20261130_152753.log`
+- **`recheck_cyto.R`** — Whether the result holds under the declared design
+  - Outputs: `recheck_cyto.csv`
+  - Log: `logs/recheck_cyto_20261130_152807.log`
+- **`core_vs_specific.R`** — Whether the coherence of a strategy reduces to that of the core
+  - Outputs: `core_vs_specific.csv`
+  - Log: `logs/core_vs_specific_20261130_152832.log`
+- **`core_genes.R`** — Identifies the repertoire of genes used again and again
+  - Outputs: `core_genes.csv`
+  - Log: `logs/core_genes_20261130_152823.log`
+- **`subsystem_validation.R`** — Whether subsystem enrichment matches the subsystem itself
+- **`what_moves.R`** — What actually moves when the genes of a pathway are deleted
+  - Outputs: `what_moves.csv`
+
+### Identifying the components
+
+- **`component_readout.R`** — Reads out the components and fixes the signed/absolute mismatch
+  - Outputs: `component_readout.txt`, `strategy_abs.csv`
+- **`component_readout2.R`** — Which ions lead each component
+  - Outputs: `component_readout2.csv`
+- **`component_sanity.R`** — Checks that the decomposition itself works
+  - Outputs: `component_sanity.csv`
+- **`component_2_3.R`** — What components 2 and 3 are
+  - Outputs: `component_2_3_ions.csv`, `component_2_3_strains.csv`, `component_2_3_sets.csv`
+  - Log: `logs/component_2_3_20261130_152857.log`
+
+### Where the targets lie
+
+- **`interaction_test.R`** — Whether a strategy carries information about its own target
+  - Outputs: `interaction_test.csv`
+  - Log: `logs/interaction_test_20261204_001110.log`
+- **`angles.R`** — Where the targets lie in the low-dimensional representation
+  - Outputs: `angles.csv`
+  - Log: `logs/angles_20261204_001043.log`
+- **`controllability.R`** — Whether controllability of a target meets its main effect in the data
+  - Outputs: `controllability.csv`
+  - Log: `logs/controllability_test_20261204_001419.log`
+- **`controllability_angle.R`** — Measures controllability as an angle instead
+  - Outputs: `controllability_angle.csv`
+  - Log: `logs/controllability_angle_20261204_001058.log`
+- **`controllability_test.R`** — Controllability: one test fixed in advance
+  - Outputs: `controllability_test.csv`
+  - Log: `logs/controllability_test_20261204_001419.log`
+- **`points_table.R`** — From the metabolites of iML1515 to the points used in the angle tests
+  - Outputs: `points_table.csv`
+  - Log: `logs/points_table_20261204_090024.log`
+- **`points_chem.R`** — Whether target and non-target points differ in the properties of their ions
+  - Outputs: `points_chem.csv`
+  - Log: `logs/points_chem_20261204_102346.log`
+- **`search_value.R`** — Whether coherence can guide a search for strategies
+  - Outputs: `search_value_screen.csv`, `search_value_greedy.csv`
+  - Log: `logs/search_value_20261217_094322_5991979.log`
+- **`subset_decoys.R`** — Whether coherence separates a minimal strategy from its own subsets
+  - Outputs: `subset_decoys_pairs.csv`, `subset_decoys_screen.csv`
+  - Log: `logs/subset_decoys_20261217_141610_5992403.log`
+- **`subset_ceiling.R`** — Whether the drop from parent to subset is a ceiling effect
+  - Outputs: `subset_ceiling.csv`
+  - Log: `logs/subset_ceiling_20261217_142444_5992410.log`
+- **`consume_hypothesis.R`** — Whether the targets that work are those whose consuming enzyme is deleted
+  - Outputs: `consume_hypothesis.csv`
+  - Log: `logs/consume_hypothesis_20261019_155439_5194184.log`
+- **`target_direction.R`** — Whether the target compound lies along the direction a strategy points
+  - Outputs: `target_direction.csv`
+  - Log: `logs/target_direction_20261019_153410_5194161.log`
+- **`target_shortlist.R`** — Candidate targets, strategy by strategy
+  - Outputs: `target_shortlist.csv`, `target_shortlist_top.csv`
+  - Log: `logs/target_shortlist_20261019_154607_5194173.log`
+
+### Alternative genes, complexes and isozymes
+
+- **`isozyme_census.R`** — Isozymes in iML1515 and an upper bound on the expansion factor
+  - Outputs: `isozyme_census_reactions.csv`, `isozyme_census_genes.csv`, `isozyme_census_strategies.csv`
+  - Log: `logs/isozyme_census_20261130_152956.log`
+- **`fetch_alternatives.R`** — Fetches the alternative genes and fixes the expansion factor
+  - Outputs: `alternatives.csv`, `expansion.csv`
+  - Log: `logs/fetch_alternatives_20261130_153002.log`
+- **`verify_alt_semantics.R`** — Whether MetNetComp's alternativeGenes are AND groups or OR groups
+  - Outputs: `alt_semantics.csv`
+  - Log: `logs/verify_alt_semantics_20261130_153013.log`
+- **`core_as_complex.R`** — Whether the core genes are complex representatives
+  - Outputs: `core_as_complex.csv`
+  - Log: `logs/core_as_complex_20261130_153017.log`
+- **`swap_representative.R`** — Whether the result depends on which representative is listed
+  - Outputs: `swap_representative.csv`
+  - Log: `logs/swap_representative_20261130_153022.log`
+- **`swap_by_gene.R`** — Which subunit the drop on swapping the representative is due to
+  - Outputs: `swap_by_gene.csv`
+  - Log: `logs/swap_by_gene_20261130_153059.log`
+- **`core_isozymes.R`** — Whether isozymes are among the thirteen core genes
+  - Outputs: `core_isozymes.csv`
+  - Log: `logs/core_isozymes_20261130_153112.log`
+- **`collapse_isozymes.R`** — Whether strategies stay coherent once isozymes are collapsed
+  - Outputs: `collapse_isozymes.csv`
+  - Log: `logs/collapse_isozymes_20261130_153116.log`
+- **`collapse_controls.R`** — What the drop on collapsing isozymes is due to
+  - Outputs: `collapse_controls.csv`
+  - Log: `logs/collapse_controls_20261130_153308.log`
+- **`collapse_by_group.R`** — Which isozyme group the drop on collapsing belongs to
+  - Outputs: `collapse_by_group.csv`
+  - Log: `logs/collapse_by_group_20261130_153652.log`
+- **`isozyme_alignment.R`** — Why collapsing isozymes lowers the percentile
+  - Outputs: `isozyme_alignment.csv`
+  - Log: `logs/isozyme_alignment_20261130_163526.log`
+- **`check_cos_within.R`** — Within-group cosines, read from collapse_by_group.csv
+  - Log: `logs/check_cos_within_20261130_165049.log`
+- **`norm_summary.R`** — How much larger the effect magnitudes of strategy genes are
+  - Outputs: `norm_summary.csv`
+  - Log: `logs/norm_summary_20261203_140533_5973167.log`
+- **`confound_controls.R`** — Three remaining confounders that could create coherence
+  - Outputs: `confound_controls.csv`
+  - Log: `logs/confound_controls_20261203_160409_5973349.log`
+- **`ion_collapse.R`** — Whether redundancy among the ions creates the coherence
+  - Log: `logs/ion_collapse_20261203_162554_5973401.log`
+- **`ion_collapse_merge.R`** — Merges the ion_collapse_*.csv files into one
+  - Outputs: `ion_collapse.csv`
+- **`pathway_collapsed.R`** — Strategies against pathways, with isozymes collapsed on both sides
+  - Outputs: `pathway_collapsed.csv`
+  - Log: `logs/pathway_collapsed_20261130_171735_5968902.log`
+- **`truncation_interaction.R`** — Whether truncation acts oppositely on strategies and pathways
+  - Outputs: `truncation_interaction.csv`
+  - Log: `logs/truncation_interaction_20261130_163801.log`
+
+### Figures
+
+- **`fig1_overview.R`** — Figure 1: outline of the analysis (two-column figure*)
+  - Outputs: `fig1_overview.pdf`, `fig1_overview.png`
+  - Log: `logs/fig1_overview_20261130_163911.log`
+- **`fig2_stage1.R`** — Figure 2: the strong-demand result (single column)
+  - Outputs: `fig2_stage1.pdf`, `fig2_stage1.png`
+  - Log: `logs/fig2_stage1_20261130_152824.log`
+- **`fig3_coherence.R`** — Figure 3: the distribution of percentiles and the five controls
+  - Outputs: `fig3_coherence.pdf`, `fig3_coherence.csv`
+  - Log: `logs/fig3_coherence_20261130_172053.log`
+- **`fig4_rank.R`** — Figure 4: truncation of the ion mode and the difference in differences
+  - Outputs: `fig4_rank.pdf`
+  - Log: `logs/fig4_rank_20261130_170504.log`
+- **`biplot_core.R`** — The thirteen core genes on the plane of components 2 and 3
+  - Outputs: `biplot_core.pdf`, `biplot_core.png`, `biplot_core.csv`
+  - Log: `logs/biplot_core_20261218_173441_5994220.log`
+- **`roc_coherence.R`** — How far coherence separates strategies from other sets: ROC and AUC
+  - Outputs: `roc_coherence_auc.csv`, `roc_coherence_points.csv`, `roc_coherence.pdf`, `roc_coherence.png`
+  - Log: `logs/roc_coherence_20261219_123118_5995772.log`
+
+### Checks
+
+- **`check_universe.R`** — Reconciles the ways of counting the universe
+  - Outputs: `hosvd.rds`, `aux/gene_info.csv`, `tensor_all.rds`
+  - Log: `logs/check_universe_20261130_173205.log`
+- **`check_numbers.R`** — Recomputes every number in the paper from the sources and compares
+  - Outputs: `check_numbers.csv`
+  - Log: `logs/check_numbers_20261203_124308.log`
+- **`check_strains.R`** — Reconciles the three ways of counting strains
+  - Log: `logs/check_strains_20261203_101431.log`
+- **`check_norm_gap.R`** — Compares the two forms of the effect-magnitude control
+  - Outputs: `check_norm_gap.csv`
+  - Log: `logs/check_norm_gap_20261203_112141.log`
+- **`check_control_gaps.R`** — How much of the elevation each control reproduces
+  - Outputs: `check_control_gaps.csv`
+  - Log: `logs/check_control_gaps_20261203_124035.log`
+- **`check_terms.R`** — Checks the text against the glossary
+- **`check_coverage.R`** — Lists numbers in the paper that no check covers
+- **`check_figrefs.R`** — Checks that every figure, table and panel is referenced from the text
+- **`check_methods.R`** — Checks that every method used in the results is defined in the methods
+- **`check_selection.R`** — Checks that each script uses the strategy set the methods declare
+- **`check_methods_map.R`** — Checks that every unit of the methods names its implementation
+- **`check_defs.R`** — Checks that every term introduced here is defined where it first appears
+- **`check_words.R`** — Finds words that are in neither the dictionary nor the glossary
+- **`check_discref.R`** — Finds paragraphs with numbers but no reference to their source
+- **`verify_errata.R`** — Verifies the sources of the numbers in the report
+  - Outputs: `verify_errata.txt`
+  - Log: `logs/verify_errata_20261102_185922.log`
+
+### Housekeeping
+
+- **`run_all.R`** — Runs the analysis in order
+- **`run_rest.R`** — Wrapper that resumes a run that stopped part way
+  - Log: `logs/run_rest_20261130_163525_5968861.log`
+- **`run_analysis_stage.R`** — Wrapper that calls the analysis stage of run_all.R
+  - Log: `logs/run_analysis_stage_20261130_151912_5968745.log`
+- **`make_numbers.R`** — Reads the numbers from the CSV files and writes numbers.tex
+  - Outputs: `numbers.tex`
+- **`relink_logs.R`** — Relinks logs/<script>_latest.log to the most recent run
+- **`setup_logging.R`** — Installs the logging that keeps runs from overwriting one another
+- **`make_job.R`** — Builds a job script set for another R script from the existing one
+- **`patch_selection.R`** — Returns the strategy-selection block to the declared design
+- **`fix_geneside.R`** — Returns the gene-side scripts to design (b)
+
+### Other
+
+- **`met_points.R`** — Defines the metabolite points and the targets used in the angle tests
+- **`run_fig5.R`** — Reruns the biplot and the angle analysis alone
+  - Log: `logs/run_fig5_20261204_001043_5973906.log`
+
+---
+
+## From the numbers in the paper to the scripts
+
+No result is quoted in this README. The same number written in two places goes
+stale in one of them. Every number that appears in the paper, the script that
+produced it, its output file and the outcome of checking it are in
+`check_numbers.csv`, which `check_numbers.R` writes. The paper itself carries
+the interpretation.
+
+| Quantity | Script | Output |
 | --- | --- | --- |
-| 戦略の件数・標的の数・区画別の件数 | `00_download.R` | `metnetcomp/iML1515_all_minimal_strategies.csv` |
-| 反復の 2x2 構造 | `replicate_structure.R` | `replicate_structure.csv` |
-| 対の差が技術的なものであること | `pair_origin.R` | ログ |
-| 反復間信頼性 | `ion_quality.R` | `ion_quality_{pos,neg}.csv` |
-| 強い要求の検定（標的ごと・クラスタごと） | `analysis_final.R` | `FINAL_{target,cluster}_level.csv` |
-| まとまりの分位 | `coherence_same_ground.R` | `coherence_same_ground.csv` |
-| プールの対照 | `pool_control.R` | `pool_control.csv` |
-| 連結性の対照と、戦略の連結の度合い | `connectivity_control.R` | `connectivity_control.csv` |
-| 効果の大きさを揃えた対照 | `norm_matched.R` | `norm_matched.csv` |
-| 打ち切りの階数による違い | `rank_sweep.R` | `rank_sweep.csv` |
-| 入れ子の戦略をクラスタにまとめた検定 | `caveat_1_revised.R` | `caveat_1_revised{,_clusters}.csv` |
-| 中核遺伝子と中核単位 | `core_genes.R`、`core_isozymes.R` | `core_genes.csv`、`core_isozymes.csv` |
-| 中核と固有の遺伝子の比較 | `core_vs_specific.R` | `core_vs_specific.csv` |
-| 成分 3 のイオンの読み取り | `component_2_3.R` | `component_2_3_ions.csv` |
-| 標的と非標的の向きの比較 | `controllability_angle.R`、`controllability_test.R` | `controllability_angle_dedup.csv` |
-| 代謝物から点への絞り込み（方法節の表） | `points_table.R` | `points_table.csv` |
-| 標的の点と非標的の点のイオンの性質の比較 | `points_chem.R` | `points_chem.csv` |
-| まとまりが戦略を見分けるか（ふるいの採算・貪欲法） | `search_value.R` | `search_value_{screen,greedy,strategies}.csv` |
-| 極小戦略の部分集合を比較対象にした場合 | `subset_decoys.R` | `subset_decoys_{pairs,screen}.csv` |
-| 分位の天井効果の対照 | `subset_ceiling.R` | `subset_ceiling.csv` |
-| 戦略と標的の個別の対応（交互作用） | `interaction_test.R` | `interaction_test.csv` |
-| 等価遺伝子の群の判定 | `verify_alt_semantics.R` | `alt_semantics.csv` |
-| 等価遺伝子による変種の展開 | `fetch_alternatives.R` | `alternatives.csv`、`expansion.csv` |
-| 複合体の代表の差し替え | `swap_representative.R`、`swap_by_gene.R` | `swap_representative.csv`、`swap_by_gene.csv` |
-| アイソザイムの群内の対の cos、leave-one-out | `isozyme_alignment.R` | `isozyme_alignment.csv` |
-| 群ごとの群内 cos と、群を畳んだ効果 | `collapse_by_group.R`、`check_cos_within.R` | `collapse_by_group.csv` |
-| 両側を畳んだ戦略と経路の比較 | `pathway_collapsed.R` | `pathway_collapsed.csv` |
-| 打ち切りの差の差 | `truncation_interaction.R` | `truncation_interaction.csv` |
-| イオンの冗長を畳んだ検定 | `ion_collapse.R` → `ion_collapse_merge.R` | `ion_collapse.csv` |
-| 取得順・染色体上の位置・生育量の対照 | `confound_controls.R` | `confound_pairs.csv`、`confound_controls.csv` |
-| 対照ごとの再現割合 | `check_control_gaps.R` | `check_control_gaps.csv` |
-| 戦略の遺伝子のノルム比 | `norm_summary.R` | `norm_summary.csv` |
-| 母集団の株と遺伝子の数 | `check_universe.R` | 標準出力 |
-| 株の数 3 通りの出どころ | `check_strains.R` | 標準出力 |
-| 本文が使う数値のマクロ | `make_numbers.R` | `numbers.tex` |
+| Strategies, targets and counts by compartment | `00_download.R` | `metnetcomp/iML1515_all_minimal_strategies.csv` |
+| The 2x2 structure of the replicates | `replicate_structure.R` | `replicate_structure.csv` |
+| That the difference between pairs is technical | `pair_origin.R` | log |
+| Reliability of each ion | `ion_quality.R` | `ion_quality_{pos,neg}.csv` |
+| The strong-demand test, by target and by cluster | `analysis_final.R` | `FINAL_{target,cluster}_level.csv` |
+| Percentiles of the coherence | `coherence_same_ground.R` | `coherence_same_ground.csv` |
+| The pool control | `pool_control.R` | `pool_control.csv` |
+| The adjacency control, and how connected a strategy is | `connectivity_control.R` | `connectivity_control.csv` |
+| The control matched on effect magnitude | `norm_matched.R` | `norm_matched.csv` |
+| The sweep over retained components | `rank_sweep.R` | `rank_sweep.csv` |
+| The test with nested strategies collapsed into clusters | `caveat_1_revised.R` | `caveat_1_revised{,_clusters}.csv` |
+| Core genes and core units | `core_genes.R`, `core_isozymes.R` | `core_genes.csv`, `core_isozymes.csv` |
+| Core genes against target-specific genes | `core_vs_specific.R` | `core_vs_specific.csv` |
+| The ions that component 3 reads out | `component_2_3.R` | `component_2_3_ions.csv` |
+| Directions of targets against non-targets | `controllability_angle.R`, `controllability_test.R` | `controllability_angle_dedup.csv` |
+| From metabolites to points (table in the methods) | `points_table.R` | `points_table.csv` |
+| Ion properties of target and non-target points | `points_chem.R` | `points_chem.csv` |
+| Whether coherence identifies strategies: screening and assembled sets | `search_value.R` | `search_value_{screen,greedy,strategies}.csv` |
+| Subsets of minimal strategies as negatives | `subset_decoys.R` | `subset_decoys_{pairs,screen}.csv` |
+| The control for the bounded scale | `subset_ceiling.R` | `subset_ceiling.csv` |
+| Pairing a strategy with its own target (interaction) | `interaction_test.R` | `interaction_test.csv` |
+| Whether alternative genes form AND groups | `verify_alt_semantics.R` | `alt_semantics.csv` |
+| Expansion over the alternative genes | `fetch_alternatives.R` | `alternatives.csv`, `expansion.csv` |
+| Swapping the representative of a complex | `swap_representative.R`, `swap_by_gene.R` | `swap_representative.csv`, `swap_by_gene.csv` |
+| Within-group cosines and leave-one-out for isozymes | `isozyme_alignment.R` | `isozyme_alignment.csv` |
+| Within-group cosine and the effect of collapsing, group by group | `collapse_by_group.R`, `check_cos_within.R` | `collapse_by_group.csv` |
+| Strategies against pathways with both sides collapsed | `pathway_collapsed.R` | `pathway_collapsed.csv` |
+| The difference in differences under truncation | `truncation_interaction.R` | `truncation_interaction.csv` |
+| Collapsing redundant ions | `ion_collapse.R` then `ion_collapse_merge.R` | `ion_collapse.csv` |
+| Acquisition order, chromosomal position and growth | `confound_controls.R` | `confound_pairs.csv`, `confound_controls.csv` |
+| The share each control reproduces | `check_control_gaps.R` | `check_control_gaps.csv` |
+| Effect magnitude of the genes used by strategies | `norm_summary.R` | `norm_summary.csv` |
+| Strains and genes in the universe | `check_universe.R` | standard output |
+| Where the three strain counts come from | `check_strains.R` | standard output |
+| The macros the paper uses | `make_numbers.R` | `numbers.tex` |
+| Ranking strategies by coherence: ROC and AUC | `roc_coherence.R` | `roc_coherence_{auc,band,points}.csv` |
 
-## 点検
+## Checks
 
-| 点検 | スクリプト | 出力 |
+| Check | Script | Output |
 | --- | --- | --- |
-| 論文の数値の照合 | `check_numbers.R` | `check_numbers.csv` |
-| 照合のない数値の洗い出し | `check_coverage.R` | `check_coverage.csv` |
-| 用語集 §7B に照らした本文の点検 | `check_terms.R` | `check_terms.csv` |
-| 本研究で導入した語が初出で定義されているか（用語集 §7D） | `check_defs.R` | 標準出力 |
-| 英語の辞書にも用語集の一覧（§7E）にもない語の洗い出し | `check_words.R` | 標準出力 |
-| 序論と考察の段落のうち、数値があるのに出どころの参照がないものの洗い出し | `check_discref.R` | 標準出力 |
-| 使っている手法が方法節に定義されているか | `check_methods.R` | 標準出力 |
-| 図表とパネルが本文から参照されているか | `check_figrefs.R` | 標準出力 |
-| 各スクリプトが方法節どおりの戦略集合を使っているか | `check_selection.R` | 標準出力 |
-| 方法節の各単位に実装の対応が書いてあるか（`methods_map.md`、`methods_audit.md`） | `check_methods_map.R` | 標準出力 |
-| `_latest.log` を最新の実行に張り替える | `relink_logs.R` | 標準出力 |
+| Every number in the paper against its source | `check_numbers.R` | `check_numbers.csv` |
+| Numbers in the text that no check covers | `check_coverage.R` | `check_coverage.csv` |
+| The text against the glossary | `check_terms.R` | `check_terms.csv` |
+| That each term introduced here is defined where it first appears | `check_defs.R` | standard output |
+| Words in neither the dictionary nor the glossary | `check_words.R` | standard output |
+| Paragraphs with numbers but no reference to their source | `check_discref.R` | standard output |
+| That every method used is defined in the methods | `check_methods.R` | standard output |
+| That every figure, table and panel is referenced | `check_figrefs.R` | standard output |
+| That every pointer to the supplementary material resolves | `check_supplrefs.R` | standard output |
+| That each script uses the declared strategy set | `check_selection.R` | standard output |
+| That each unit of the methods names its implementation | `check_methods_map.R` | standard output |
+| Relinks `_latest.log` to the most recent run | `relink_logs.R` | standard output |
+
+The checks that read the paper sources expect the `.tex` files of the
+manuscript, which are not part of this repository.
+
+## Working notes
+
+`notes/` holds the working records kept while the analysis was carried out:
+the outline of the paper, the audits of the methods and results, the list of
+threats considered, and the errata of an earlier report. They are in Japanese
+and are not needed to reproduce anything. `glossary.md` and `methods_map.md`
+stay at the top level because the check scripts read them.
 
 ---
 
-## ライセンスと引用
+## License and citation
 
-コードは MIT License（`LICENSE`）。
-データは各提供元の条件に従う（上の「データの入手」を参照）。
+The code is under the MIT License (`LICENSE`). The data follow the terms of
+their providers; see *Getting the data* above.
 
-論文は準備中。公開され次第、`CITATION.cff` を差し替える。
+The paper is under review. `CITATION.cff` will be updated once it appears.
