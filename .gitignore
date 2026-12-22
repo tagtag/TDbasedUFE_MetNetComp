@@ -35,3 +35,6 @@ strat_*.html
 
 # 補助ファイル
 gitignore_for_repo.txt
+
+# Scratch space, not part of the reproduction
+scratch/
