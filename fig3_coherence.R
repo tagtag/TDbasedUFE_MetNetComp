@@ -43,10 +43,12 @@ CC <- grab("connectivity_control.csv",
 NM <- grab("norm_matched.csv", c("space","n","pct_size","pct_norm_set"))[space == SP]
 PS <- grab("pathway_collapsed_sets.csv",
            c("rank","kind","n","pctile"))[rank == SP]
+GR <- grab("confound_growth_sets.csv", c("space","pctile"))[space == SP]
 
 if (!nrow(CC)) stop(sprintf("connectivity_control.csv に space == %s がありません。", SP))
 if (!nrow(NM)) stop(sprintf("norm_matched.csv に space == %s がありません。", SP))
 if (!nrow(PS)) stop(sprintf("pathway_collapsed_sets.csv に rank == %s がありません。\n  pathway_collapsed.R を走らせ直してください。", SP))
+if (!nrow(GR)) stop(sprintf("confound_growth_sets.csv に space == %s がありません。\n  confound_controls.R を走らせ直してください。", SP))
 
 STR <- PS[kind == "strategy", pctile]
 PTH <- PS[kind == "pathway",  pctile]
@@ -73,8 +75,9 @@ ROWS <- list(
   list(lab = "deletion strategies",  v = STR,                   src = "pathway_collapsed_sets"),
   list(lab = "size-matched random",  v = rep(0.5, length(STR)), src = "構成上 0.5"),
   list(lab = "pool-matched random",  v = CC$pct_pool,           src = "connectivity_control"),
-  list(lab = "connectivity-matched", v = CC$pct_connected,      src = "connectivity_control"),
-  list(lab = "norm-matched",         v = NM$pct_norm_set,       src = "norm_matched"),
+  list(lab = "adjacency-matched",    v = CC$pct_connected,      src = "connectivity_control"),
+  list(lab = "magnitude-matched",    v = NM$pct_norm_set,       src = "norm_matched"),
+  list(lab = "growth-matched",       v = GR$pctile,             src = "confound_growth_sets"),
   list(lab = "annotated pathways",   v = PTH,                   src = "pathway_collapsed_sets"))
 
 M <- rbindlist(lapply(ROWS, function(r) {
@@ -93,7 +96,8 @@ fwrite(M, "fig3_coherence.csv")
 ## 作図
 ###############################################################################
 ES  <- sort(STR[is.finite(STR)])
-COL <- c("#1b1b1b", "#9a9a9a", "#9a9a9a", "#2b6cb0", "#2b6cb0", "#2f855a")
+COL <- c("#1b1b1b", "#9a9a9a", "#9a9a9a", "#2b6cb0", "#2b6cb0", "#2b6cb0",
+         "#2f855a")
 
 ## パネル記号は図の枠の左端に置く。mtext(adj=0) だと作図領域の左端になり、
 ## 左余白の広いパネルでは中央寄りに見えるため、図領域の座標から位置を取る。
@@ -127,7 +131,8 @@ draw <- function() {
   segments(M$lo, y, M$hi, y, lwd = 2, col = COL)
   points(M$med, y, pch = 19, cex = 1.1, col = COL)
   axis(2, at = y, labels = M$label, las = 1, cex.axis = 0.85, tick = FALSE)
-  text(M$hi, y, sprintf(" %.3f", M$med), pos = 4, cex = 0.72, col = COL, xpd = NA)
+  ## 値は区間の左に置く。右に置くと、戦略の 0.965 が枠からはみ出す。
+  text(M$lo, y, sprintf("%.3f ", M$med), pos = 2, cex = 0.72, col = COL, xpd = NA)
   plab("B")
 }
 

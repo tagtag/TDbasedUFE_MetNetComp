@@ -29,6 +29,11 @@ claim <- function(id, text, stated, f, digits = NA_integer_) {
   msg <- attr(got, "msg")
   if (!is.null(msg)) {
     verdict <- "取得失敗"; shown <- msg
+  } else if (length(got) != 1L) {
+    ## 列名や絞り込みが合わないと長さ 0 が返る。以前はここで if が
+    ## 落ちて点検全体が止まっていた（2026-12-23）。
+    verdict <- "取得失敗"
+    shown <- sprintf("値が %d 個", length(got))
   } else if (is.na(got)) {
     verdict <- "取得失敗"; shown <- "NA"
   } else {
@@ -208,9 +213,14 @@ claim("まとまり（成分 2-3）", "0.965", 0.965,
 claim("プール対照", "0.52", 0.526,
       rd("fig3_coherence.csv", function(D) D[label == "pool-matched random", med]), 3)
 claim("連結性対照", "0.530", 0.530,
-      rd("fig3_coherence.csv", function(D) D[label == "connectivity-matched", med]), 3)
+      rd("fig3_coherence.csv", function(D) D[label == "adjacency-matched", med]), 3)
 claim("ノルム対照", "0.523", 0.523,
-      rd("fig3_coherence.csv", function(D) D[label == "norm-matched", med]), 3)
+      rd("fig3_coherence.csv", function(D) D[label == "magnitude-matched", med]), 3)
+## 図 3B の生育量の行は confound_growth_sets.csv から引いた集合ごとの分位の
+## 中央値である。confound_controls.csv の med_control と一致するはずなので、
+## 両方を照合しておく（2026-12-23）。
+claim("生育量対照（図 3B）", "0.480", 0.480,
+      rd("fig3_coherence.csv", function(D) D[label == "growth-matched", med]), 3)
 claim("経路", "0.792", 0.792,
       rd("fig3_coherence.csv", function(D) D[label == "annotated pathways", med]), 3)
 claim("ノルム対照（全階数）", "0.426", 0.426,

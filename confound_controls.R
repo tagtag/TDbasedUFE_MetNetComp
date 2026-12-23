@@ -146,6 +146,10 @@ near_far <- function(Y, x, lab) {
 }
 
 ZERO <- list()
+## 図 3B は水準ごとに中央値とブートストラップ区間を描く。中央値だけでは
+## 区間が引けないので、生育量を揃えた集合の分位を集合ごとに残す（2026-12-23）。
+SETS <- list()
+
 for (sp in c("c23", "full")) {
   Y <- if (sp == "c23") A[2:3, , drop=FALSE] else P
   for (nm in c("run", "pos")) {
@@ -227,6 +231,7 @@ for (sp in c("c23", "full")) {
   OUT[[length(OUT)+1L]] <- data.table(stage = 2L, property = "生育量",
     med_pctile = NA_real_, frac_tighter = NA_real_, p = NA_real_, clustered = NA,
     space = sp, med_control = median(pg))
+  SETS[[length(SETS)+1L]] <- data.table(space = sp, pctile = pg)
 
   for (nm in c("run", "pos")) {
     lab <- if (nm == "run") "取得順" else "染色体上の位置"
@@ -242,7 +247,8 @@ for (sp in c("c23", "full")) {
 
 fwrite(rbindlist(OUT, fill = TRUE), "confound_controls.csv")
 fwrite(rbindlist(ZERO), "confound_pairs.csv")
-cat("\nconfound_controls.csv を書きました。\n")
+fwrite(rbindlist(SETS), "confound_growth_sets.csv")
+cat("\nconfound_controls.csv / confound_pairs.csv / confound_growth_sets.csv を書きました。\n")
 cat("confound_pairs.csv を書きました。\n")
 cat("読み方: 第 0 段で「近い株どうしは似ていない」なら、そこで閉じる。\n")
 cat("第 1 段で「固まっていない」なら、その性質は交絡しえない。\n")
