@@ -29,6 +29,9 @@ set.seed(7)
 NBOOT <- 2000L
 SP    <- "c23"
 
+## Round as make_numbers.R does, so that the figure and numbers.tex agree.
+fmt3 <- function(x) formatC(round(x, 3), format = "f", digits = 3)
+
 grab <- function(f, cols) {
   if (!file.exists(f)) stop(sprintf("%s がありません。", f))
   D <- fread(f)
@@ -87,8 +90,9 @@ M <- rbindlist(lapply(ROWS, function(r) {
 
 cat("\n水準ごとの分位の中央値（95% ブートストラップ区間）:\n")
 for (i in seq_len(nrow(M)))
-  cat(sprintf("  %-22s n=%5d  %.3f [%.3f, %.3f]   %s\n",
-              M$label[i], M$n[i], M$med[i], M$lo[i], M$hi[i], M$source[i]))
+  cat(sprintf("  %-22s n=%5d  %s [%s, %s]   %s\n",
+              M$label[i], M$n[i], fmt3(M$med[i]), fmt3(M$lo[i]), fmt3(M$hi[i]),
+              M$source[i]))
 
 fwrite(M, "fig3_coherence.csv")
 
@@ -118,7 +122,7 @@ draw <- function() {
          col = c(COL[1], "#b0b0b0"), cex = 0.8,
          legend = c(sprintf("deletion gene sets (n = %d)", length(ES)),
                     "uniform null"))
-  text(median(ES), 0.06, sprintf("median %.3f", median(ES)),
+  text(median(ES), 0.06, paste("median", fmt3(median(ES))),
        pos = 2, cex = 0.8, col = COL[1])
   plab("A")
 
@@ -132,7 +136,7 @@ draw <- function() {
   points(M$med, y, pch = 19, cex = 1.1, col = COL)
   axis(2, at = y, labels = M$label, las = 1, cex.axis = 0.85, tick = FALSE)
   ## 値は区間の左に置く。右に置くと、戦略の 0.965 が枠からはみ出す。
-  text(M$lo, y, sprintf("%.3f ", M$med), pos = 2, cex = 0.72, col = COL, xpd = NA)
+  text(M$lo, y, paste0(fmt3(M$med), " "), pos = 2, cex = 0.72, col = COL, xpd = NA)
   plab("B")
 }
 
