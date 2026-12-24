@@ -11,10 +11,14 @@ type: software
 authors:
   - family-names: Taguchi
     given-names: Y-h.
-    affiliation: Department of Physics, Chuo University, Tokyo, Japan
-    email: tag.16d@g.chuo-u.ac.jp
+    orcid: "https://orcid.org/0000-0003-0867-8986"
+    affiliation: >-
+      Bioinformatics Center, Institute for Chemical Research,
+      Kyoto University, Uji, Kyoto, Japan
+    email: tag@granular.com
   - family-names: Tamura
     given-names: Takeyuki
+    orcid: "https://orcid.org/0000-0003-1596-901X"
     affiliation: >-
       Bioinformatics Center, Institute for Chemical Research,
       Kyoto University, Uji, Kyoto, Japan
