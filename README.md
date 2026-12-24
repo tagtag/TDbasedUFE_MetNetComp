@@ -79,7 +79,7 @@ script runs under plain `Rscript`.
 ---
 ## The scripts
 
-Last updated: 2026-12-22
+Last updated: 2026-12-24
 
 ### Acquiring the data
 
@@ -289,7 +289,7 @@ Last updated: 2026-12-22
   - Outputs: `fig2_stage1.pdf`, `fig2_stage1.png`
   - Log: `logs/fig2_stage1_20261130_152824.log`
 - **`fig3_coherence.R`** — Figure 3: the distribution of percentiles and the five controls
-  - Outputs: `fig3_coherence.pdf`, `fig3_coherence.csv`
+  - Outputs: `fig3_coherence.pdf`, `fig3_coherence.csv`, `numbers.tex`
   - Log: `logs/fig3_coherence_20261130_172053.log`
 - **`fig4_rank.R`** — Figure 4: truncation of the ion mode and the difference in differences
   - Outputs: `fig4_rank.pdf`
@@ -299,7 +299,7 @@ Last updated: 2026-12-22
   - Log: `logs/biplot_core_20261218_173441_5994220.log`
 - **`roc_coherence.R`** — How far coherence separates strategies from other sets: ROC and AUC
   - Outputs: `roc_coherence_auc.csv`, `roc_coherence_points.csv`, `roc_coherence.pdf`, `roc_coherence.png`
-  - Log: `logs/roc_coherence_20261219_123118_5995772.log`
+  - Log: `logs/roc_coherence_20261224_125531.log`
 
 ### Checks
 
@@ -308,7 +308,7 @@ Last updated: 2026-12-22
   - Log: `logs/check_universe_20261130_173205.log`
 - **`check_numbers.R`** — Recomputes every number in the paper from the sources and compares
   - Outputs: `check_numbers.csv`
-  - Log: `logs/check_numbers_20261203_124308.log`
+  - Log: `logs/check_numbers_20261224_125558.log`
 - **`check_strains.R`** — Reconciles the three ways of counting strains
   - Log: `logs/check_strains_20261203_101431.log`
 - **`check_norm_gap.R`** — Compares the two forms of the effect-magnitude control
@@ -339,6 +339,7 @@ Last updated: 2026-12-22
   - Log: `logs/run_analysis_stage_20261130_151912_5968745.log`
 - **`make_numbers.R`** — Reads the numbers from the CSV files and writes numbers.tex
   - Outputs: `numbers.tex`
+  - Log: `logs/make_numbers_20261224_125557.log`
 - **`relink_logs.R`** — Relinks logs/<script>_latest.log to the most recent run
 - **`setup_logging.R`** — Installs the logging that keeps runs from overwriting one another
 - **`make_job.R`** — Builds a job script set for another R script from the existing one

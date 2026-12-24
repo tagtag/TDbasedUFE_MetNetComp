@@ -998,18 +998,18 @@ claim("母集団から組んだ集合のプール率の最大", "20%", 20, ip(ma
 
 ## 極小戦略の部分集合と、天井効果の対照
 sc <- function(a, f) rd("subset_ceiling.csv",
-  function(D) f(D[rank == "c23" & null == "pool" & arm == a]))
+  function(D) f(D[rank == "c23" & null == "univ" & arm == a]))
 up <- function(a) sc(a, function(Z)
   round(100 * sum(Z$pct_sub > Z$pct_parent) / sum(Z$pct_sub != Z$pct_parent)))
 md <- function(a) sc(a, function(Z) median(Z$pct_sub - Z$pct_parent))
 claim("1 個抜いた集合の件数", "22,881", 22881, sc("戦略", nrow))
-claim("親より分位が高い割合（戦略）", "40%", 40, up("戦略"))
-claim("分位差の中央値（戦略）", "-0.005", -0.005, md("戦略"), 3)
-claim("親の分位の中央値", "0.929", 0.929, sc("戦略", function(Z) median(Z$pct_parent)), 3)
-claim("親より分位が高い割合（対照）", "38%", 38, up("対照"))
-claim("分位差の中央値（対照）", "-0.0052", -0.0052, md("対照"), 4)
-claim("戦略と対照の Wilcoxon p", "0.23", 0.23, sg2(rd("subset_ceiling.csv", function(D) {
-  g <- function(a) { Z <- D[rank == "c23" & null == "pool" & arm == a]; Z$pct_sub - Z$pct_parent }
+claim("親より分位が高い割合（戦略）", "39%", 39, up("戦略"))
+claim("分位差の中央値（戦略）", "-0.003", -0.003, md("戦略"), 3)
+claim("親の分位の中央値", "0.969", 0.969, sc("戦略", function(Z) median(Z$pct_parent)), 3)
+claim("親より分位が高い割合（対照）", "39%", 39, up("対照"))
+claim("分位差の中央値（対照）", "-0.0030", -0.003, md("対照"), 4)
+claim("戦略と対照の Wilcoxon p", "0.26", 0.26, sg2(rd("subset_ceiling.csv", function(D) {
+  g <- function(a) { Z <- D[rank == "c23" & null == "univ" & arm == a]; Z$pct_sub - Z$pct_parent }
   wilcox.test(g("戦略"), g("対照"))$p.value })), NA)
 claim("分位を合わせる許容幅", "0.02", 0.02,
       logval("subset_ceiling", "±[0-9.]+、最大"), 2)

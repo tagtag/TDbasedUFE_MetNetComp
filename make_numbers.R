@@ -45,8 +45,8 @@ F3 <- rd("fig3_coherence.csv")
 g3 <- function(lab) F3[label == lab, med]
 def("cohStrat",    g3("deletion strategies"))
 def("ctlPool",     g3("pool-matched random"))
-def("ctlAdj",      g3("connectivity-matched"))
-def("ctlNorm",     g3("norm-matched"))
+def("ctlAdj",      g3("adjacency-matched"))
+def("ctlNorm",     g3("magnitude-matched"))
 def("ctlPath",     g3("annotated pathways"))
 ## 0.500 からの隔たり。再現割合の分母であり、本文が割り算の形で見せる。
 ## 丸める前の値から引くと 0.4645 -> 0.464 となり、本文に出る 0.965 との
@@ -201,6 +201,35 @@ def("aucSubsetLo", min(RB[rank == "c23" & null == "univ" & class == "subset" &
                           band != "11-50", auc]))
 def("aucSubsetHi", max(RB[rank == "c23" & null == "univ" & class == "subset" &
                           band != "11-50", auc]))
+
+## --- 3.8 節：部分集合の話も母集団帰無（univ）に揃える -------------------------
+## これまで図と 3.8 節だけがプール帰無で採点されていた。論文の分位は 2.7 節で
+## 母集団（1,338 株）に対して定義してあるので univ に合わせる。
+SC   <- rd("subset_ceiling.csv")
+s8   <- function(a) SC[rank == "c23" & null == "univ" & arm == a]
+s8up <- function(Z) sum(Z$pct_sub > Z$pct_parent) / sum(Z$pct_sub != Z$pct_parent)
+def("subsetN",         nrow(s8("戦略")), 0, "int")
+def("subsetUp",        s8up(s8("戦略")), 0, "pct")
+def("subsetMed",       s8("戦略")[, median(pct_sub - pct_parent)])
+def("subsetParentMed", s8("戦略")[, median(pct_parent)])
+def("subsetUpCtl",     s8up(s8("対照")), 0, "pct")
+def("subsetMedCtl",    s8("対照")[, median(pct_sub - pct_parent)], 4)
+def("subsetWilcox",    wilcox.test(s8("戦略")[, pct_sub - pct_parent],
+                                   s8("対照")[, pct_sub - pct_parent])$p.value, 2)
+
+cat("-- 3.8 節：母集団帰無とプール帰無の比較 --\n")
+for (sp in c("univ", "pool")) {
+  P <- SC[rank == "c23" & null == sp & arm == "戦略"]
+  Q <- SC[rank == "c23" & null == sp & arm == "対照"]
+  dP <- P$pct_sub - P$pct_parent; dQ <- Q$pct_sub - Q$pct_parent
+  nb <- sum(dP != 0)
+  cat(sprintf(paste0("  %-4s 件数 %6d  親より上 %5.1f%%  差の中央値 %+.4f  ",
+                     "親の分位中央値 %.3f  対照上 %5.1f%%  ",
+                     "対照差 %+.4f  符号検定 p %.3g  Wilcoxon p %.4g\n"),
+      sp, nrow(P), 100 * s8up(P), median(dP), median(P$pct_parent),
+      100 * s8up(Q), median(dQ),
+      binom.test(sum(dP > 0), nb)$p.value,
+      wilcox.test(dP, dQ)$p.value)) }
 
 cat("== 第一段階 ==\n")
 FT <- rd("FINAL_target_level.csv")

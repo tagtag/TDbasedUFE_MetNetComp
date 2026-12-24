@@ -249,9 +249,9 @@ fwrite(PTS, paste0(pre, "roc_coherence_points.csv"))
 
 fwrite(BND, paste0(pre, "roc_coherence_band.csv"))
 
-say("\n帯ごとの AUC（帰無はプール、成分 2-3）\n")
+say("\n帯ごとの AUC（帰無は母集団、成分 2-3）\n")
 say("  %-10s %-8s %6s %7s %7s\n", "陰性", "帯", "陽性", "陰性", "AUC")
-for (i in which(BND$rank == "c23" & BND$null == "pool"))
+for (i in which(BND$rank == "c23" & BND$null == "univ"))
   say("  %-10s %-8s %6d %7d %7.3f\n", BND$class[i], BND$band[i],
       BND$n_pos[i], BND$n_neg[i], BND$auc[i])
 
@@ -275,14 +275,16 @@ draw <- function() {
          main = if (lab == "c23") "components 2-3" else "full rank", las = 1)
     abline(0, 1, col = "grey70", lty = 2)
     for (cl in names(CLS)) {
-      d <- PTS[rank == lab & null == "pool" & class == cl][order(fpr, tpr)]
+      d <- PTS[rank == lab & null == "univ" & class == cl][order(fpr, tpr)]
       if (nrow(d)) lines(d$fpr, d$tpr, col = CLS[cl], lwd = 2) }
     if (lab == "c23")
       legend("bottomright", inset = c(0.10, 0.10), bg = "white",
              box.col = "white", cex = 0.7, lwd = 2, col = CLS,
              legend = vapply(names(CLS), function(cl) {
-               a <- AUC[rank == lab & null == "pool" & class == cl]$auc
-               sprintf("%s  AUC=%.3f", cl, a) }, "")) } }
+               a <- AUC[rank == lab & null == "univ" & class == cl]$auc
+               dg <- if (cl == "greedy") 4L else 3L
+               sprintf("%s  AUC=%s", cl,
+                       formatC(round(a, dg), format = "f", digits = dg)) }, "")) } }
 
 pdf(paste0(pre, "roc_coherence.pdf"), width = 7.2, height = 3.6, pointsize = 9)
 draw(); dev.off()
@@ -291,4 +293,4 @@ png(paste0(pre, "roc_coherence.png"), width = 7.2, height = 3.6, units = "in",
 
 say("\n%sroc_coherence_{auc,band,points}.csv と %sroc_coherence.{pdf,png} を書きました。\n",
     pre, pre)
-say("帰無はプールからの引きを図にしている（探索が候補を絞った後の土俵）。\n")
+say("帰無は母集団からの引きを図にしている（本文 2.7 節の分位と同じ採点）。\n")
