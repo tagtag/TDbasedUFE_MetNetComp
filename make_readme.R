@@ -231,6 +231,12 @@ against the single-gene-deletion metabolome of *Escherichia coli* measured by
 Fuhrer et al.\ (2017), using tensor-decomposition-based unsupervised feature
 extraction.
 
+The preprint is [arXiv:2612.40985](https://arxiv.org/abs/2612.40985)
+(doi:[10.48550/arXiv.2612.40985](https://doi.org/10.48550/arXiv.2612.40985)),
+where the supplementary material is an ancillary file. The paper is under
+review at IEEE Transactions on Computational Biology and Bioinformatics
+(TCBB-2026-12-1270).
+
 **Everything rests on public data.** Acquisition, analysis and figures all run
 again on another machine.
 

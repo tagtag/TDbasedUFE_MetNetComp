@@ -5,8 +5,8 @@ title: >-
   feature extraction
 message: >-
   If you use this software or its results, please cite it as below.
-  The accompanying paper is under review; this entry will be replaced
-  once it appears.
+  The accompanying paper is available as a preprint (arXiv:2612.40985)
+  and is under review; this entry will be replaced once it appears.
 type: software
 authors:
   - family-names: Taguchi
@@ -22,6 +22,10 @@ authors:
     affiliation: >-
       Bioinformatics Center, Institute for Chemical Research,
       Kyoto University, Uji, Kyoto, Japan
+identifiers:
+  - type: doi
+    value: 10.48550/arXiv.2612.40985
+    description: Preprint of the accompanying paper
 repository-code: https://github.com/tagtag/TDbasedUFE_MetNetComp
 license: MIT
 keywords:
